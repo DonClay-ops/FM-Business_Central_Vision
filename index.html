@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khansaheb FM — Dynamics 365 Field Service × Business Central Live Vision</title>
+  <style>
+    /* =========================================================================
+       KHANSAHEB FM × MICROSOFT DYNAMICS 365 — VISUAL KEYNOTE STAGE
+       100% OFFLINE SELF-CONTAINED · ZERO EXTERNAL ASSETS
+       ========================================================================= */
+    :root {
+      --stage-bg: #070b14;
+      --stage-border: rgba(148, 163, 184, 0.18);
+      --stage-text: #f8fafc;
+      --stage-muted: #94a3b8;
+
+      --kfm-red: #e40032;
+      --kfm-green: #00a86b;
+
+      --fs-header: #001c3d;
+      --fs-blue: #0078d4;
+      --fs-canvas: #f5f5f5;
+      --fs-input: #f3f2f1;
+      --fs-border: #e1dfdd;
+      --fs-text: #242424;
+      --fs-muted: #616161;
+
+      --bc-header: #004e5a;
+      --bc-teal: #008272;
+      --bc-teal-soft: #e6f4f1;
+      --bc-green: #107c10;
+      --bc-amber: #c77800;
+      --bc-red: #c50f1f;
+      --bc-factbox: #fafafa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, Roboto, sans-serif;
+      background: var(--stage-bg);
+      color: var(--stage-text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex; flex-direction: column; min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 68% 48% at 14% 0%, rgba(0, 120, 212, 0.22), transparent 60%),
+        radial-gradient(ellipse 68% 48% at 86% 0%, rgba(0, 130, 114, 0.24), transparent 60%),
+        radial-gradient(ellipse 50% 38% at 50% 100%, rgba(228, 0, 50, 0.08), transparent 60%);
+    }
+    .mono { font-family: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+    /* TOP KEYNOTE BAR */
+    .presenter-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 22px; border-bottom: 1px solid var(--stage-border);
+      background: rgba(7, 11, 20, 0.8); backdrop-filter: blur(18px); gap: 14px; flex-shrink: 0;
+    }
+    .brand-chip { display: flex; align-items: center; gap: 10px; }
+    .scene-heading { text-align: center; flex: 1; min-width: 220px; }
+    .scene-kicker { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #38bdf8; }
+    .scene-title { font-size: clamp(16px, 1.9vw, 21px); font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+
+    .pill-btn {
+      border: 1px solid var(--stage-border); background: rgba(255,255,255,0.06); color: #f8fafc;
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.14); border-color: #38bdf8; }
+    .pill-btn.primary {
+      background: linear-gradient(135deg, #0078d4, #008272); border-color: transparent;
+      box-shadow: 0 4px 16px rgba(0, 130, 114, 0.45);
+    }
+
+    .stage-wrap {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      padding: 14px 20px 88px; max-width: 1480px; width: 100%; margin: 0 auto;
+    }
+
+    /* SPLIT LAYOUT */
+    .split-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 114px minmax(0, 1.24fr);
+      gap: 0; align-items: center; width: 100%;
+    }
+    @media (max-width: 1120px) { .split-stage { grid-template-columns: 1fr; gap: 16px; } }
+
+    /* AUTHENTIC DYNAMICS 365 WINDOW CHROME */
+    .d365-win {
+      background: var(--fs-canvas); color: var(--fs-text); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 28px 65px -20px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.15);
+      position: relative; transition: box-shadow 0.4s ease;
+    }
+    .d365-win.glow-fs { box-shadow: 0 28px 65px -16px rgba(0,120,212,0.5), 0 0 0 2px #38bdf8; }
+    .d365-win.glow-bc { box-shadow: 0 28px 65px -16px rgba(0,130,114,0.55), 0 0 0 2px #2dd4bf; }
+
+    .ms-suitebar {
+      height: 36px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 10px; color: #fff; font-size: 11.5px; font-weight: 600; gap: 8px;
+    }
+    .ms-suitebar.fs { background: var(--fs-header); }
+    .ms-suitebar.bc { background: var(--bc-header); }
+    .suite-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .waffle { display: grid; grid-template-columns: repeat(3, 3px); gap: 2px; flex-shrink: 0; }
+    .waffle span { width: 3px; height: 3px; background: #fff; border-radius: 0.5px; }
+    .suite-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.28); }
+    .suite-app { opacity: 0.94; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .suite-search {
+      background: rgba(255,255,255,0.13); border-radius: 4px; padding: 3px 9px;
+      font-size: 10.5px; color: rgba(255,255,255,0.78); display: flex; align-items: center; gap: 5px;
+      min-width: 116px;
+    }
+    @media (max-width: 1320px) { .suite-search { display: none; } }
+    .suite-right { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .suite-ico { opacity: 0.85; display: inline-flex; align-items: center; }
+    .avatar {
+      width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.22);
+      display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    /* FIELD SERVICE MODEL-DRIVEN */
+    .fs-body { display: grid; grid-template-columns: 124px minmax(0, 1fr); min-height: 440px; }
+    @media (max-width: 680px) { .fs-body { grid-template-columns: 1fr; } .fs-sitemap { display: none; } }
+    .fs-sitemap { background: #f3f2f1; border-right: 1px solid var(--fs-border); padding: 8px 0; display: flex; flex-direction: column; gap: 1px; }
+    .sm-group { font-size: 9.5px; font-weight: 700; color: var(--fs-muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 7px 11px 3px; }
+    .sm-item { display: flex; align-items: center; gap: 7px; padding: 5.5px 11px; font-size: 11px; color: var(--fs-text); border-left: 3px solid transparent; }
+    .sm-item.active { background: #ffffff; font-weight: 700; color: var(--fs-blue); border-left-color: var(--fs-blue); }
+    .fs-main { display: flex; flex-direction: column; min-width: 0; background: var(--fs-canvas); }
+
+    .fluent-cmd { background: #fff; border-bottom: 1px solid var(--fs-border); padding: 5px 10px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .f-btn { font-size: 11px; font-weight: 600; color: var(--fs-text); padding: 4px 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid transparent; transition: all 0.2s ease; position: relative; }
+    .f-btn.primary { background: var(--fs-blue); color: #fff; }
+    .f-btn.primary-bc { background: var(--bc-teal); color: #fff; }
+    .f-btn.clicking { transform: scale(0.93); box-shadow: 0 0 0 5px rgba(0, 120, 212, 0.35); }
+    .f-btn.clicking-bc { transform: scale(0.93); box-shadow: 0 0 0 5px rgba(0, 130, 114, 0.35); }
+    .cmd-div { width: 1px; height: 16px; background: var(--fs-border); margin: 0 3px; }
+
+    .fs-form-head { background: #fff; padding: 10px 14px 0; border-bottom: 1px solid var(--fs-border); }
+    .fs-head-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .fs-rec-title { font-size: 15px; font-weight: 700; color: var(--fs-text); line-height: 1.2; display: flex; align-items: center; gap: 7px; }
+    .fs-rec-sub { font-size: 10.5px; color: var(--fs-muted); margin-top: 2px; }
+    .fs-head-kpis { display: flex; gap: 12px; flex-shrink: 0; }
+    .fs-hk { border-left: 1px solid var(--fs-border); padding-left: 10px; }
+    .fs-hk-val { font-size: 11.5px; font-weight: 700; color: var(--fs-text); }
+    .fs-hk-lbl { font-size: 9.5px; color: var(--fs-muted); }
+    .fs-tabs { display: flex; gap: 14px; margin-top: 6px; }
+    .fs-tab { font-size: 11px; font-weight: 600; color: var(--fs-muted); padding-bottom: 6px; border-bottom: 2px solid transparent; }
+    .fs-tab.active { color: var(--fs-blue); border-bottom-color: var(--fs-blue); font-weight: 700; }
+
+    .bpf-track { display: flex; align-items: center; gap: 4px; padding: 8px 14px; background: #faf9f8; border-bottom: 1px solid var(--fs-border); }
+    .bpf-node { flex: 1; display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; color: var(--fs-muted); }
+    .bpf-dot { width: 16px; height: 16px; border-radius: 50%; background: #e1dfdd; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; flex-shrink: 0; transition: all 0.3s ease; }
+    .bpf-node.done { color: var(--bc-green); }
+    .bpf-node.done .bpf-dot { background: var(--bc-green); }
+    .bpf-node.active { color: var(--fs-blue); font-weight: 700; }
+    .bpf-node.active .bpf-dot { background: var(--fs-blue); box-shadow: 0 0 0 3px rgba(0,120,212,0.22); }
+    .bpf-bar-line { flex: 1; height: 2px; background: #e1dfdd; margin: 0 2px; }
+
+    .fs-canvas { padding: 11px 14px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .f-card { background: #fff; border: 1px solid var(--fs-border); border-radius: 6px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); transition: all 0.35s ease; }
+    .f-card.flash-green { border-color: var(--bc-green); background: #f3fbf3; box-shadow: 0 0 0 3px rgba(16,124,16,0.16); }
+    .f-card.flash-teal { border-color: var(--bc-teal); background: #eefaf8; box-shadow: 0 0 0 3px rgba(0,130,114,0.18); }
+    .f-sec-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fs-muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .f-row { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 11px; }
+    .f-row:last-child { margin-bottom: 0; }
+    .f-lbl { color: var(--fs-muted); font-size: 10.5px; }
+    .f-input { background: var(--fs-input); border-radius: 4px; padding: 4px 8px; font-weight: 600; color: var(--fs-text); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d2d0ce; min-height: 24px; }
+    .f-lookup { color: var(--fs-blue); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* BUSINESS CENTRAL MODERN WEB CLIENT */
+    .bc-navstrip { background: #fff; border-bottom: 1px solid var(--fs-border); padding: 5px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .bc-menus { display: flex; gap: 12px; font-size: 11px; font-weight: 600; color: var(--fs-muted); }
+    .bc-menus span.active { color: var(--bc-teal); font-weight: 700; border-bottom: 2px solid var(--bc-teal); padding-bottom: 3px; }
+    .bc-notif { background: #dff6dd; color: #0b5a0b; border-bottom: 1px solid #a7e3a5; padding: 0 12px; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; max-height: 0; overflow: hidden; opacity: 0; transition: all 0.35s ease; }
+    .bc-notif.show { max-height: 32px; padding: 6px 12px; opacity: 1; }
+    .bc-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 168px; min-height: 398px; background: #fff; }
+    @media (max-width: 760px) { .bc-workspace { grid-template-columns: 1fr; } .bc-factbox { border-left: 0; border-top: 1px solid var(--fs-border); } }
+    .bc-doc { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .bc-doc-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--fs-border); }
+    .bc-doc-title { font-size: 14.5px; font-weight: 700; color: var(--fs-text); }
+    .bc-fasttab { font-size: 11px; font-weight: 700; color: var(--bc-teal); display: flex; align-items: center; gap: 5px; padding-bottom: 4px; border-bottom: 1px solid #edebe9; margin-bottom: 6px; }
+    .bc-fields-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px 14px; font-size: 11px; }
+    .bc-fld { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px solid #f3f2f1; padding: 2px 0; }
+    .bc-fld span:first-child { color: var(--fs-muted); font-size: 10.5px; }
+    .bc-fld span:last-child { font-weight: 600; color: var(--fs-text); }
+    .bc-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .bc-table th { text-align: left; padding: 5px 6px; color: var(--fs-muted); font-weight: 600; font-size: 10px; border-bottom: 1.5px solid #d2d0ce; background: #faf9f8; }
+    .bc-table td { padding: 6px 6px; border-bottom: 1px solid #f0eeec; color: var(--fs-text); }
+    .bc-table th:last-child, .bc-table td:last-child { text-align: right; }
+    .bc-tr { opacity: 0; transform: translateX(-8px); transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bc-tr.show { opacity: 1; transform: translateX(0); }
+    .bc-tr.sel td { background: var(--bc-teal-soft); }
+    .bc-tr.sel td:first-child { border-left: 3px solid var(--bc-teal); }
+    .bc-totals { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--fs-border); display: flex; justify-content: flex-end; gap: 18px; font-size: 11px; }
+    .bc-tot-item { text-align: right; }
+    .bc-tot-lbl { font-size: 9.5px; color: var(--fs-muted); }
+    .bc-tot-val { font-weight: 800; color: var(--fs-text); font-size: 12px; }
+
+    .bc-factbox { background: var(--bc-factbox); border-left: 1px solid var(--fs-border); padding: 10px; display: flex; flex-direction: column; gap: 9px; }
+    .fb-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fs-muted); }
+    .bc-cue { background: #fff; border: 1px solid var(--fs-border); border-top: 4px solid var(--bc-teal); border-radius: 5px; padding: 8px 9px; transition: all 0.35s ease; }
+    .bc-cue.green { border-top-color: var(--bc-green); }
+    .bc-cue.amber { border-top-color: var(--bc-amber); }
+    .bc-cue.red { border-top-color: var(--bc-red); }
+    .bc-cue.pop { transform: scale(1.04); box-shadow: 0 8px 18px rgba(0, 130, 114, 0.22); }
+    .bc-cue-num { font-size: 17px; font-weight: 800; color: var(--bc-teal); line-height: 1.1; }
+    .bc-cue.green .bc-cue-num { color: var(--bc-green); }
+    .bc-cue.amber .bc-cue-num { color: var(--bc-amber); }
+    .bc-cue.red .bc-cue-num { color: var(--bc-red); }
+    .bc-cue-lbl { font-size: 10px; color: var(--fs-muted); font-weight: 600; margin-top: 2px; }
+    .fb-meta { background: #fff; border: 1px solid var(--fs-border); border-radius: 5px; padding: 7px 8px; font-size: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .fb-row { display: flex; justify-content: space-between; gap: 4px; align-items: center; }
+    .fb-row span:first-child { color: var(--fs-muted); display: inline-flex; align-items: center; gap: 4px; }
+    .fb-row span:last-child { font-weight: 700; color: var(--fs-text); }
+
+    .st { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .st-blue { background: #deecf9; color: #005a9e; }
+    .st-green { background: #dff6dd; color: #107c10; }
+    .st-teal { background: #d6f1ed; color: #006b5e; }
+    .st-amber { background: #fff4ce; color: #8a5300; }
+    .st-red { background: #fde7e9; color: #c50f1f; }
+
+    /* TITANIUM MOBILE DEVICE */
+    .phone-wrap { display: flex; justify-content: center; align-items: center; }
+    .iphone { width: 288px; background: linear-gradient(145deg, #27303f, #111827); border-radius: 36px; padding: 9px; box-shadow: 0 30px 65px -15px rgba(0,0,0,0.88), inset 0 0 0 1.5px rgba(255,255,255,0.18); position: relative; transition: box-shadow 0.4s ease; }
+    .iphone.glow-fs { box-shadow: 0 30px 65px -12px rgba(0,120,212,0.55), 0 0 0 2px #38bdf8; }
+    .iphone-screen { background: #f5f5f5; color: var(--fs-text); border-radius: 27px; overflow: hidden; min-height: 430px; display: flex; flex-direction: column; }
+    .ios-status { background: var(--fs-header); color: #fff; padding: 6px 16px 4px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 700; }
+    .dynamic-island { width: 62px; height: 13px; background: #000; border-radius: 999px; }
+    .mob-appbar { background: var(--fs-header); color: #fff; padding: 5px 14px 9px; display: flex; justify-content: space-between; align-items: center; }
+    .mob-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .mob-cta { width: 100%; padding: 9px; border-radius: 8px; background: var(--fs-blue); color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; transition: all 0.25s ease; }
+    .mob-cta.done { background: var(--bc-green); }
+    .mob-cta.tap { transform: scale(0.95); box-shadow: 0 0 0 5px rgba(0,120,212,0.34); }
+    .mob-tabbar { background: #fff; border-top: 1px solid var(--fs-border); padding: 6px 10px 8px; display: flex; justify-content: space-around; font-size: 9.5px; font-weight: 600; color: var(--fs-muted); }
+    .mob-tabbar span.active { color: var(--fs-blue); font-weight: 700; }
+
+    /* CENTER BRIDGE, CURSOR & WIN CHIPS */
+    .sync-bridge { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 2px; height: 160px; position: relative; }
+    .bridge-tag { font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #2dd4bf; margin-bottom: 6px; text-align: center; }
+    .beam-wrap { width: 100%; height: 42px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .beam-pill { position: absolute; padding: 3.5px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #0078d4, #00b871); box-shadow: 0 0 22px rgba(45, 212, 191, 0.8); white-space: nowrap; opacity: 0; pointer-events: none; }
+    @keyframes shootR { 0% { left: -14px; opacity: 0; transform: scale(0.75); } 20% { opacity: 1; transform: scale(1); } 80% { opacity: 1; transform: scale(1); } 100% { left: 78px; opacity: 0; transform: scale(0.8); } }
+    @keyframes shootL { 0% { left: 78px; opacity: 0; transform: scale(0.75); } 20% { opacity: 1; transform: scale(1); } 80% { opacity: 1; transform: scale(1); } 100% { left: -14px; opacity: 0; transform: scale(0.8); } }
+    .shoot-r { animation: shootR 1.3s cubic-bezier(0.4,0,0.2,1) forwards; }
+    .shoot-l { animation: shootL 1.3s cubic-bezier(0.4,0,0.2,1) forwards; }
+    @keyframes dashRun { to { stroke-dashoffset: -32; } }
+    .dash-active { stroke-dasharray: 6 6; animation: dashRun 0.85s linear infinite; }
+
+    .v-cursor { position: absolute; width: 22px; height: 22px; z-index: 30; pointer-events: none; opacity: 0; transition: top 0.65s cubic-bezier(0.22,1,0.36,1), left 0.65s cubic-bezier(0.22,1,0.36,1), opacity 0.25s ease, transform 0.14s ease; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45)); }
+    .v-cursor.visible { opacity: 1; }
+    .v-cursor.click { transform: scale(0.82); }
+
+    .win-strip { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; }
+    .win-chip { padding: 6px 14px; border-radius: 999px; background: rgba(15,23,42,0.84); border: 1px solid rgba(45,212,191,0.28); color: #cbd5e1; font-size: 12px; font-weight: 700; opacity: 0.38; transform: translateY(4px); transition: all 0.4s ease; }
+    .win-chip.lit { opacity: 1; transform: translateY(0); background: rgba(0,130,114,0.25); border-color: #2dd4bf; color: #fff; box-shadow: 0 4px 18px rgba(45,212,191,0.24); }
+
+    /* =========================================================================
+       DISTINCT SCENE-SPECIFIC VISUALS
+       ========================================================================= */
+    /* Intro Skyline Cover */
+    .intro-cover {
+      position: relative; width: 100%; max-width: 1140px; margin: 0 auto;
+      padding: 28px 24px; border-radius: 22px; overflow: hidden;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.82), rgba(7, 11, 20, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: 0 32px 70px -25px rgba(0,0,0,0.85);
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .skyline-bg {
+      position: absolute; bottom: 0; left: 0; right: 0; width: 100%; opacity: 0.14; pointer-events: none;
+    }
+    .logo-lockup {
+      display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; z-index: 2;
+    }
+    .logo-pill {
+      display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 14px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px); font-weight: 700; font-size: 13.5px;
+    }
+    .hero-big { font-size: clamp(30px, 4.3vw, 50px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.08; z-index: 2; }
+    .grad-accent { background: linear-gradient(120deg, #38bdf8, #2dd4bf 55%, #00d084); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* Architecture Spotlight Conduit Stack */
+    .arch-stack { display: flex; flex-direction: column; gap: 0; width: 100%; max-width: 1220px; margin: 0 auto; }
+    .arch-layer { border-radius: 12px; overflow: hidden; background: var(--fs-canvas); color: var(--fs-text); box-shadow: 0 22px 50px -18px rgba(0,0,0,0.75); }
+    .arch-layer.fs { box-shadow: 0 20px 45px -18px rgba(0,120,212,0.45), 0 0 0 1.5px rgba(56,189,248,0.55); }
+    .arch-layer.bc { box-shadow: 0 20px 45px -18px rgba(0,130,114,0.48), 0 0 0 1.5px rgba(45,212,191,0.55); }
+    .arch-4col { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 9px 14px; }
+    @media (max-width: 960px) { .arch-4col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .arch-4col { grid-template-columns: 1fr; } }
+
+    .lane-contracts { --lc: #38bdf8; --lg: rgba(56, 189, 248, 0.44); }
+    .lane-inventory { --lc: #10b981; --lg: rgba(16, 185, 129, 0.44); }
+    .lane-procure   { --lc: #f59e0b; --lg: rgba(245, 158, 11, 0.44); }
+    .lane-finance   { --lc: #a78bfa; --lg: rgba(167, 139, 250, 0.44); }
+    .lane-all       { --lc: #2dd4bf; --lg: rgba(45, 212, 191, 0.36); }
+
+    .arch-card {
+      position: relative; background: #fff; border: 1.5px solid var(--fs-border); border-radius: 8px;
+      padding: 8px 11px; cursor: pointer;
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .arch-card:hover { transform: translateY(-2px); border-color: var(--lc, var(--fs-blue)); }
+    .arch-card-t { font-size: 12px; font-weight: 800; color: var(--fs-text); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .arch-card-s { font-size: 10.5px; color: var(--fs-muted); font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+    .live-dot {
+      display: none; align-items: center; gap: 4px; font-size: 9px; font-weight: 800; letter-spacing: 0.05em;
+      color: #0f172a; background: var(--lc, #2dd4bf); padding: 1.5px 6px; border-radius: 999px;
+      box-shadow: 0 0 10px var(--lg); flex-shrink: 0;
+    }
+    .live-dot::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #0f172a; animation: pulseDot 1s ease-in-out infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+    .arch-card.arch-lit .live-dot { display: inline-flex; }
+
+    .arch-dim { opacity: 0.16 !important; filter: grayscale(0.85); transform: scale(0.96); box-shadow: none !important; }
+    .arch-lit { opacity: 1 !important; transform: translateY(-2px) scale(1.02); border-color: var(--lc) !important; box-shadow: 0 0 0 2.5px var(--lc), 0 14px 32px -6px var(--lg) !important; z-index: 3; }
+
+    .arch-bridge-wrap { margin: 0; position: relative; }
+    .arch-conduit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0 14px; }
+    @media (max-width: 960px) { .arch-conduit-grid { display: none; } }
+
+    .conduit-col { height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0.5; transition: opacity 0.32s ease, transform 0.32s ease; }
+    .conduit-col.conduit-dim { opacity: 0.1; }
+    .conduit-col.conduit-lit { opacity: 1; }
+    .conduit-col svg { overflow: visible; }
+    .conduit-col .beam-down, .conduit-col .beam-up, .conduit-col .orb-down, .conduit-col .orb-up { opacity: 0; }
+    .conduit-col.conduit-lit .beam-down { opacity: 1; stroke: var(--lc); stroke-width: 2.8; stroke-dasharray: 5 5; animation: dashVDown 0.8s linear infinite; filter: drop-shadow(0 0 5px var(--lc)); }
+    .conduit-col.conduit-lit .beam-up   { opacity: 1; stroke: #2dd4bf; stroke-width: 2.8; stroke-dasharray: 5 5; animation: dashVUp 0.8s linear infinite; filter: drop-shadow(0 0 5px #2dd4bf); }
+    .conduit-col.conduit-lit .orb-down  { opacity: 1; fill: #fff; filter: drop-shadow(0 0 6px var(--lc)); animation: orbDrop 1.2s linear infinite; }
+    .conduit-col.conduit-lit .orb-up    { opacity: 1; fill: #2dd4bf; filter: drop-shadow(0 0 6px #2dd4bf); animation: orbRise 1.2s linear infinite; }
+    .conduit-col.conduit-lit .tip-down  { stroke: var(--lc); stroke-width: 2.4; filter: drop-shadow(0 0 4px var(--lc)); }
+    .conduit-col.conduit-lit .tip-up    { stroke: #2dd4bf; stroke-width: 2.4; filter: drop-shadow(0 0 4px #2dd4bf); }
+    @keyframes dashVDown { to { stroke-dashoffset: -20; } }
+    @keyframes dashVUp   { to { stroke-dashoffset: 20; } }
+    @keyframes orbDrop   { 0% { transform: translateY(0); opacity: 0; } 18% { opacity: 1; } 82% { opacity: 1; } 100% { transform: translateY(24px); opacity: 0; } }
+    @keyframes orbRise   { 0% { transform: translateY(0); opacity: 0; } 18% { opacity: 1; } 82% { opacity: 1; } 100% { transform: translateY(-24px); opacity: 0; } }
+
+    .arch-hud {
+      margin: 0 10px; background: rgba(8, 13, 26, 0.94); border: 1.5px solid var(--lc, #2dd4bf); border-radius: 12px;
+      padding: 9px 15px; box-shadow: 0 0 32px -8px var(--lg, rgba(45,212,191,0.35)), inset 0 1px 0 rgba(255,255,255,0.08);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .arch-hud-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .hud-flow-tag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--lc, #2dd4bf); background: rgba(255,255,255,0.06); border: 1px solid var(--lc, #2dd4bf);
+    }
+    .hud-wave-tag {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700; color: #e2e8f0; background: rgba(45,212,191,0.12); border: 1px solid rgba(45,212,191,0.3);
+    }
+    .arch-hud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 720px) { .arch-hud-grid { grid-template-columns: 1fr; } }
+    .hud-payload {
+      display: flex; align-items: center; gap: 9px; padding: 7px 11px; border-radius: 8px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(148,163,184,0.18); font-size: 11.5px; font-weight: 700; color: #f8fafc;
+    }
+    .hud-dir {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2.5px 8px; border-radius: 6px;
+      font-size: 10px; font-weight: 900; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .hud-dir.down { background: rgba(56,189,248,0.16); color: var(--lc, #38bdf8); border: 1px solid var(--lc, #38bdf8); }
+    .hud-dir.up   { background: rgba(45,212,191,0.16); color: #2dd4bf; border: 1px solid rgba(45,212,191,0.5); }
+
+    .arch-base { background: #e6f4f1; border-top: 1px solid #cce7e1; padding: 6px 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 11px; font-weight: 700; color: var(--bc-header); }
+    .arch-pill { padding: 6px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.85); color: #cbd5e1; transition: all 0.2s ease; }
+    .arch-pill:hover { border-color: #38bdf8; color: #fff; }
+    .arch-pill.active { background: linear-gradient(135deg, #0078d4, #008272); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(0, 130, 114, 0.45); }
+
+    /* Scene 2: 4-Tier Pipeline Banner */
+    .pipeline-top {
+      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(45, 212, 191, 0.3);
+      border-radius: 14px; padding: 12px 16px; margin-bottom: 14px;
+      display: grid; grid-template-columns: 1fr 48px 1fr 48px 1fr 48px 1fr; align-items: center; gap: 6px;
+    }
+    @media (max-width: 900px) { .pipeline-top { grid-template-columns: 1fr 1fr; gap: 10px; } .pipe-arrow { display: none; } }
+    .pipe-node {
+      background: #fff; color: var(--fs-text); border-radius: 10px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 10px; border-left: 4px solid var(--bc-teal);
+      transition: all 0.35s ease;
+    }
+    .pipe-node.lit { box-shadow: 0 0 0 2.5px #2dd4bf, 0 10px 24px rgba(45, 212, 191, 0.3); transform: translateY(-2px); }
+    .pipe-num { font-size: 18px; font-weight: 900; color: var(--bc-teal); line-height: 1; }
+    .pipe-lbl { font-size: 10.5px; font-weight: 700; color: var(--fs-muted); }
+
+    /* Scene 3: 4-Stage Procurement Funnel */
+    .funnel-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%;
+    }
+    @media (max-width: 1024px) { .funnel-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .funnel-grid { grid-template-columns: 1fr; } }
+    .funnel-card {
+      background: #fff; color: var(--fs-text); border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 22px 50px -20px rgba(0,0,0,0.8);
+      display: flex; flex-direction: column; position: relative; transition: all 0.35s ease;
+    }
+    .funnel-card.lit-fs { box-shadow: 0 0 0 2.5px #38bdf8, 0 22px 50px -15px rgba(0,120,212,0.5); }
+    .funnel-card.lit-bc { box-shadow: 0 0 0 2.5px #2dd4bf, 0 22px 50px -15px rgba(0,130,114,0.55); }
+    .funnel-head { padding: 9px 12px; color: #fff; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+    .funnel-body { padding: 12px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .bid-row { display: flex; flex-direction: column; gap: 3px; font-size: 11px; opacity: 0.3; transition: all 0.4s ease; }
+    .bid-row.show { opacity: 1; }
+    .bid-bar-bg { height: 8px; background: #edebe9; border-radius: 999px; overflow: hidden; }
+    .bid-bar { height: 100%; border-radius: 999px; transition: width 0.7s ease; }
+
+    /* Scene 4: Illustrated Tax Receipt & Laser Scan */
+    .receipt-box {
+      background: #fff; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 9px 10px;
+      position: relative; overflow: hidden; font-size: 10.5px;
+    }
+    .scan-beam {
+      position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #00d084, transparent);
+      top: 0; opacity: 0; box-shadow: 0 0 10px #00d084;
+    }
+    @keyframes scanSweep { 0% { top: 0; opacity: 1; } 90% { top: 94%; opacity: 1; } 100% { top: 100%; opacity: 0; } }
+    .scan-beam.run { animation: scanSweep 1.1s ease-in-out 2; }
+    .float-tank {
+      background: #fff; border: 1px solid var(--fs-border); border-radius: 8px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+
+    /* Scene 5: 8-Building Skyline Grid */
+    .skyline-8 {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+    }
+    @media (max-width: 680px) { .skyline-8 { grid-template-columns: repeat(2, 1fr); } }
+    .bldg-card {
+      background: #f8fafc; border: 1px solid var(--fs-border); border-radius: 8px; padding: 8px;
+      text-align: center; transition: all 0.4s ease; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .bldg-card.done { background: #dff6dd; border-color: var(--bc-green); color: var(--bc-green); transform: translateY(-2px); }
+
+    /* Scene 6: 3-Branch Workforce Fan-Out */
+    .fan-stage {
+      display: grid; grid-template-columns: 292px 130px minmax(0, 1fr); gap: 0; align-items: center; width: 100%;
+    }
+    @media (max-width: 1020px) { .fan-stage { grid-template-columns: 1fr; gap: 14px; } .fan-svg-box { display: none; } }
+    .dest-stack { display: flex; flex-direction: column; gap: 11px; }
+    .dest-card {
+      background: #fff; color: var(--fs-text); border-radius: 11px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 18px 40px -15px rgba(0,0,0,0.75);
+      display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 12px; padding: 12px 14px;
+      opacity: 0.45; transform: translateX(10px); transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dest-card.show { opacity: 1; transform: translateX(0); box-shadow: 0 0 0 2px #2dd4bf, 0 18px 40px -15px rgba(0,130,114,0.5); }
+
+    /* SVG Ring Gauge Helper */
+    .ring-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+    .ring-center { position: absolute; text-align: center; line-height: 1.05; }
+    .ring-circle { transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Finale */
+    .finale-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; max-width: 1120px; }
+    @media (max-width: 860px) { .finale-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .finale-grid { grid-template-columns: 1fr; } }
+    .finale-tile { background: rgba(15,23,42,0.88); border: 1px solid rgba(148,163,184,0.2); border-top: 4px solid #2dd4bf; border-radius: 15px; padding: 18px; text-align: left; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .finale-tile:hover { transform: translateY(-4px); border-color: #38bdf8; }
+    .finale-num { font-size: 32px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; margin: 8px 0 6px; }
+    .finale-label { font-size: 13.5px; font-weight: 700; color: #f8fafc; }
+    .finale-sub { font-size: 11.5px; color: #94a3b8; margin-top: 3px; }
+    /* Roadmap badge: Microsoft features in preview / not yet generally available (no dates by design) */
+    .rm-badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #7c3aed; background: #f3e8ff; border: 1px dashed #a78bfa; vertical-align: middle; white-space: nowrap; }
+    .rm-badge::before { content: "◷"; font-size: 10px; }
+    .win-chip .rm-badge, .finale-sub .rm-badge { color: #e9d5ff; background: rgba(167,139,250,0.18); border-color: #a78bfa; }
+
+    /* Bottom Dock */
+    .dock { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 60; background: rgba(8, 13, 26, 0.92); backdrop-filter: blur(20px); border: 1px solid rgba(148,163,184,0.25); border-radius: 999px; padding: 5px 9px; display: flex; align-items: center; gap: 3px; box-shadow: 0 20px 50px rgba(0,0,0,0.75); max-width: 96vw; overflow-x: auto; }
+    .dock-btn { border: 0; background: transparent; color: #94a3b8; padding: 6.5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.2s ease; }
+    .dock-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .dock-btn.active { background: linear-gradient(135deg, #0078d4, #008272); color: #fff; box-shadow: 0 4px 14px rgba(0,130,114,0.45); }
+    .dock-sep { width: 1px; height: 18px; background: rgba(148,163,184,0.22); margin: 0 4px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <header class="presenter-top">
+    <div class="brand-chip" id="top-brand"></div>
+    <div class="scene-heading">
+      <div class="scene-kicker" id="top-kicker">KHANSAHEB FACILITIES MANAGEMENT</div>
+      <div class="scene-title" id="top-title">Glimpse Into Your Connected Future</div>
+    </div>
+    <div class="top-actions">
+      <button class="pill-btn" onclick="replayScene()" id="btn-replay" style="display:none;">↺ Replay</button>
+      <button class="pill-btn primary" onclick="toggleAutoTour()" id="btn-tour">▶ Auto-Play Deck</button>
+      <button class="pill-btn" onclick="toggleFS()">⛶ Present</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap" id="stage"></main>
+  <nav class="dock" id="dock"></nav>
+
+  <script>
+    // =========================================================================
+    // AUTHENTIC BRAND & PRODUCT VECTOR LOGOS + DOMAIN ILLUSTRATIONS
+    // =========================================================================
+    const LOGOS = {
+      kfm: (sz = 34) => `<img src="data:image/png;base64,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" alt="Khansaheb Facilities Management" style="height:${sz}px; width:auto; display:inline-block; vertical-align:middle; background:#ffffff; padding:3px 8px; border-radius:7px; box-shadow:0 2px 8px rgba(0,0,0,0.22); object-fit:contain; flex-shrink:0;" />`,
+      fs: (sz = 22) => `<img src="data:image/png;base64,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" alt="Dynamics 365 Field Service" width="${sz}" height="${sz}" style="width:${sz}px; height:${sz}px; object-fit:contain; display:inline-block; vertical-align:middle; flex-shrink:0;" />`,
+      bc: (sz = 22) => `<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAYKADAAQAAAABAAAAYAAAAACpM19OAAAs8ElEQVR4AdWde7BlVX3n197n3HMf3beB7uZebBEQB8LLB47COBqjIiiolbFCKMcJjpPJOHFSk2gm5aOcTPHH/GNVpiRWHCdWUhLU6CiJZqJORGComgwCitLGF6CtvO2m+0I/7uM89t7z+X5/a597GlFA4XZn991nrfVbr9/6/h7rsfc5XaR/LNcVV5Rb03N3VGl0Rl2VLyg73dNSarYW8F8U5cN1ke7sFun2pkh3LI1uvz9dcUX9j2Fo4v+ovo75z599TlPWl5Spfk1qmnNTUW5LZTmd4DyYLxCAEiVh009Nsa/pdr4B7UujMn1x/7su+cHRPMCjVgBb333N2aNe+u3U1L9edjqLBrGuMpYCvGjAnMsC0EfjRNlJZbebmg6ZRdqdpnrXNFX68NLvv+rbufJRFRx1Atj+rr+ZX+uO3tEpm/+IVh+f6iGepmlCywW8Ec9anwBdmg8tIQBFNCIVnuo0qewURW+aIsVDqVP8SZrufmDvv33ZwaNJAkeVADb/wafOKXvdK4HzggJtb1ItLANYcBb6EKzprUA8gLIM7Se/KMkv0X5ZQIkgSmidbkrTCGKqez2tvuPh33rpt44WIRw1Atj8B595RdFJfw6Ap6ZqYNANnji0Zht8yUAp8nOMgD+DbqEo1ZX2Q5cgEEIRYSpm5hBM8cOmLH5z7795yY1HgxDg8MhfC+/51EUpVZ9MdXVqMxqIIcEeH20A7PmStnMJeGm7hJGLWyykcyZ0iSsLs2yaUZ+VUfNssj+57epbXuVmjvDHERfAK//sby8Y1Olq/PwJqaoawkdBksFleQPmQAqo4tpkf4oaSdEUbYUiwYQQ2rBoqhECaU6g2FULf3Hb8x7V2YYnj6gAPrrr5gvve7D/l/21ejFVdau5hC3o6yhDE13a7HxwRSKahH3nggQCXQ0ocDLTlJYrUn5VMVeUz0qd+iNb/uymrapwpK4jJoCvNl+5+ItfWfr4PQ/0F0rWiai+oBSghBHkFASBnlGVnFgV5TzBmiEnuq75dk1SftOCLgcVpUnb1U11z+/Nz75bbR+p64gI4Kbm1tfe+oP6o1++9ZGFIo08duk2EU2nbVQx0XRFntL+B4IBJmXCIhwacFZE0nRdAr6tq0lZsop/pjajoVZNb1+8Zuf5Kn4krg0XwPXD2y9aS92rPnvdQ4sHDvRZlACMldqK32q2aKhpC4mBzAkBKfwcGtEQggmQc753acSVDprmjhAYpoELcutF2Zmvi/Kd6dNNJ3ewocGGCuCG4dcvSJ3qY9/90fLiV257JPU4vJE3kQDyJfTGQgDNHM+WoHIq4VKtdYhIvAPRrkb5jueyxFW+FcR66Mm6qdjolemS7Z1vPp9SG35tmACuHX7tokEz+sth0SzccNNSs7zCRAgY1nJjODH2LBDQF3porfKMYhQSRUCKptCuJsdFtLuRWEWjmAXjuA1HpKhPWLPZ63bni173UpE3+toQAXxp+NUL66b+WL9pFvYeGDS3/8Mh9krr2m81b0GPMH8aKis4wEDT3xh7iUHlhKyIUQewPfnqQ4KQgHT7UjGnQ6gSB2ceqWIeKsqLFq/euSkX3LDgaRfA/xl+/dWMBvDTQp+l5r0/HqQHH+wXHYGjA2PB5psP0oaxpQkGxXUZbltDSwm6gG9BHgMNsAafIm2erKBdhgp4lw3hNI32Z83p1XxxRjS6cZ9PqwA04Q7L+uNrdVo8NBilYVkWu+5ZS6urnGra94NlBjtckWyh9e2A0ELtTIGZ8xxkbRbQGoVBzcAG6AFyWAFxNJ2iNg8LjTqaN3TRftHtzDebZs8MwsZ9Pm0CuG741VePiupjYL24PBg1A0AbAIy0v2HD60v4ZwEoPY4TQSmVG8Ua2wXxHAZuUn0VEdB8CmOGYy1XUd3+yHE1paLQDrMaE12vk2oe8mzs9bQIQBPuKBWfWBtVC8v9YcL9cBdpFUvfu6TjZf5a98PGyishpXVRzoLQp/APGUSW4q5nYuRIwzOG4zBAVjLfBp2lZ8jMgpEQVEAhS1IVbUbNswg29HrKBeAJN9UfGzDhrgyrRsDjggoJgTAtL+eHKi3wgtFQ8uG4E0jB6qvMmGqdR9K7A8E1Rt042hpMNt0WYXWfXAG5DkNmhhD2WRCYBb0ICdyQGt7I6ykVwHVNTLi4mwX5/DVA090HtTUUWnF5/wCaCOl2HxDxPHTokalwgiao0FdrrcmynnGZcZQ2x2ZEeeDNrqe1AG3CbCXUnQyZo3JvGxY8ZQLA519YVfXHV+tmEbeD5ht8a74OmEk3A4DQQ6qkOUBw+fxtXQiiGcUYvsEQvlFYgW/wzeWwLNGaurUSJVSezyirqInjdgNiSaS1AIeSLZPTmmtv4AePin7x6zqWmnXJUrOqFlcGVSNXY9B5VaFP89wIogCnlGbmpzCDAFBe2D5doOhkABxDMOAq1aAdZYlsz2PFVoI/Dg5UXfn6FMCF5gcIjqs5CaiglaJm7p0oo9VPq/kofZ6YoZU/dnMb+PELC+DLw9teUxX11WujemF5UCWvdhiALAAhyBJsBTwKKaT4mxd6gZykAciWisEGCITQIDTQFmaRj+CEH6WFrfJAEnGEcORsuPRJBQUuKgOghiSCZgTYpCuWVipFe6axYlJ1ty3v0+l9X61t5PULCeDa4c0XcZB89VpVL6z0R7wTUsRkyyh5yEI6BCHtZxdcDHkWMvfMuaRHtAYezKSItgILo8UPoiZp4SSJNDzNMsZAJaAMvvJVVyt75IOAna5Uq6lrufmK+ipFtmSmUJJU31RRMYgIQc+O66oPC9/bSPDV188tAPv8Il3drxo0n3U+Q0L7J0BvCk2+ngsYMPF6MKzL2WdMp7njeml5/zB1dP4ofyHkcqjAKklYSAj2TdAENikBKAEo8KdRJ6WTTrJTVxUhIuzEo+FYTCkDmgQxQkJOQZOL4uEMD+uRceeelTS94Q/rZfxP+rLmF/h8drgrqLXcDgDHqodB2eeTFvjSfglHtDWp4ZapdOzp800tExHAlPGkCqiRIIRuhIMWk4doVJHrkTk4VL7akPaLrjTAs573Zk8bvmZU5zgFK3pzOUJ17DaJlOhhVf+/g6/csZcWNvR60hZw/fC2V43k8ytWOyw1DTwAZH8foDMEr/8ZG+83xFJUIYDwtlqz/bzj0n03MdYAINwK+QbQKo66K8zuxhpNEuwiV75deXLhERIhj1dRSo64C0alLKQVb0RYZDBV2edhFOCvNuT/VHg0GjWdzl9vKPK5syclgOvZ4Q5TI83XhIt7yVpOY3qRRGt9+3tpP0MjXvQBObuios8sq3ng2DO2FMecsrnZf/dy0dH7OxKEoBUeBiXQBqZkLSZjaqZMM9t7ae746TS7bSr1tnRTdwawKV8NmzRcqdPqI1Va2VeltQN1Gq1WRdFFID15Hk/QQjz6YcJWPV55bIpplkSj+qudvf0bJgXw3ge/fvzBmdmzh0Xn9JXV1dNX69EJTBIzA6aXlf7g0KDs3Nsvmzvravjdqd7c927b8aKVyfpPNP6EBXB9w/HCKH1sUNvnW9PX4N9CQHkVH+Cv7fPBT5pPXEIqtLjW/ABOuHUUtVemEy9cTPs/siuDTwFrZYTSzBpBFVNN2nTCDC5rU5o/eS7Nbp0CdF49ZO5gP2HPobguYawXHirWwKv7R2n//aP0yD2DtPowPp7VDv+QNHFw902UsChGtbr64MNvef7yFc0Dc8ODaxewnH7jcmpe1u8PTh5O1b0hVjaihSHPrllMpBGCRRBppFVV1dk/XBl+/4zv3/IlzOivvn/ai75uhp7gByrx+Ne1a1+7iAntam+yWGrat3uVExYA+NJytD0mYael/RICowSTBsthAtDotaJh7ODxzT++Iy19e3/RmeviCUDD73OGVs+dOJe2Pf+YtPlZc4COQ0EorFYMfNGCTx0/V2AIem20ls/n5hmLnE4a0fGh3cO0tAtB7JdAO9y0xWuL9NeUmzaVPAn47MvPqH7jxadt/xejVP3OSlWdP+Qpwcqgn1aHnGPR8BoN95Gw4zS8Vo+KIX1oXq8TbbKsa4op9UsvnS9C+OO7Tn/+LY+PrHTgcS4drNGPff4hHaxRxVrPCi7i1nSBb8Gg7Y3dThbAGuXRfM95Uj0xbQEAwqF7V4ud/+07vAjHJNJjIPDS3TyVtp17XJo/fXPqABiKx2pJL9wCPuCVCEnCai2ggzaqwVYAEoJUuqZTdua2sGpYpYOyiPtrTwOywDTdYz7q7PqVFx/7vpedNn0Zi4k3DoDz0NpaWsMnYgVYbo0AdEvpIr5KfIQQGnaKtfYnLJHl0TR/AX5KvRn6rg82defDg6mp99939tlLPwvinymAa1dvvaCZKj6h1c7BfKo5oEPOdLJ2Azaruj4ohbtZn3AtJICXK0LzPXkafHwNzJLGFU13iwdv2tPcedUuz5pzO+bS1vO2ppmtfqHWYBt0+XKEUSoU+Nzy7x0soX1DWiuqMfgSwKiOG1VVvBGIB1HR+1gYDDqpmuqsvPK8bX/38nNmz10pimcfWllG0+tmjadjfYAnzhizAGgcKyi4BT7iATY2Gh6Xphc2exqPQ560NmzTm6kZzL65uZyaetuu5535Dz9NCD9VAFrn09nHWTpyqskmi07lUrBqGIuDNfl1CSOWocwDdI4FsMIkn+VJ1nyBHZrvUEopeeBTSMst3P35e5uHvv5Qse08Xv2fkTvKgEvjuwCfw47ch/IEvAQgQWgypTXpnzW/BR/gqxHbxCyAmjiamao+lrCn0/zzc7bt/+V/Oj+9XDezK4MBK7VW06t6AnwWFlhDBt8H6bJg/Fat5Rfg19okSqGajhdddrMhFLzSTIER3osRvfX+88++4bGE8JgC4O2FXxmm6n9K8w8N0Qj5ezpmlQP47HIlCG77eIetICwgW4MO3syM0ScuiAQ8phtxolgG+ux3+R/+3lJ6eNcjCasAcN0ZeFzTWAhjK8huSPOqBGD8aQ/Bs+5nVRQ3my5AD+Ad6qgESz7vtK3p/LO2N4dGI7Ra2i4fLw1HCNJ2Nmf2+UwoEoaEM8Q6xG/WfLkfBoQb0ngEuAQz4ZKQGXxRpjOtsruZot7045eceeOjhcAIDr84Uj6LNxeuAmA9RhTw677egkDTDboEEPOBl5/4QKwDwVhAhRhEM+1qpKFmUGDTndPyl0zIKI8mL1Y629OmHfNMnBWaG27Dqxo0Ws/MxzcjUZx5kJDVyWSeaAw88ifrhXX010bprBO3pBeftT0JfPlzJlR4RggC3WkEwWpHQsngY0RgX3OWjauR+zHgrHI572DSz8Bb6+WGNB6BL8ugPALHUhbLZuqjJ9x891mHo+0pbp30xX03bxkN6w8Ni+IUT7gAiPZLo2GKOGDlFU4G38tPxTUnWDB0p84DaGmA1VOnbMTle7IwRLeAlC+mCbeduZB68z3chIRAFU+oZCv0KkfxDDLpAD8EIWGAZdzjsgE8O+PUR7ALW6bTS593fFqhorXdGk8ejfLdJvjPbshphEKaVSqAy8VIofKEK61nTwOdYZjear+FYysfWwYPOrFC6p7SDOoPbb35ri3riD9KAOWW3u9VnfIV+1fWvG7X8lHAaweL2+HIQTveEsbkkuyGEIzOe+SeCny+mAFoXwqtCdDMKAEDoL7dRtAok4XFYHgwzibteFAUcLKCdQAN7hhYWYEEkQHPwCttWktnEtJqCKWSPqaXPnc77o5HozhmTahjwEHS6ZZGWQlIE67cCoBasw146+tRBAONJYiuuNOtJYBHLLlDQPWqjibLV3RXuu8gMr7GLuh/9W89G7/3uwfXBmPXgsYbaFVdNeC4HLRBwmjdUH7YEqsdH5/Bh4QggCnHLS2RKwpBBF3M0WoG3+XRYICZ3jrLiekWW4EFMNZ+CSMDziBb8FvQHSq/BV/1pLyEQyzqzJPm0/HbZ9Iy2o+/55a2Z/cj4GUNmgsUko/Pl7VRqsOsAP8SAiBDhphBtcIZePbHkL0cxTWJHoJYD2URfZCsqt/det1dY1c0FgBnIW/ntZHtqxxYaQK1ywGs8UQbrkh03y09+3xLVBwCPphn7Q9B2O3YBVGK6twCXoOSkCQswIcuN8RclzaddIw3ZRKI3VCA6TyytaIMoKk0jqORiiMIgDC9QYCFvnIwzYrpzFO3JDZZ8N5qfriYWOfXKJCAF03gS3PgS0wRBuARWsvtXsgCdPNusFs31YLPGFU3Ww8DxhR9ErutM6z/Ay37sgD+au2rp64N60vl9wWoJlNpPdot3w5jeQmqOHSWoWW4oclNlkCVNlCA2wOwC7IwZAmyAkAX4LmMBKWyJKMOASB256bS9LY5rWfHQIvO3eTQ5WwRYyGg8S7DSAFdaqtwhPafuIBVbe4gAK3oNNkG0Ao9ERt4VjsAH+AzFoEqRdG63oDbFUEXq+Jby9AyFhthEZ50VTZcEYEmaW4LkoPABoWq2egVo9Gli5+/81QNm9zEC1PF60Z8FZRNFSaoyTY2UBaEfDwd5l1v+H4dOUDXCSg8gwoVDCS8SuriWbfAlhBMs/+XxoQ7GoOvfFePMLc3u7iJxskTmPmWZsvVeFIW8PCgSdnm77jyZAlhDRIInaWTnjmLC5WLEfDy77HisTBAWKFomnDhT3zTqYVAgjEwXmuyxmFtJ0/5VjgDTocSyrie4gIfOgyYcTGsAWh1USym4fB1gJPKT3/60x2Wx6/F9Yw1XyufNRocuxnSEWfFQMNsvHwWEgCLmQw2wrMgAmSNXXkSiPoax13PdNcd82hB8CGAp+anUznNCkJuiEEYG/iQBioucMeCcFx5jNdlVV6rI9zZbCcdc1w3r3wy8IBunz8Wina49KNlsZeXAV4LdvbpfHFT/r2dkOHd/Qlj5gaEAU/2/yqjWwPjK1FiGOtoGQcVtKgeDS5OYN899PpTdgyr+gXtclMTbAZemy6ZZViALAPQdLKppSbNGVkBIm1nTyrsuWjAEft4YtCVjkIKLIiWTmnnS1EsALWn8vhtnQv1lzih4Tl+af7ZuGGl2r6pvjZxCq3mnhypCyh+6I8QNfZjOLrWUzJeEkN5PNGGGyLeroRYJFFRE6xdpLTdmi/FkquhTbmXoNF+Owb2AKLJYhRyh0Kpvt/8MOjiiQ7ghw4IJWgP5vlbV07Z0V0puqdX9Wi7NiI6UsDt2AVJCF7pMDri2gO063x1Rqv6g0GBQVoAGlQdzjhPg/IfgYBSIsq6nJIgbdBVNUccwJ+Kdjf10upeepYmqQNLiQwNhvb0byx2NRZ+H8DIVR0GO7+lx1wm19OC38YjDPBpRYIL4AUo6TwOAR6CMVPu0b4dusoZdFkDUacBRHMt5onrlCkK9ABIZolCy1T43J6m6jO6w2F9bl12eoMRW3Ba9yTbgs44DX4OvclSJxq2ekPoIIVAIBkK0cFGzKCmKueLiP/8wTgoI7yiaI6TEG+TeSVn/ypkMAGUGY/BwDzN0RN/qKYVgLiaUb5uNY4wxNj0HOt+gx+rnLACga/Vjmq5GaoIG/FPrQy4aJ4LXEbNhobL30dcNNdRKEuBQJvmQwOCgBIQmh86QCnsp4Cu7JV1/YJu1SlOs89nVHIxY82nvi3AFlFoMynNFz4ZVTFOZ06JCeJKEIrvyICuqAtFXOUEtC4F6zfMjbGDTtzPB2SubSENQILAH4nkV1cQgFsTgTwPUuVowCrQw/0waK/9AUaW4B0u5QNg8a4bjRewfF8J0C0EC0eNC1xt5STtAJzK47jrSVBmVNrueQu+Mz/rAjGIdkOGpC5O665U9VZpgoDnDnejNMPi6FnLTnbQgou+3QW82O9kmv2k48aELqIsdcSxf1GDGmSqYrShUPmqZrCcb3DViPKca+1WGQjcBl/AEVdj2tUKEPGmDqJMlFVc6jJiLmwnXIPv1U4opLV4wtV4gg2Aac9uhSY8N1hA6iLZ71sY0Cww+KF/gS3rhD3ircshzgrBViD+yAyL8PgYz9auzvN9nAxW1vgQAlqipaeOtAN4akSHYsIgk5ZQBKSUgXK6zGQOpThKB02PwUn7g04yXXzbxUBwHP8uvHXJclXQ+YrrRsPwfeBCnG49IdOoO8pCasuLNoDGt3NsBRLA0O2FKwkBZN41zrAAQudnXk2nKZl/W080GBRJ3+2zX5eCSPjiUbfXxzFQ7QFyGQuj/U40ud1Bp7OP5+thAVTWyseuiOZ9ni8kaC8UWBMTl2hh4FZEeQmScGMlpwgMroMvLpUGBxUQL0JQwKo5bgjiXTSBbjpN6ijCA1KHUZBQpq60BsuDD3Ng9Kiof4pzu51Y/UwBrMF3Hy2IhALcmh5VSMNXdjV57e+BazB+AKO6Wg2JHZWT24KX0PLs72HMvJkH6qHh8CLF8SBlAbrxdGQ+3D0wrO7C2WKmjQ/WOIbwZOylpgZO0YyXE0KaGwbWk8RdRhSiyiMtLCJKkr6gmQBkHrgGIRxdiDjgS3MEkm7aqnl4IjotOp1HLjMuPD9Ianom4IZUj7QGq7R4oT19G8cP1NWm5ST+fhL8PLGG7xdW1iCGYeNql6UWHjSNRxZPR4Bpt1LBtTcEIXyDLX6cr3GJN5izeyIuGKvhXd1hp7h90K8GTMS92AHHyadA9k17qJnG42sdYGEMIy4HJxknunBhYyIsaEQYi9cAWwA4aX5UoNV6gS8+BaSWrtUKC3k1pMsNKogOlFTvAly0KEO+CupPTENeOVSlTYq241Ao8ESzIrR5FgoyFvuZFvmAnX2+eIt2JJjQaPoXD2gPlfSPQtJ2zQeiW6naMtBF44+z9EGnKr7RXVlu7uh30t5hUe7Qw3RZvTsRHy2Yirpj9cCwzeS6ZTBeQUEZtNtMaIGiQUjrpUKKKy+SuEMxq3wzaY2n7wC/DTkOPiSVEFjmRW1ESss7tU8nPnuMtoJjxq+Gmf1Vqxg8UqdZsFkH3FpMkQhF94Tr0G06z+Wz6yEu3i04D9V9BMMBsoGVBcgNtYKRtlNnnA5hcMweg2j2DuvqjrLa8aMHOHbYyXfW9UKt3IBdVliMz4/oI7sxtaebkUGDrj4FGHFMjby2rDYhUYbCMlFlcNO+z3jtbsZnPCrrmzYIRfdDmWVOm9hUWgD06Yv+/WfpuUOQbhPkkAtbAAbT1B3yspbe+hfg8hDS+sAkwNZTLStvpmerwAhdXvoDHjSnOVUvmwoAv+4o16O4MggNvs5EGDCTrNyk4wLIGzKFAoMQORVV2rn0rP0PlJ8pLqtWyuJ/ayWkuQTmYt6gLMCy96FPTJB2xYj7EpBqy0KiPfVBUiBr8JQFSMURpvojmttS/8pnXBB9Z8AtDNFIi48RP2PQMAfYVwp52jDO6kxxNUo06E7TVy4XVC2WcGOccC7BlJb35l/AhyAmrSCWoLwqp8lVS03wk4XpjMflDT7ti9/xoAyYBpIFQcdStgBHx892Rc43jYp+ZioQqr9Ll11WeUmBTn5hNBztBmC9wx9Aq65BhgmkSR+hDQxcqyiDr3zxoDrEwVugOr4OsMCP/NxOtCeg8Xduh7jO7QN80QBtHz/tBqDof76ErpTda0RlSRD8IybNULZDxXMakrLX7uO1MAHKcKN6DqHp+wNjgcTkSietz1dTXu1I83gAbUAFaoCjAdvfGyjahw7vHlQrhHGZXFd8VqPdvJP0eWI+pEl/v/jiXXXTuabp9gyC5o8xyAJG7TOSloaWa2DZOkBFaTrOWmxXQ76sRnWReuRZKDDGKUDc1GlBVxmd79u6cD3VI/gNrXB8ZTEArAA1GABC2cgQTRm+o0Z8YgS4of6eYRrxTlA43ywfVZVbkqdQXOCHi7KieaJGEBKQQRWgBoZ+BEYeHH0KGPUtWsTtfiiX3ZCAaLFh+YauFNfsf+erd4nHdoTq/7+PhtU+vWqn17v1NMnguD9wkTuhnwCsDYWyeVG+8qhDHv3ltHky8OLRNwO2UFUeWtRzPOpw2rr7AGkKj7mDU/jwLa51tWDTv+Ia/5gWJUI4mqzZ6q/+cDXcULgWysKHLMCCmBCCtF8uN+eLZwMsftSXgEcQpjkuOjfzggFXnnnK5Unr5SDXAXneTt4HPx8OFieGeMvJL/wO+H1Q7zhGX+AtS1BfZBA6rjnC+dGv6AY0aLYS9RfCs1bjvlqQcTl6XdACkftpH7y7nITJOPavptG+Q/kcSBgGjmMBGAQBIcBlXqEEAX4WAu205d0CrzP271tJw716QxUFs+bjegyyrECaHkLAVSEBuR0mXMYdbkcaLK2KQY+BnphsqRDar7AVCKEUlNs0DuDE1geX3vPa8W+YTupY6j40uHI0bG5sutO4qTqDS33AFzhoZWg2jWZNDzABcKzJlNPJ3diCLKAQkgSR8yw0CybKRn0eHw7v41VKuPQRQwt+xtMZxrgFmtCCUEihNk60vVA6GmOY8LHy3Ud4zElZ0cA2XA5JxWUN3NkNSRrRHtpicFvwpT0GmXxrHQmFcUtoUS/yiAs4NLKjLydWN6aV+sqWN4VSkMOuc+/69ln1YPAFOjnFL/OTG4MgInA9INm14pTSwL03ICHelJ9D9e1CqidNVQUJRPmijUNoMD64Zy++f8VvxfHFAd4qY7vOPOC4Qm3ftSyley1P9c9xsUBHaq9lqtXW1lytRayqpnZsTjNnLaAIYAwv64IQ5jEhG0wxjA+nHYdBI64+PBlbu63Z0DQxa9ykaVNL7TZNG/b7dfMjcl8/qf3imhH85HXON77xCvzvp0BsESG4gIHNRdt4gM8YpEHKM9DGIAOsPO4xMBl8eD1MANQf3r+Uqn0H/G6QJt8x6IpzG/BJARh8+kQYHoSx54O+QtjE5TfFAJowFgjjmTr5uNQ71T/KS7a1HqAJbQUaB+UFIE0BttMSRmgOxKFWO1kYeaK1YKz1SEHjjZUSEb4B2DS7+aGMN+39w4tvpPXDrscUgEqcfdttr6Kdq3gT9lkNL6/6aoFWIsc1vtA6gom4aLIA0xyGsoyBlzvCH3OtLt/6g/7wnr3HzJx+QqGXdQ2qQQ+tt0Ck8dJ8Aa5QVxtGyp8GnE5D6AApBiQUqzv8IICV2+9O0889sdn8irMLXtwCMBrSAkvaq02WGK/4iOMFxaXh1n4sSuCLFj5fM3kAH/1YYGaANuX66odQ2N9Yeu8l106wOY7+VAGoxBlf++Zz62r0EYTwz3in24MSxr4eJQAD3mYa8FYAAiAEsQ4+LTDPMOIfrn3jh7cv3/b91+Cj5zrHzqbZ05+Rys2zVKCMwLbLkSBgtXU7YkB5Cicud2+Jqz91qlAfxBFodXAlrey8O432HqBW2Rzza+el6RecyqsiAhUSWs0LvcSp40mOygaYtKzJ7oiBK19P/OVyKs/o1i6EzqRNpoUNs3Wzh+cHb973vouvn2DzsOijx3BYphJn3/TtrWvN4N30/nZeU563NaABYzcELwZLPOe4MSA+BjzHQQOl4JskegJUdj+78q17Pt3fueu/guVz9CaztLPs8f2vZ/OO6I7jwg2pUYEtAegGdjOtD2UR6GLoTkOCRj/qk38SoOaB/r17U//O+1O1ynkvD/w1WRa8Cn/M5a9uOscfy6senLzGi6CxnJQJaWmp/iVFXubVQsPaL9qEj5cgbGFaNYmu9TNuh/G/5adpPoV8tfy36Z8anvJ/d55Ps7+H/3sdb9Hx7iCA8Zqf+IQdOmSgMeoYvBRQDBsOavI1nnoolMtbUKQP7f3Og5/r3bHr43y9540NXwcSIDZ9lqYCrHvcfOqdfHya2sYPmDAhC1RrqTmUEEi7YxPig9GYJEtBWPpOwIh5Ze2Hu9Nwz36EATdybVwux1eQpk7dkbb8+ssNNv1akz3JahQWAAOBn5hDoBl4ulfYuh7nkyfXxGkCq6ndSORxwRcfT1gAKqzr5Ot3vpDl6KXwdxEdnsYXnLcYC+EBD/x5dNZ+xYejQV1270ZJ/p4Nwud6s8V1D7zhRSuzb/3wmxjWJ3hBCd+gAVJYlmUtox2dGnJ1tsylqcVjLYhyhv+3QSsjWYI68u1ijCSGIuFVa30DP3hwKY0eOWR+4vkyZdsRizcuvbk8//rz0/QZJ3H2xBpVfLTA2h1RXUs0abddEMDL/MWf0nkOkPDgizJpD+TLH0/zo/d1dtr0Ew53/O0Dc83onjPTzMyZvGp3Om7lRFa787L5uq7Wyrr8Ma/S3MX59p1rRfmtQ5e98KFx42/707mZqr4OZl+iH09tBx1CkCAkyBzGQA18OTfD/DCTOrMIAlfl+UGNAhhfw098fzRVh9Y4gGPXC7CeM7CGMegt+KqTBaBy3YWtzZZLfxmjomP3Z7BRBu1AdQLQCkA8UcYTMTzaGnIat8PJ3R4U7QmDLzae8NdUVXjyeuANO/S92NvyPZn1uPHpsngVL1W9uOE/ZwBE6ZMf3nvLjoeQ9XBca1fKAoBBQ9Q4l9klH1w2eMLSGK5/uF8LRa6Gt+raywbTJhRO1NEr8cPdS8Xg7t3N9EkLgI3kWwuQR6Ffucd1Wp4XYiUEnUlbq7km7WGP8+al911y/WRXjxf/uQXweA3/rHy8yK81/D8jBa+uBRaWAXFgFfhURgcjrpBbKzq+1sdNJGoRz1FHiD/WlfPUjC/VUYJQgm7jgzvuS9Mn6rsJSB7QYykalmA3I8AlDLwk7kbuiLiYlYIw4TZMuE8SfPGz4QKY/09/un006L4Ut+XXSowF49HBY6ARAeYcApErInsMtoCzdFSeS/lG0an8kfPUuPJy0hHRlFYbrXD4st/owaWiXuFdEL3qYjdj8Mfuhjr29+EmkYSWnPqaVV3vxkldvvSe131ZvT3Za8MFMKx656A+J8E5ADAGKTTox1aUQeJKBZAwYgs5BsvamsGOM2nqqpAuF4sEVJJaJeUMpUmYLhCjlnppaZ5L6mXmjr0Hiu7CMetnO5pg7YKkDVQN16RlKgkYb5o9kN/y84IvDjdcAGVZ/hLwTHuCQ83tWsSJUNIFSQiOARNdW1VRbBWMvS2r8gKGP+cTKpFbIh4qjkSDJEtr446qCDeX3mJmg9Z0j+crXAF0aLkmZU0MY7cj+9PmotCE+4SWmtHDY39uuABY3ZxmsLQ6YfSh5DIAfJBegRaaJJWlFz89KZIWRUlUksEjI2OqiE2G7ElBKH9CEqoNwdWjhwD+MCGg2PuZ4GOFI/BDEGIgJly3QX+yCmn+v1p678XXPTasT5y64QIAhUVpHQodisSwiIAO4LOg4MgADwO8wtOgQdMqiLhBVGXdTjtUS1SnmudnmnPjLmQkKKp/1KFVLddFVVVF1JECpfVFOmn/+qPFEISEISFI8+vEo1tp/i8OvvrdcAGwTJw1GIbBgwd/1FoPwg0guGisLmScrHRKg5Xnh3F9C0FlQY/50HMDzVhwAa8ylZtbUyIAXyeohC5kpL2D3U8AnnfmsjgIzM6acKv68qX3/XwTbvRz+OfGC0CvNnsCFiOChiu7VZu9aFoRST2tuUSEmdWVUFWYJyASA22VcoF1nEO2zlLp9Us4qorakzeLegRtE9DD/8vtKx7gy2jqeg9LJMB/zc+12lln4vDYhguA2Y7njai6URIOoMCkwF42UJEvCV1uIZ9AB5BFbZesAJcLG00ZSEhLZNoNqA22CcrMGS34klDbEb/CYvMx+F4BqTyMVg1Hyoml5lMLvkSx4QLgQcu9BiF0MzADNk+luBGhwXsx4o0rCvkz5l9ntLhGGZUKGEPz7YEkGYiCXVqspvhwmGsprsvarzzWAPyETex6syuS22GpicSZcF/7C0+40eHhn/K6G3qxXb9LQGRoAzsS+uo/jJAWbrIJ49fmm6hKhjWoagWgdftfjMN1yTG91W1luRxhTMKSSkhG3XLRH88hmHTlIUVDJZq0m19Gecu+pwl8dbvxAigG32FyO6Dhr18ZwZakI2PFARFceBRMwoAqXKcrLjkFTWEGkyiaS47TfCikRwKDbuuw7kddVeVJXHcLD4IGvJRvn9/s5jgbn3/xl9Tc03VtuACO3T/8HuO7S0+oAhijlkEKZGKwNgFjgXcAPaHNJ0Xsggy+4xJBewXSpHKDjkUBZWknNi4yUY8XEDllLWf4hT+9w+h1fsXZzlO32mkZfHS44QJ44CP/nlPU5lqeiBkcPgRKvhXLuAgKGwAFILEMcUbYiqP23jEgwy1kdZGpEw3bmD3W5JzRWp6dk5uhBi5najs/j9Dl1ZHYZHGk/IbHfIbrHp7Cjw0XgHkvRtfwuOpg+A/hNuE7hJagtVCEUOAaDoSsFjTV4o8bEvXXjccVYqWqpmQ/4/bH1aMZiiqLH4jqPYOT0BFLzaZmwn3sB+h0+ZRfR0QAKz/avJORf5Ff5RO+QikPrA1JRrQFbx120WUGuWiYQViH22mbULtxUdr5akPyaunO1ZKzt7AtdeY27eaRKRPu65+W1U7m5SeCIyKA9JnL2OIUH2DFgRUYlFZFAXYCH59ItOlWedv05FioPiZTTnFvizPRucQnW88mUPZ6qffMxT11t4PPf/3TOuFOctzGj4wA6H31j95yC27iw/xkfPDi7f4kYEEWThk/OxNTs5DsXuyUJByIpqsNCyFOJlxf2SGiwF1xC6SYWti2p3fcsZcv/f4FG+Lzzf/ExxETgHiYaur386M+tyRNfroy/pGIT5MErC3FZXIpTaeCszUeJQQ0aaPsD1eICVzV2slA7fGri3Nze6ZPWLh8zxECH4Y2fh+gTtvrwAd+a4n/RvBtaO69/i1KgfmoyVSgufxYu9vaKhygRgBdElHpKNtKYFwhlJ4SnLjyesqezszmNy9d8cYjovktU0fUAsTE8h/962+C2lvRhR/7l1hboNvQOEvLx+jKx4c7Ev6+lK9rTIjkT5JYn7JALYrdaaq4fPnPf/tJPUBfb/Spix1xAWgoh678zRvqsv6X7IF2Jb6lM3mBNposYFtwBTYQhq7nol7lZINoy1EKIQZRce74qd1dnHe/qf+J9x5RzW/HeFQIQMysXfnvbuw0g18FqBsQAvAC8TqWmV/vfKG23kUFhKwtoCUKbONuQo7h6ihU3sAxyK+OPvWHN+YGj3ig88ej5hrc8oU9o/Mv/Fyn7q7hpM/BXWzyQxG/Nw6bGW9bBSgHwGPcNQ4luLPVyEr4oWk+9iLP9w+KtXdWn/wv96rg0XIdxv3RwpT42Pw7HzmbH5J6O6/ZXYrDWbQP0XtE/oaHEEbt7WMUlRX4MRo1ZTjhn3ijbTeW9Bm+dvo/Bp98z7ePpvG1vBy1AmgZnH7bB5/Di72X8EWz1yKMFwDqdkDtaZEf1iGz0DAIq0q/uLkXudzOpP4lHuF+of8X7/pB29bRGB71AhiDdsUV5eye+Wc2w/KXeIH3XED/J+whtimfQSzxpO1O3mfcySP9762ePLo/XXFFaxLjJo7GyP8HbQ/Zix4gHygAAAAASUVORK5CYII=" alt="Dynamics 365 Business Central" width="${sz}" height="${sz}" style="width:${sz}px; height:${sz}px; object-fit:contain; display:inline-block; vertical-align:middle; flex-shrink:0;" />`,
+      dv: (sz = 18) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#107c10"/><ellipse cx="12" cy="8" rx="6" ry="2.4" fill="#9ef0a8"/><path d="M6 8v4c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V8M6 12v4c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4v-4" stroke="#fff" stroke-width="1.5"/></svg>`
+    };
+
+    const ART = {
+      warehouse: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#008272" stroke-width="1.8"><path d="M3 10l9-6 9 6v10H3V10Z" fill="#e6f4f1"/><path d="M7 20v-7h10v7M10 16h4"/></svg>`,
+      site: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0078d4" stroke-width="1.8"><rect x="4" y="4" width="10" height="16" rx="1" fill="#eff6fc"/><rect x="14" y="9" width="6" height="11" rx="1" fill="#deecf9"/><path d="M7 8h4M7 12h4M7 16h4"/></svg>`,
+      van: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0078d4" stroke-width="1.8"><path d="M2 7h12v9H2V7Z" fill="#eff6fc"/><path d="M14 10h4.5l2.5 3v3h-7v-6Z" fill="#deecf9"/><circle cx="6.5" cy="17.5" r="2" fill="#001c3d"/><circle cx="17.5" cy="17.5" r="2" fill="#001c3d"/></svg>`,
+      mobile: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#107c10" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="2.5" fill="#dff6dd"/><path d="M10 6h4M10 17h4"/></svg>`,
+      hospital: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e40032" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3" fill="#fde7e9"/><path d="M12 8v8M8 12h8" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+      motor: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0078d4" stroke-width="1.8"><rect x="5" y="7" width="12" height="10" rx="2" fill="#eff6fc"/><path d="M2 10v4M17 10h4v4h-4M8 7V5h6v2M9 10v4M13 10v4"/></svg>`,
+      building: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="1.5" fill="currentColor" fill-opacity="0.12"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg>`,
+      camp: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#008272" stroke-width="1.8"><path d="M3 18l5-10 5 10H3Z" fill="#e6f4f1"/><path d="M11 18l4-8 6 8H11Z" fill="#d6f1ed"/></svg>`,
+      shield: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#107c10" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3Z" fill="#dff6dd"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+      receipt: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008272" stroke-width="1.8"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21V3Z" fill="#e6f4f1"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>`
+    };
+
+    const ICO = {
+      search: '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>',
+      bell: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2a4 4 0 0 0-4 4v3l-1.5 2h11L12 9V6a4 4 0 0 0-4-4Z"/><path d="M6.5 13a1.5 1.5 0 0 0 3 0"/></svg>',
+      gear: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/></svg>',
+      check: '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>',
+      save: '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2h8l2 2v10H3V2Z"/><path d="M5 2v4h5V2M5 14v-4h6v4"/></svg>',
+      send: '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8l12-5-4 11-2.5-4.5L2 8Z"/></svg>',
+      doc: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6l3 3v9H4V2Z"/><path d="M10 2v3h3"/></svg>',
+      wrench: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10.5 2.5a3 3 0 0 0-3.2 4.8L3 11.6 4.4 13l4.3-4.3a3 3 0 0 0 4.8-3.2l-1.8 1.8-1.4-1.4 1.8-1.8Z"/></svg>',
+      cal: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>',
+      box: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 5.5L8 2.5l5.5 3v5L8 13.5l-5.5-3v-5Z"/><path d="M8 8.5v5M2.5 5.5L8 8.5l5.5-3"/></svg>',
+      cart: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3h2l1.6 7h7l1.4-5H5"/><circle cx="6.5" cy="12.5" r="1"/><circle cx="11.5" cy="12.5" r="1"/></svg>',
+      lock: '<svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="#616161" stroke-width="1.7"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>',
+      clip: '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11.5 4.5l-5.8 5.8a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a3.2 3.2 0 1 0-4.5-4.5L3.8 8.4a4.6 4.6 0 0 0 6.5 6.5l4.2-4.2"/></svg>'
+    };
+
+    const RING_C = 175.93;
+    function ringGaugeSVG(id, pct, color, label) {
+      const offset = (RING_C * (1 - pct / 100)).toFixed(2);
+      return `
+        <div class="ring-wrap">
+          <svg width="76" height="76" viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="28" fill="none" stroke="#e1dfdd" stroke-width="6.5" />
+            <circle id="${id}-arc" class="ring-circle" cx="36" cy="36" r="28" fill="none" stroke="${color}" stroke-width="6.5" stroke-linecap="round"
+              stroke-dasharray="${RING_C}" stroke-dashoffset="${offset}" transform="rotate(-90 36 36)" />
+          </svg>
+          <div class="ring-center">
+            <div id="${id}-txt" class="mono" style="font-size:13.5px; font-weight:800; color:${color};">${pct}%</div>
+            <div style="font-size:8.5px; font-weight:700; color:#616161; text-transform:uppercase;">${label}</div>
+          </div>
+        </div>
+      `;
+    }
+    function setRingGauge(id, pct, txt, color) {
+      const arc = document.getElementById(id + '-arc');
+      const lbl = document.getElementById(id + '-txt');
+      if (arc) {
+        arc.style.strokeDashoffset = (RING_C * (1 - pct / 100)).toFixed(2);
+        if (color) arc.setAttribute('stroke', color);
+      }
+      if (lbl) {
+        lbl.textContent = txt;
+        if (color) lbl.style.color = color;
+      }
+    }
+
+    function suiteBar(type, appName, searchText) {
+      const logo = type === 'fs' ? LOGOS.fs(19) : LOGOS.bc(19);
+      return `
+        <div class="ms-suitebar ${type}">
+          <div class="suite-left">
+            <div class="waffle"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            ${logo}
+            <strong>Dynamics 365</strong>
+            <div class="suite-sep"></div>
+            <span class="suite-app">${appName}</span>
+          </div>
+          <div class="suite-search">${ICO.search}<span>${searchText}</span></div>
+          <div class="suite-right">
+            <span class="suite-ico">${ICO.bell}</span>
+            <span class="suite-ico">${ICO.gear}</span>
+            <div class="avatar">${type === 'fs' ? 'SI' : 'KF'}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function fsSitemap(activeItem) {
+      const items = [
+        { g: 'Service Delivery', list: [
+          { k: 'Cases', i: ICO.doc },
+          { k: 'Work Orders', i: ICO.wrench },
+          { k: 'Schedule Board', i: ICO.cal }
+        ]},
+        { g: 'Commercial', list: [
+          { k: 'Quotes', i: ICO.doc },
+          { k: 'Material Req.', i: ICO.cart },
+          { k: 'Inventory', i: ICO.box }
+        ]}
+      ];
+      return `<div class="fs-sitemap">${items.map(sec =>
+        `<div class="sm-group">${sec.g}</div>` +
+        sec.list.map(x => `<div class="sm-item ${x.k === activeItem ? 'active' : ''}">${x.i}<span>${x.k}</span></div>`).join('')
+      ).join('')}</div>`;
+    }
+
+    function cursorSVG() {
+      return `<svg viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L12.5 13.5L15 20L12.5 21L10 14.5L5 18.5V3Z" fill="#0f172a" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+    }
+
+    function moveCursorTo(curId, targetId, containerId) {
+      const cur = document.getElementById(curId);
+      const tgt = document.getElementById(targetId);
+      const box = document.getElementById(containerId);
+      if (!cur) return;
+      cur.classList.add('visible');
+      if (tgt && box) {
+        const tr = tgt.getBoundingClientRect();
+        const br = box.getBoundingClientRect();
+        if (tr.width > 0 && br.width > 0) {
+          cur.style.left = Math.round(tr.left - br.left + tr.width * 0.55) + 'px';
+          cur.style.top = Math.round(tr.top - br.top + tr.height * 0.65) + 'px';
+        }
+      }
+    }
+
+    function bridgeHTML(idSuffix, label) {
+      return `
+        <div class="sync-bridge">
+          <div class="bridge-tag">${label}</div>
+          <div class="beam-wrap">
+            <svg width="100%" height="34" viewBox="0 0 112 34" fill="none">
+              <line x1="4" y1="17" x2="108" y2="17" stroke="rgba(148,163,184,0.32)" stroke-width="2" />
+              <line id="line-${idSuffix}" x1="4" y1="17" x2="108" y2="17" stroke="#2dd4bf" stroke-width="3" opacity="0.25" />
+              <circle cx="5" cy="17" r="4" fill="#38bdf8" />
+              <circle cx="107" cy="17" r="4" fill="#2dd4bf" />
+            </svg>
+            <div id="pkt-${idSuffix}" class="beam-pill mono">SYNC</div>
+          </div>
+          <div id="sub-${idSuffix}" style="font-size:10px; color:#94a3b8; font-weight:600; text-align:center;">Dataverse</div>
+        </div>
+      `;
+    }
+
+    function fireBeam(idSuffix, text, dir, subText) {
+      const pkt = document.getElementById('pkt-' + idSuffix);
+      const ln = document.getElementById('line-' + idSuffix);
+      const sb = document.getElementById('sub-' + idSuffix);
+      if (!pkt || !ln) return;
+      pkt.classList.remove('shoot-r', 'shoot-l');
+      void pkt.offsetWidth;
+      pkt.textContent = text;
+      ln.setAttribute('opacity', '1');
+      ln.classList.add('dash-active');
+      pkt.classList.add(dir === 'left' ? 'shoot-l' : 'shoot-r');
+      if (sb && subText) sb.textContent = subText;
+    }
+
+    // =========================================================================
+    // SCENES NAVIGATION
+    // =========================================================================
+    const scenes = [
+      { id: 'intro',   short: 'Intro',            kicker: 'KHANSAHEB FACILITIES MANAGEMENT', title: 'Glimpse Into Your Connected Future' },
+      { id: 'arch',    short: 'Architecture',     kicker: 'HIGH-LEVEL ARCHITECTURE', title: 'Dynamics 365 Field Service × Business Central Modules' },
+      { id: 'quote',   short: '1. Quote → Bill',  kicker: 'SCENE 1 · HEALTHCARE (CMC DUBAI)', title: 'Reactive Quote → Auto PO → UAE 5% VAT Invoice' },
+      { id: 'stock',   short: '2. 4-Tier Stock',  kicker: 'SCENE 2 · 100 TECHNICIANS & VANS', title: 'Live Main → Site → Van → Tech Stock (Zero Excel)' },
+      { id: 'procure', short: '3. RFPQ & 3-Way',  kicker: 'SCENE 3 · INDUSTRIAL PROCUREMENT', title: 'MR → Budget Check → RFPQ → 3-Way Match AP' },
+      { id: 'petty',   short: '4. Petty Cash',    kicker: 'SCENE 4 · PRIVATE ESTATES MOBILE', title: 'Site MR → PCR → BC Imprest + 5% Input VAT' },
+      { id: 'ppm',     short: '5. PPM & Billing', kicker: 'SCENE 5 · 8-BUILDING GOVERNMENT', title: 'SFG20 PPM & APNs → Auto Contract Billing' },
+      { id: 'camp',    short: '6. Tech & Camp',   kicker: 'SCENE 6 · SELF-DELIVERY WORKFORCE', title: 'Mobile Time → Project Labor & Camp Costing' },
+      { id: 'wins',    short: '7. Executive Wins',kicker: 'THE BUSINESS CENTRAL ADVANTAGE', title: 'Built to Scale Khansaheb FM' }
+    ];
+
+    let curScene = 0, sceneTimers = [], autoTour = false, tourTimer = null, archTimer = null, archAuto = true, archActiveLane = 'contracts';
+    function clearTimers() {
+      sceneTimers.forEach(t => clearTimeout(t)); sceneTimers = [];
+      if (archTimer) { clearInterval(archTimer); archTimer = null; }
+    }
+    function at(ms, fn) { sceneTimers.push(setTimeout(fn, ms)); }
+
+    document.getElementById('top-brand').innerHTML = `${LOGOS.kfm(34)}<div><div style="font-size:11px; font-weight:700; color:var(--stage-muted);">Field Service × Business Central</div></div>`;
+
+    function renderDock() {
+      document.getElementById('dock').innerHTML =
+        `<button class="dock-btn" onclick="prevScene()">◀</button><div class="dock-sep"></div>` +
+        scenes.map((s, i) => `<button class="dock-btn ${i === curScene ? 'active' : ''}" onclick="goScene(${i})">${s.short}</button>`).join('') +
+        `<div class="dock-sep"></div><button class="dock-btn" onclick="nextScene()">▶</button>`;
+    }
+
+    function goScene(idx) {
+      clearTimers(); curScene = idx; const sc = scenes[idx];
+      document.getElementById('top-kicker').textContent = sc.kicker;
+      document.getElementById('top-title').textContent = sc.title;
+      document.getElementById('btn-replay').style.display = (idx >= 2 && idx <= 7) ? 'inline-flex' : 'none';
+      renderDock();
+
+      const stage = document.getElementById('stage');
+      if (sc.id === 'intro') renderIntro(stage);
+      else if (sc.id === 'arch') renderArchScene(stage);
+      else if (sc.id === 'quote') renderQuoteScene(stage);
+      else if (sc.id === 'stock') renderStockScene(stage);
+      else if (sc.id === 'procure') renderProcureScene(stage);
+      else if (sc.id === 'petty') renderPettyScene(stage);
+      else if (sc.id === 'ppm') renderPpmScene(stage);
+      else if (sc.id === 'camp') renderCampScene(stage);
+      else if (sc.id === 'wins') renderWinsScene(stage);
+
+      if (autoTour) {
+        clearTimeout(tourTimer);
+        tourTimer = setTimeout(() => {
+          if (curScene < scenes.length - 1) goScene(curScene + 1);
+          else toggleAutoTour();
+        }, (idx === 0 || idx === 1) ? 6000 : idx === scenes.length - 1 ? 6500 : 9000);
+      }
+    }
+    function nextScene() { goScene((curScene + 1) % scenes.length); }
+    function prevScene() { goScene((curScene - 1 + scenes.length) % scenes.length); }
+    function replayScene() { goScene(curScene); }
+    function toggleAutoTour() {
+      autoTour = !autoTour;
+      document.getElementById('btn-tour').textContent = autoTour ? '⏸ Pause Deck' : '▶ Auto-Play Deck';
+      if (autoTour) { if (curScene === scenes.length - 1) goScene(0); else goScene(curScene); }
+      else clearTimeout(tourTimer);
+    }
+    function toggleFS() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextScene();
+      else if (e.key === 'ArrowLeft') prevScene();
+      else if (e.key === ' ') { e.preventDefault(); replayScene(); }
+    });
+
+    // =========================================================================
+    // SCENE 0: INTRO — EXECUTIVE UAE SKYLINE KEYNOTE COVER
+    // =========================================================================
+    function renderIntro(stage) {
+      stage.innerHTML = `
+        <div class="intro-cover">
+          <svg class="skyline-bg" viewBox="0 0 1200 200" fill="none">
+            <path d="M0 200V155H55V115H95V155H140V80L165 65V155H210V95H260V155H310V55H345V155H395V110H450V155H505V18L515 2L525 18V155H580V92H635V155H690V60H735V155H790V110H845V155H895V72L920 72V155H975V105H1035V155H1090V85H1145V155H1200V200H0Z" fill="#38bdf8"/>
+          </svg>
+
+          <div class="logo-lockup">
+            <div class="logo-pill" style="padding:7px 10px;">${LOGOS.kfm(38)}</div>
+            <span style="color:#64748b; font-weight:800;">×</span>
+            <div class="logo-pill" style="border-color:rgba(56,189,248,0.4);">${LOGOS.fs(28)}<span>Dynamics 365 Field Service</span></div>
+            <span style="color:#2dd4bf; font-weight:900; font-size:18px;">⇄</span>
+            <div class="logo-pill" style="border-color:rgba(45,212,191,0.45);">${LOGOS.bc(28)}<span>Dynamics 365 Business Central</span></div>
+          </div>
+
+          <h1 class="hero-big">Field Service Executes.<br/><span class="grad-accent">Business Central Accounts.</span></h1>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; z-index:2;">
+            <span class="win-chip lit">✓ Native Microsoft Cloud</span>
+            <span class="win-chip lit">✓ Zero Excel Uploads</span>
+            <span class="win-chip lit">✓ Automated UAE 5% VAT</span>
+            <span class="win-chip lit">✓ Live Contract Margin</span>
+          </div>
+
+          <button class="pill-btn primary" style="padding:13px 28px; font-size:14px; z-index:2;" onclick="goScene(1)">
+            Explore Architecture &amp; Live Flows →
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCENE 1 (ARCH): SPOTLIGHT CONDUIT REFERENCE ARCHITECTURE
+    // =========================================================================
+    const archOrder = ['contracts', 'inventory', 'procure', 'finance'];
+    const archFlows = {
+      contracts: { idx: 1, title: 'Contracts & Billing',   down: 'SLA & Multi-Building PPM Completed',       up: 'Auto 5% VAT Invoice & Credit Status',    tag: 'IFRS 15 · AI Scheduling Agent',                      targetScene: 6, targetLabel: 'See PPM & Billing →' },
+      inventory: { idx: 2, title: '4-Tier Inventory Sync', down: 'Mobile Parts Consumed on Work Order',      up: 'Live Main / Site / Van Stock & Reorder', tag: 'Native Location Sync · Direct Transfers',                         targetScene: 3, targetLabel: 'See 4-Tier Stock →' },
+      procure:   { idx: 3, title: 'Procurement & AP Match',down: 'Approved Quote & Material Req. (MR)',      up: 'Budget Check, Live Cost & PO ETA',       tag: 'RFPQ · 3-Way AP Match',                                    targetScene: 4, targetLabel: 'See RFPQ & 3-Way →' },
+      finance:   { idx: 4, title: 'Finance, Camp & WPS',   down: 'Tech Shift Hours & OCR Petty Cash (PCR)',  up: 'Site Float Balance & Project Margin',    tag: 'UAE 5% Input VAT · Camp Dimensions',                       targetScene: 5, targetLabel: 'See Petty Cash →' },
+      all:       { idx: 0, title: 'Full Stack Overview',   down: 'Real-Time Operational Triggers',           up: 'Live Financial, Stock & Credit Controls',tag: 'Native Dataverse Sync · Click any module to focus',targetScene: 2, targetLabel: 'Watch Live Transactions →' }
+    };
+
+    function conduitSVG() {
+      return `
+        <svg width="64" height="34" viewBox="0 0 64 34" fill="none">
+          <line x1="20" y1="2" x2="20" y2="30" stroke="rgba(148,163,184,0.28)" stroke-width="1.5" stroke-dasharray="3 3" />
+          <line x1="20" y1="2" x2="20" y2="30" class="beam-down" />
+          <polyline points="15.5,25.5 20,31 24.5,25.5" stroke="rgba(148,163,184,0.38)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="tip-down" />
+          <circle cx="20" cy="4" r="3.4" class="orb-down" />
+
+          <line x1="44" y1="4" x2="44" y2="32" stroke="rgba(148,163,184,0.28)" stroke-width="1.5" stroke-dasharray="3 3" />
+          <line x1="44" y1="4" x2="44" y2="32" class="beam-up" />
+          <polyline points="39.5,8.5 44,3 48.5,8.5" stroke="rgba(148,163,184,0.38)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="tip-up" />
+          <circle cx="44" cy="30" r="3.4" class="orb-up" />
+        </svg>
+      `;
+    }
+
+    function conduitRowHTML() {
+      return `<div class="arch-conduit-grid">${archOrder.map(k => `<div class="conduit-col lane-${k}" data-conduit="${k}" onclick="setArchFilter('${k}', true)">${conduitSVG()}</div>`).join('')}</div>`;
+    }
+
+    function startArchCycle() {
+      if (archTimer) clearInterval(archTimer);
+      archTimer = setInterval(() => {
+        if (!archAuto || curScene !== 1) return;
+        const nextIdx = (archOrder.indexOf(archActiveLane) + 1) % archOrder.length;
+        setArchFilter(archOrder[nextIdx], false);
+      }, 4500);
+    }
+
+    function stopArchCycle() {
+      if (archTimer) { clearInterval(archTimer); archTimer = null; }
+      archAuto = false;
+      const ab = document.getElementById('af-auto');
+      if (ab) ab.textContent = '▶ Auto-Spotlight';
+    }
+
+    function toggleArchAuto() {
+      if (archAuto) {
+        stopArchCycle();
+      } else {
+        archAuto = true;
+        const ab = document.getElementById('af-auto');
+        if (ab) ab.textContent = '⏸ Pause Spotlight';
+        if (archActiveLane === 'all') setArchFilter('contracts', false);
+        startArchCycle();
+      }
+    }
+
+    function renderArchScene(stage) {
+      archAuto = true;
+      archActiveLane = 'contracts';
+      stage.innerHTML = `
+        <div class="arch-stack">
+          <div class="arch-layer fs">
+            ${suiteBar('fs', 'Front-Office Operations · Dynamics 365 Field Service', 'Cases · WOs · Mobile')}
+            <div class="arch-4col">
+              <div class="arch-card lane-contracts" data-lane="contracts" onclick="setArchFilter('contracts', true)" style="border-top:3px solid var(--fs-blue);">
+                <div class="arch-card-t"><span>Accounts, Sites &amp; PPM</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>Multi-Building · SFG20</span><span style="color:var(--fs-blue);">${ART.site}</span></div>
+              </div>
+              <div class="arch-card lane-inventory" data-lane="inventory" onclick="setArchFilter('inventory', true)" style="border-top:3px solid var(--fs-blue);">
+                <div class="arch-card-t"><span>Work Orders &amp; Mobile</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>~100 Techs · Van Stock</span><span>${ART.van}</span></div>
+              </div>
+              <div class="arch-card lane-procure" data-lane="procure" onclick="setArchFilter('procure', true)" style="border-top:3px solid var(--fs-blue);">
+                <div class="arch-card-t"><span>Quotes &amp; Material Req.</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>Estimation · MR</span><span>${ART.motor}</span></div>
+              </div>
+              <div class="arch-card lane-finance" data-lane="finance" onclick="setArchFilter('finance', true)" style="border-top:3px solid var(--fs-blue);">
+                <div class="arch-card-t"><span>Time &amp; Petty Cash App</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>Shift Hours · PCR App</span><span>${ART.receipt}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-bridge-wrap">
+            ${conduitRowHTML()}
+            <div class="arch-hud lane-contracts" id="arch-hud">
+              <div class="arch-hud-top">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  ${LOGOS.dv(18)}
+                  <span class="hud-flow-tag" id="hud-flow-badge">FLOW 1 OF 4 · CONTRACTS &amp; BILLING</span>
+                  <span class="hud-wave-tag" id="hud-wave">IFRS 15 · AI Scheduling Agent</span>
+                </div>
+                <button class="pill-btn primary" id="hud-jump" style="padding:5px 13px; font-size:11px;" onclick="goScene(6)">See PPM &amp; Billing →</button>
+              </div>
+              <div class="arch-hud-grid">
+                <div class="hud-payload"><span class="hud-dir down">↓ FS → BC</span><span id="hud-down">SLA &amp; Multi-Building PPM Completed</span></div>
+                <div class="hud-payload"><span class="hud-dir up">↑ BC → FS</span><span id="hud-up">Auto 5% VAT Invoice &amp; Credit Status</span></div>
+              </div>
+            </div>
+            ${conduitRowHTML()}
+          </div>
+
+          <div class="arch-layer bc">
+            ${suiteBar('bc', 'Back-Office ERP · Dynamics 365 Business Central', 'GL · Stock · AP · Billing')}
+            <div class="arch-4col" style="background:#fff;">
+              <div class="arch-card lane-contracts" data-lane="contracts" onclick="setArchFilter('contracts', true)" style="border-top:3px solid var(--bc-teal);">
+                <div class="arch-card-t"><span>Contracts &amp; Billing</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>Subscriptions · Auto 5% VAT</span><span class="st st-teal">IFRS 15</span></div>
+              </div>
+              <div class="arch-card lane-inventory" data-lane="inventory" onclick="setArchFilter('inventory', true)" style="border-top:3px solid var(--bc-green);">
+                <div class="arch-card-t"><span>4-Tier Inventory</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>Main · Site · Van · FIFO</span><span>${ART.warehouse}</span></div>
+              </div>
+              <div class="arch-card lane-procure" data-lane="procure" onclick="setArchFilter('procure', true)" style="border-top:3px solid var(--bc-amber);">
+                <div class="arch-card-t"><span>Procurement &amp; AP</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>Budgets · RFPQ · 3-Way Match</span><span>${ART.shield}</span></div>
+              </div>
+              <div class="arch-card lane-finance" data-lane="finance" onclick="setArchFilter('finance', true)" style="border-top:3px solid var(--fs-blue);">
+                <div class="arch-card-t"><span>Finance, Camp &amp; WPS</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>GL · 5% VAT · Camp Dims</span><span>${ART.camp}</span></div>
+              </div>
+            </div>
+            <div class="arch-base">
+              <span>Single Financial Core: General Ledger · UAE 5% VAT (FTA) · Live Contract P&amp;L</span>
+              <span class="st st-teal">Native Warehouse-to-Location Sync · Convert to Customer Asset ✓ · AI Scheduling Agent</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="win-strip" style="margin-top:11px;">
+          <button class="arch-pill active" id="af-contracts" onclick="setArchFilter('contracts', true)">1. Contracts</button>
+          <button class="arch-pill" id="af-inventory" onclick="setArchFilter('inventory', true)">2. Inventory</button>
+          <button class="arch-pill" id="af-procure" onclick="setArchFilter('procure', true)">3. Procurement</button>
+          <button class="arch-pill" id="af-finance" onclick="setArchFilter('finance', true)">4. Finance &amp; Camp</button>
+          <button class="arch-pill" id="af-all" onclick="setArchFilter('all', true)">Overview</button>
+          <button class="pill-btn" id="af-auto" onclick="toggleArchAuto()">⏸ Pause Spotlight</button>
+        </div>
+      `;
+      setArchFilter('contracts', false);
+      startArchCycle();
+    }
+
+    function setArchFilter(lane, userClick) {
+      if (userClick) stopArchCycle();
+      archActiveLane = lane;
+      ['all', 'contracts', 'inventory', 'procure', 'finance'].forEach(k => {
+        const b = document.getElementById('af-' + k);
+        if (b) b.classList.toggle('active', k === lane);
+      });
+
+      document.querySelectorAll('[data-lane]').forEach(el => {
+        if (lane === 'all') el.classList.remove('arch-dim', 'arch-lit');
+        else if (el.getAttribute('data-lane') === lane) { el.classList.add('arch-lit'); el.classList.remove('arch-dim'); }
+        else { el.classList.add('arch-dim'); el.classList.remove('arch-lit'); }
+      });
+
+      document.querySelectorAll('[data-conduit]').forEach(el => {
+        if (lane === 'all') el.classList.remove('conduit-dim', 'conduit-lit');
+        else if (el.getAttribute('data-conduit') === lane) { el.classList.add('conduit-lit'); el.classList.remove('conduit-dim'); }
+        else { el.classList.add('conduit-dim'); el.classList.remove('conduit-lit'); }
+      });
+
+      const f = archFlows[lane] || archFlows.all;
+      const hud = document.getElementById('arch-hud');
+      if (hud) hud.className = 'arch-hud lane-' + lane;
+      const fb = document.getElementById('hud-flow-badge');
+      if (fb) fb.textContent = (f.idx ? `FLOW ${f.idx} OF 4 · ` : '') + f.title.toUpperCase();
+      const hw = document.getElementById('hud-wave');
+      if (hw) hw.textContent = f.tag;
+      const hd = document.getElementById('hud-down');
+      if (hd) hd.textContent = f.down;
+      const hu = document.getElementById('hud-up');
+      if (hu) hu.textContent = f.up;
+      const hj = document.getElementById('hud-jump');
+      if (hj) { hj.textContent = f.targetLabel; hj.setAttribute('onclick', 'goScene(' + f.targetScene + ')'); }
+    }
+
+    // =========================================================================
+    // SCENE 2 (QUOTE): SPLIT DESKTOP LIVE FORMS + ANIMATED MARGIN RING
+    // =========================================================================
+    function renderQuoteScene(stage) {
+      stage.innerHTML = `
+        <div class="split-stage">
+          <div class="d365-win" id="s1-fs">
+            <div class="v-cursor" id="s1-cur" style="top:180px; left:280px;">${cursorSVG()}</div>
+            ${suiteBar('fs', 'Field Service', 'Search quotes & WOs...')}
+            <div class="fs-body">
+              ${fsSitemap('Quotes')}
+              <div class="fs-main">
+                <div class="fluent-cmd">
+                  <span class="f-btn">${ICO.save} Save</span>
+                  <div class="cmd-div"></div>
+                  <span class="f-btn primary" id="s1-btn-approve">${ICO.check} Approve Quote</span>
+                  <span class="f-btn" id="s1-btn-complete">${ICO.wrench} Complete WO</span>
+                </div>
+                <div class="fs-form-head">
+                  <div class="fs-head-top">
+                    <div>
+                      <div class="fs-rec-title">${ART.hospital}<span>QT-9021 · Chiller #2 Compressor</span></div>
+                      <div class="fs-rec-sub">Healthcare · CMC Hospital Dubai (Zone B2)</div>
+                    </div>
+                    <div class="fs-head-kpis">
+                      <div class="fs-hk"><div class="fs-hk-val" id="s1-h-st">Pending</div><div class="fs-hk-lbl">Status</div></div>
+                      <div class="fs-hk"><div class="fs-hk-val mono">AED 26,288</div><div class="fs-hk-lbl">Quote PDF</div></div>
+                    </div>
+                  </div>
+                  <div class="fs-tabs"><span class="fs-tab active">Summary</span><span class="fs-tab">Estimation</span><span class="fs-tab">Work Order</span></div>
+                </div>
+                <div class="bpf-track">
+                  <div class="bpf-node done"><span class="bpf-dot">✓</span>Case P1</div>
+                  <div class="bpf-bar-line"></div>
+                  <div class="bpf-node active" id="s1-b2"><span class="bpf-dot">2</span>Quote</div>
+                  <div class="bpf-bar-line"></div>
+                  <div class="bpf-node" id="s1-b3"><span class="bpf-dot">3</span>WO-44910</div>
+                  <div class="bpf-bar-line"></div>
+                  <div class="bpf-node" id="s1-b4"><span class="bpf-dot">4</span>Billed</div>
+                </div>
+                <div class="fs-canvas">
+                  <div class="f-card" id="s1-qcard">
+                    <div class="f-sec-title"><span>Quotation Summary</span><span class="st st-amber" id="s1-qpill">Awaiting Approval</span></div>
+                    <div class="f-row"><span class="f-lbl">Account</span><div class="f-input"><span class="f-lookup">CMC Hospital Dubai</span></div></div>
+                    <div class="f-row"><span class="f-lbl">BC Live Unit Cost</span><div class="f-input mono"><span>AED 18,500.00</span>${ICO.lock}</div></div>
+                    <div class="f-row"><span class="f-lbl">Client LPO</span><div class="f-input" id="s1-lpo"><span>Pending Upload</span></div></div>
+                  </div>
+                  <div class="f-card" id="s1-wcard">
+                    <div class="f-sec-title"><span>Linked Work Order · WO-44910</span><span class="st st-blue" id="s1-wpill">Scheduled</span></div>
+                    <div class="f-row"><span class="f-lbl">SFG20 Checklist</span><div class="f-input" id="s1-sfg"><span>0 / 18 Checks</span></div></div>
+                    <div class="f-row"><span class="f-lbl">ERP Tax Invoice</span><div class="f-input mono" id="s1-inv"><span>—</span>${ICO.lock}</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${bridgeHTML('s1', 'QUOTE → ERP')}
+
+          <div class="d365-win" id="s1-bc">
+            ${suiteBar('bc', 'Business Central | Khansaheb FM LLC', 'Tell me (Alt+Q)')}
+            <div class="bc-navstrip">
+              <div class="bc-menus"><span>Finance</span><span class="active">Purchasing &amp; Sales</span><span>Inventory</span><span>Projects</span></div>
+              <span class="st st-teal mono">PRJ-CMC-2026</span>
+            </div>
+            <div class="bc-notif" id="s1-notif"><span>✓ Posted Sales Invoice INV-2026-4102 (AED 27,602.40 incl. 5% UAE VAT)</span><span>GL OK</span></div>
+            <div class="bc-workspace">
+              <div class="bc-doc">
+                <div class="bc-doc-header">
+                  <div class="bc-doc-title" id="s1-btitle">Purchase Order · PO-7821</div>
+                  <span class="st st-blue" id="s1-bpill">Awaiting Trigger</span>
+                </div>
+                <div>
+                  <div class="bc-fasttab">⌄ General</div>
+                  <div class="bc-fields-2">
+                    <div class="bc-fld"><span>Party</span><span id="s1-bparty">York UAE LLC</span></div>
+                    <div class="bc-fld"><span>Date</span><span class="mono">24/11/2026</span></div>
+                    <div class="bc-fld"><span>Project</span><span class="mono">PRJ-CMC-2026</span></div>
+                    <div class="bc-fld"><span>VAT Group</span><span class="mono">UAE-STD-5%</span></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="bc-fasttab">⌄ Lines</div>
+                  <table class="bc-table">
+                    <thead><tr><th>Description</th><th>Loc / Dim</th><th>Status</th><th>Amount (AED)</th></tr></thead>
+                    <tbody>
+                      <tr class="bc-tr" id="s1-r1"><td>PO-7821 · COMP-YORK-45T</td><td class="mono">SITE-CMC</td><td><span class="st st-green">GRN ✓</span></td><td class="mono">18,500.00</td></tr>
+                      <tr class="bc-tr" id="s1-r2"><td>WO-44910 · Out-of-Scope Rev</td><td class="mono">PRJ-CMC</td><td><span class="st st-teal">Billed</span></td><td class="mono">26,288.00</td></tr>
+                      <tr class="bc-tr sel" id="s1-r3"><td><strong>UAE Output VAT (5% FTA)</strong></td><td class="mono">TRN-UAE</td><td><span class="st st-green">Posted</span></td><td class="mono"><strong>1,314.40</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="bc-totals">
+                  <div class="bc-tot-item"><div class="bc-tot-lbl">Excl. VAT</div><div class="bc-tot-val mono" id="s1-t1">0.00</div></div>
+                  <div class="bc-tot-item"><div class="bc-tot-lbl">5% UAE VAT</div><div class="bc-tot-val mono" id="s1-t2">0.00</div></div>
+                  <div class="bc-tot-item"><div class="bc-tot-lbl">Total (AED)</div><div class="bc-tot-val mono" id="s1-t3" style="color:var(--bc-teal);">0.00</div></div>
+                </div>
+              </div>
+
+              <div class="bc-factbox">
+                <div class="fb-title">FactBox · Live KPIs</div>
+                <div class="bc-cue" id="s1-c1"><div class="bc-cue-num mono" id="s1-n1">0</div><div class="bc-cue-lbl">Auto POs Created</div></div>
+                <div class="fb-meta" style="align-items:center; padding:8px;">
+                  ${ringGaugeSVG('s1-ring', 0, '#107c10', 'Job Margin')}
+                </div>
+                <div class="fb-meta">
+                  <div class="fb-row"><span>${ICO.clip} LPO-8841.pdf</span><span style="color:var(--bc-green);">✓</span></div>
+                  <div class="fb-row"><span>${ICO.clip} SFG20_Rpt</span><span id="s1-att" style="color:var(--fs-muted);">—</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="win-strip">
+          <div class="win-chip" id="s1-w1">✓ Live BC Cost in Quotes</div>
+          <div class="win-chip" id="s1-w2">✓ Auto PO &amp; GRN</div>
+          <div class="win-chip" id="s1-w3">✓ Instant UAE 5% VAT Invoice</div>
+          <div class="win-chip" id="s1-w4">✓ Real-Time 29.6% Margin</div>
+        </div>
+      `;
+
+      const cur = document.getElementById('s1-cur');
+      at(400, () => { document.getElementById('s1-fs').classList.add('glow-fs'); moveCursorTo('s1-cur', 's1-btn-approve', 's1-fs'); });
+      at(1150, () => { cur.classList.add('click'); document.getElementById('s1-btn-approve').classList.add('clicking'); });
+      at(1420, () => {
+        cur.classList.remove('click'); document.getElementById('s1-btn-approve').classList.remove('clicking');
+        document.getElementById('s1-h-st').textContent = 'Approved';
+        document.getElementById('s1-qpill').className = 'st st-green'; document.getElementById('s1-qpill').textContent = 'Approved ✓';
+        document.getElementById('s1-lpo').innerHTML = '<span style="color:var(--bc-green);">LPO-8841.pdf Attached ✓</span>';
+        document.getElementById('s1-qcard').classList.add('flash-green');
+        document.getElementById('s1-b2').className = 'bpf-node done'; document.getElementById('s1-b2').querySelector('.bpf-dot').textContent = '✓';
+        document.getElementById('s1-b3').className = 'bpf-node active';
+        document.getElementById('s1-w1').classList.add('lit');
+        fireBeam('s1', 'QUOTE → PO', 'right', 'Power Automate');
+      });
+      at(2350, () => {
+        document.getElementById('s1-fs').classList.remove('glow-fs');
+        document.getElementById('s1-bc').classList.add('glow-bc');
+        document.getElementById('s1-bpill').className = 'st st-green'; document.getElementById('s1-bpill').textContent = 'Received (GRN)';
+        document.getElementById('s1-r1').classList.add('show');
+        document.getElementById('s1-n1').textContent = '1'; document.getElementById('s1-c1').classList.add('pop');
+        document.getElementById('s1-w2').classList.add('lit');
+      });
+      at(3800, () => { document.getElementById('s1-bc').classList.remove('glow-bc'); document.getElementById('s1-fs').classList.add('glow-fs'); moveCursorTo('s1-cur', 's1-btn-complete', 's1-fs'); });
+      at(4550, () => { cur.classList.add('click'); document.getElementById('s1-btn-complete').classList.add('clicking'); });
+      at(4820, () => {
+        cur.classList.remove('click'); document.getElementById('s1-btn-complete').classList.remove('clicking');
+        document.getElementById('s1-wpill').className = 'st st-green'; document.getElementById('s1-wpill').textContent = 'Completed ✓';
+        document.getElementById('s1-sfg').innerHTML = '<span style="color:var(--bc-green);">18 / 18 Passed ✓</span>';
+        document.getElementById('s1-wcard').classList.add('flash-green');
+        document.getElementById('s1-b3').className = 'bpf-node done'; document.getElementById('s1-b3').querySelector('.bpf-dot').textContent = '✓';
+        document.getElementById('s1-b4').className = 'bpf-node active';
+        fireBeam('s1', 'WO → INVOICE', 'right', 'Native BC-FS Sync');
+      });
+      at(5700, () => {
+        document.getElementById('s1-fs').classList.remove('glow-fs');
+        document.getElementById('s1-bc').classList.add('glow-bc');
+        document.getElementById('s1-btitle').textContent = 'Posted Sales Invoice · INV-2026-4102';
+        document.getElementById('s1-bparty').textContent = 'CMC Hospital Dubai';
+        document.getElementById('s1-bpill').textContent = 'Posted ✓';
+        document.getElementById('s1-r2').classList.add('show'); document.getElementById('s1-r3').classList.add('show');
+        document.getElementById('s1-t1').textContent = '26,288.00'; document.getElementById('s1-t2').textContent = '1,314.40'; document.getElementById('s1-t3').textContent = '27,602.40';
+        setRingGauge('s1-ring', 29.6, '29.6%', '#107c10');
+        document.getElementById('s1-att').textContent = '✓'; document.getElementById('s1-att').style.color = 'var(--bc-green)';
+        document.getElementById('s1-notif').classList.add('show');
+        document.getElementById('s1-w3').classList.add('lit'); document.getElementById('s1-w4').classList.add('lit');
+      });
+      at(6900, () => fireBeam('s1', 'INV-4102 ✓', 'left', 'Status Sync'));
+      at(7700, () => {
+        document.getElementById('s1-inv').innerHTML = '<span style="color:var(--bc-green);">INV-2026-4102 (Posted)</span>' + ICO.lock;
+        document.getElementById('s1-b4').className = 'bpf-node done'; document.getElementById('s1-b4').querySelector('.bpf-dot').textContent = '✓';
+      });
+    }
+
+    // =========================================================================
+    // SCENE 3 (STOCK): 4-TIER PIPELINE (TOP) + MOBILE & LEDGER SPLIT (BOTTOM)
+    // =========================================================================
+    function renderStockScene(stage) {
+      stage.innerHTML = `
+        <div style="width:100%; max-width:1280px; margin:0 auto;">
+          <!-- TOP ILLUSTRATED 4-TIER WAREHOUSE PIPELINE -->
+          <div class="pipeline-top">
+            <div class="pipe-node" id="s2-p1">
+              ${ART.warehouse}
+              <div><div class="pipe-num mono" id="s2-q1">140</div><div class="pipe-lbl">Al Quoz Main</div></div>
+            </div>
+            <div class="pipe-arrow" style="text-align:center;"><svg width="42" height="14" viewBox="0 0 42 14"><line x1="2" y1="7" x2="36" y2="7" stroke="#2dd4bf" stroke-width="2.5" class="dash-active"/><polyline points="32,3 38,7 32,11" fill="none" stroke="#2dd4bf" stroke-width="2"/></svg></div>
+            <div class="pipe-node" id="s2-p2">
+              ${ART.site}
+              <div><div class="pipe-num mono">38</div><div class="pipe-lbl">Site Stores</div></div>
+            </div>
+            <div class="pipe-arrow" style="text-align:center;"><svg width="42" height="14" viewBox="0 0 42 14"><line x1="2" y1="7" x2="36" y2="7" stroke="#38bdf8" stroke-width="2.5" class="dash-active"/><polyline points="32,3 38,7 32,11" fill="none" stroke="#38bdf8" stroke-width="2"/></svg></div>
+            <div class="pipe-node" id="s2-p3">
+              ${ART.van}
+              <div><div class="pipe-num mono" id="s2-q3">12</div><div class="pipe-lbl">Van DXB-14</div></div>
+            </div>
+            <div class="pipe-arrow" style="text-align:center;"><svg width="42" height="14" viewBox="0 0 42 14"><line x1="2" y1="7" x2="36" y2="7" stroke="#00d084" stroke-width="2.5" class="dash-active"/><polyline points="32,3 38,7 32,11" fill="none" stroke="#00d084" stroke-width="2"/></svg></div>
+            <div class="pipe-node" id="s2-p4" style="border-left-color:var(--bc-green);">
+              ${ART.mobile}
+              <div><div class="pipe-num mono" id="s2-q4" style="color:var(--bc-green);">0</div><div class="pipe-lbl">Used on WO</div></div>
+            </div>
+          </div>
+
+          <!-- BOTTOM: MOBILE APP + LIVE BC LEDGER -->
+          <div class="split-stage">
+            <div class="phone-wrap">
+              <div class="iphone" id="s2-phone">
+                <div class="v-cursor" id="s2-cur" style="top:200px; left:180px;">${cursorSVG()}</div>
+                <div class="iphone-screen" style="min-height:368px;">
+                  <div class="ios-status"><span>9:41</span><div class="dynamic-island"></div><span>5G</span></div>
+                  <div class="mob-appbar">
+                    <div><div style="font-size:12px; font-weight:700;">Field Service Mobile</div><div style="font-size:10px; opacity:0.8;">Tech: Ahmed K. · VAN-DXB-14</div></div>
+                    <span class="st st-teal">BC Live</span>
+                  </div>
+                  <div class="mob-body">
+                    <div class="f-card" id="s2-vcard" style="padding:9px;">
+                      <div class="f-sec-title" style="margin-bottom:4px;"><span>Van Stock Balance</span><span class="st st-blue">HEPA-F9</span></div>
+                      <div class="bc-fld"><span>On Hand in Van</span><span class="mono" id="s2-mqty" style="color:var(--fs-blue);">12 pcs</span></div>
+                      <div class="bc-fld"><span>Consumed on WO-45102</span><span class="mono">4 pcs</span></div>
+                    </div>
+                    <div style="margin-top:auto;"><div class="mob-cta" id="s2-cta">Complete &amp; Consume Parts</div></div>
+                  </div>
+                  <div class="mob-tabbar"><span>Bookings</span><span class="active">Inventory</span><span>Assets</span></div>
+                </div>
+              </div>
+            </div>
+
+            ${bridgeHTML('s2', 'LIVE STOCK')}
+
+            <div class="d365-win" id="s2-bc">
+              ${suiteBar('bc', 'Business Central | Item Ledger & Reorder', 'Tell me (Alt+Q)')}
+              <div class="bc-notif" id="s2-notif"><span>✓ Item Ledger Posted (-4 VAN-DXB-14) · Project COGS AED 580.00</span><span>FIFO</span></div>
+              <div class="bc-workspace" style="min-height:332px;">
+                <div class="bc-doc">
+                  <div class="bc-doc-header"><div class="bc-doc-title">Item Ledger Entries · HEPA-F9</div><span class="st st-green">FIFO Valued</span></div>
+                  <table class="bc-table">
+                    <thead><tr><th>Entry Type</th><th>Location</th><th>Qty</th><th>Cost (AED)</th></tr></thead>
+                    <tbody>
+                      <tr class="bc-tr" id="s2-r1"><td>Direct Transfer (TO-3091)</td><td class="mono">MAIN → VAN-14</td><td class="mono" style="color:var(--bc-green);">+10</td><td class="mono">0.00</td></tr>
+                      <tr class="bc-tr sel" id="s2-r2"><td><strong>Project Usage (WO-45102)</strong></td><td class="mono">VAN-DXB-14</td><td class="mono" style="color:var(--bc-red);"><strong>-4</strong></td><td class="mono"><strong>580.00</strong></td></tr>
+                      <tr class="bc-tr" id="s2-r3"><td>GL COGS Posting</td><td class="mono">PRJ-BBTOWER</td><td>Auto</td><td class="mono">Dr 580.00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="bc-factbox">
+                  <div class="fb-title">Reorder FactBox</div>
+                  <div class="bc-cue green"><div class="bc-cue-num mono">145</div><div class="bc-cue-lbl">Unit Cost (AED)</div></div>
+                  <div class="bc-cue amber" id="s2-reord"><div class="bc-cue-num mono" id="s2-reval">OK</div><div class="bc-cue-lbl">Min/Max Alert</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="win-strip">
+            <div class="win-chip" id="s2-w1">✓ Barcode Van Transfer</div>
+            <div class="win-chip" id="s2-w2">✓ Native Location Sync</div>
+            <div class="win-chip" id="s2-w3">✓ Instant FIFO COGS</div>
+            <div class="win-chip" id="s2-w4">✓ Auto Reorder Trigger</div>
+            <div class="win-chip" id="s2-w5">✓ One-Step Direct Transfers</div>
+          </div>
+        </div>
+      `;
+
+      const cur = document.getElementById('s2-cur');
+      at(450, () => {
+        document.getElementById('s2-bc').classList.add('glow-bc');
+        document.getElementById('s2-r1').classList.add('show');
+        document.getElementById('s2-q1').textContent = '130';
+        document.getElementById('s2-q3').textContent = '22';
+        document.getElementById('s2-p1').classList.add('lit'); document.getElementById('s2-p3').classList.add('lit');
+        fireBeam('s2', 'TRANSFER +10', 'left', 'Transfer Order');
+        document.getElementById('s2-w1').classList.add('lit');
+      });
+      at(1650, () => {
+        document.getElementById('s2-bc').classList.remove('glow-bc');
+        document.getElementById('s2-phone').classList.add('glow-fs');
+        document.getElementById('s2-mqty').textContent = '22 pcs';
+        document.getElementById('s2-vcard').classList.add('flash-teal');
+        moveCursorTo('s2-cur', 's2-cta', 's2-phone');
+      });
+      at(2600, () => { cur.classList.add('click'); document.getElementById('s2-cta').classList.add('tap'); });
+      at(2900, () => {
+        cur.classList.remove('click'); document.getElementById('s2-cta').classList.remove('tap');
+        document.getElementById('s2-cta').classList.add('done'); document.getElementById('s2-cta').textContent = '✓ Consumed · Synced';
+        document.getElementById('s2-mqty').textContent = '18 pcs';
+        document.getElementById('s2-q4').textContent = '4 Pcs';
+        document.getElementById('s2-p4').classList.add('lit');
+        document.getElementById('s2-w2').classList.add('lit');
+        fireBeam('s2', 'USED -4 PCS', 'right', 'Usage Sync');
+      });
+      at(3900, () => {
+        document.getElementById('s2-phone').classList.remove('glow-fs');
+        document.getElementById('s2-bc').classList.add('glow-bc');
+        document.getElementById('s2-q3').textContent = '18';
+        document.getElementById('s2-r2').classList.add('show'); document.getElementById('s2-r3').classList.add('show');
+        document.getElementById('s2-notif').classList.add('show');
+        document.getElementById('s2-w3').classList.add('lit');
+      });
+      at(5200, () => {
+        document.getElementById('s2-reord').classList.remove('amber'); document.getElementById('s2-reord').classList.add('red', 'pop');
+        document.getElementById('s2-reval').textContent = 'PO +100';
+        document.getElementById('s2-w4').classList.add('lit');
+        document.getElementById('s2-w5').classList.add('lit');
+      });
+    }
+
+    // =========================================================================
+    // SCENE 4 (PROCURE): 4-STAGE HORIZONTAL PROCURE-TO-PAY VISUAL FUNNEL
+    // =========================================================================
+    function renderProcureScene(stage) {
+      stage.innerHTML = `
+        <div style="width:100%; max-width:1320px; margin:0 auto;">
+          <div class="funnel-grid">
+            <!-- STAGE 1: FIELD SERVICE MR-6024 -->
+            <div class="funnel-card" id="s3-c1">
+              <div class="v-cursor" id="s3-cur" style="top:180px; left:180px;">${cursorSVG()}</div>
+              <div class="funnel-head" style="background:var(--fs-header);">
+                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.fs(17)} 1. Field Service MR</span>
+                <span class="st st-amber" id="s3-mpill">Draft</span>
+              </div>
+              <div class="funnel-body">
+                <div style="display:flex; align-items:center; gap:10px; padding:8px; background:#f8fafc; border-radius:8px; border:1px solid var(--fs-border);">
+                  ${ART.motor}
+                  <div><div style="font-size:12px; font-weight:800;">MR-6024</div><div style="font-size:10.5px; color:var(--fs-muted);">2 × 15kW Motor · JAFZA</div></div>
+                </div>
+                <div class="bc-fld"><span>Project</span><span class="mono">PRJ-JAFZA-09</span></div>
+                <div class="bc-fld"><span>Est. Value</span><span class="mono">AED 14,000</span></div>
+                <div class="bc-fld"><span>Live BC ETA</span><span class="mono" id="s3-edt" style="color:var(--fs-muted);">Pending...</span></div>
+                <div style="margin-top:auto;"><span class="f-btn primary" id="s3-btn" style="width:100%; justify-content:center; padding:8px;">${ICO.send} Submit MR-6024</span></div>
+              </div>
+            </div>
+
+            <!-- STAGE 2: BC BUDGET GATE RING -->
+            <div class="funnel-card" id="s3-c2">
+              <div class="funnel-head" style="background:var(--bc-header);">
+                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.bc(17)} 2. BC Budget Gate</span>
+                <span class="st st-blue" id="s3-bpill">Waiting</span>
+              </div>
+              <div class="funnel-body" style="align-items:center; justify-content:center; text-align:center;">
+                ${ringGaugeSVG('s3-budring', 0, '#008272', 'Budget Used')}
+                <div style="width:100%;">
+                  <div class="bc-fld"><span>Approved Budget</span><span class="mono">AED 42,000</span></div>
+                  <div class="bc-fld"><span>Requested</span><span class="mono">AED 14,000</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STAGE 3: BC RFPQ BID PODIUM -->
+            <div class="funnel-card" id="s3-c3">
+              <div class="funnel-head" style="background:var(--bc-header);">
+                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.bc(17)} 3. RFPQ Bid Podium</span>
+                <span class="st st-teal">RFQ-992</span>
+              </div>
+              <div class="funnel-body" style="justify-content:center;">
+                <div class="bid-row" id="s3-q1">
+                  <div style="display:flex; justify-content:space-between;"><span>Gulf Motors (5d)</span><span class="mono">14,400</span></div>
+                  <div class="bid-bar-bg"><div class="bid-bar" style="width:96%; background:#94a3b8;"></div></div>
+                </div>
+                <div class="bid-row" id="s3-q3">
+                  <div style="display:flex; justify-content:space-between;"><span>Emirates MEP (4d)</span><span class="mono">13,950</span></div>
+                  <div class="bid-bar-bg"><div class="bid-bar" style="width:91%; background:#64748b;"></div></div>
+                </div>
+                <div class="bid-row" id="s3-q2">
+                  <div style="display:flex; justify-content:space-between; color:var(--bc-green); font-weight:800;"><span>★ Al-Futtaim Eng (2d)</span><span class="mono">13,200 (-6%)</span></div>
+                  <div class="bid-bar-bg"><div class="bid-bar" style="width:82%; background:var(--bc-green);"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STAGE 4: 3-WAY MATCH VERIFIED SEAL -->
+            <div class="funnel-card" id="s3-c4">
+              <div class="funnel-head" style="background:var(--bc-header);">
+                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.bc(17)} 4. 3-Way Match AP</span>
+                <span class="st st-blue" id="s3-apst">Pending</span>
+              </div>
+              <div class="funnel-body" style="align-items:center; justify-content:center; text-align:center;">
+                <div id="s3-seal" style="opacity:0.28; transform:scale(0.9); transition:all 0.45s ease;">
+                  ${ART.shield}
+                  <div style="font-size:13px; font-weight:800; color:var(--bc-green); margin-top:4px;" id="s3-seal-txt">Awaiting Match</div>
+                </div>
+                <div style="width:100%;">
+                  <div class="bc-fld"><span>PO-8105</span><span class="mono" id="s3-m1">—</span></div>
+                  <div class="bc-fld"><span>GRN-5541</span><span class="mono" id="s3-m2">—</span></div>
+                  <div class="bc-fld"><span>Vendor Invoice</span><span class="mono" id="s3-m3">—</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="win-strip">
+            <div class="win-chip" id="s3-w1">✓ Hard Project Budget Gate</div>
+            <div class="win-chip" id="s3-w2">✓ Audited RFPQ Savings (-6%)</div>
+            <div class="win-chip" id="s3-w3">✓ Live PO ETA in Field Service</div>
+            <div class="win-chip" id="s3-w4">✓ Zero Duplicate Vendor Bills</div>
+            <div class="win-chip" id="s3-w5">✓ Payables Agent Matches Bill to PO</div>
+          </div>
+        </div>
+      `;
+
+      const cur = document.getElementById('s3-cur');
+      at(400, () => { document.getElementById('s3-c1').classList.add('lit-fs'); moveCursorTo('s3-cur', 's3-btn', 's3-c1'); });
+      at(1150, () => { cur.classList.add('click'); document.getElementById('s3-btn').classList.add('clicking'); });
+      at(1420, () => {
+        cur.classList.remove('click'); document.getElementById('s3-btn').classList.remove('clicking');
+        document.getElementById('s3-mpill').className = 'st st-green'; document.getElementById('s3-mpill').textContent = 'Sent ✓';
+        document.getElementById('s3-c1').classList.remove('lit-fs');
+        document.getElementById('s3-c2').classList.add('lit-bc');
+      });
+      at(2100, () => {
+        setRingGauge('s3-budring', 33, '33%', '#107c10');
+        document.getElementById('s3-bpill').className = 'st st-green'; document.getElementById('s3-bpill').textContent = 'PASS ✓';
+        document.getElementById('s3-w1').classList.add('lit');
+      });
+      at(3250, () => {
+        document.getElementById('s3-c2').classList.remove('lit-bc');
+        document.getElementById('s3-c3').classList.add('lit-bc');
+        ['s3-q1','s3-q3','s3-q2'].forEach(id => document.getElementById(id).classList.add('show'));
+        document.getElementById('s3-w2').classList.add('lit');
+      });
+      at(4450, () => {
+        document.getElementById('s3-edt').textContent = 'Thu 10:00 AM ✓';
+        document.getElementById('s3-edt').style.color = 'var(--bc-green)';
+        document.getElementById('s3-c1').classList.add('lit-fs');
+        document.getElementById('s3-w3').classList.add('lit');
+      });
+      at(5450, () => {
+        document.getElementById('s3-c1').classList.remove('lit-fs');
+        document.getElementById('s3-c3').classList.remove('lit-bc');
+        document.getElementById('s3-c4').classList.add('lit-bc');
+        document.getElementById('s3-m1').textContent = 'AED 13,200 ✓';
+        document.getElementById('s3-m2').textContent = '2 Pcs ✓';
+        document.getElementById('s3-m3').textContent = 'Matched ✓';
+        document.getElementById('s3-apst').className = 'st st-green'; document.getElementById('s3-apst').textContent = 'EFT Ready';
+        document.getElementById('s3-seal').style.opacity = '1'; document.getElementById('s3-seal').style.transform = 'scale(1.06)';
+        document.getElementById('s3-seal-txt').textContent = '3-Way Match Verified';
+        document.getElementById('s3-w4').classList.add('lit');
+        document.getElementById('s3-w5').classList.add('lit');
+      });
+    }
+
+    // =========================================================================
+    // SCENE 5 (PETTY): MOBILE TAX RECEIPT SCANNER + BC JOURNAL & FLOAT TANK
+    // =========================================================================
+    function renderPettyScene(stage) {
+      stage.innerHTML = `
+        <div class="split-stage">
+          <div class="phone-wrap">
+            <div class="iphone" id="s4-phone">
+              <div class="v-cursor" id="s4-cur" style="top:200px; left:180px;">${cursorSVG()}</div>
+              <div class="iphone-screen">
+                <div class="ios-status"><span>9:41</span><div class="dynamic-island"></div><span>5G 100%</span></div>
+                <div class="mob-appbar">
+                  <div><div style="font-size:12px; font-weight:700;">Site Petty Cash App</div><div style="font-size:10px; opacity:0.8;">Emirates Hills · EH12</div></div>
+                  <span class="st st-teal">PCR-881</span>
+                </div>
+                <div class="mob-body">
+                  <!-- ILLUSTRATED UAE TAX RECEIPT WITH ANIMATED LASER SCAN -->
+                  <div class="receipt-box">
+                    <div class="scan-beam" id="s4-beam"></div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; border-bottom:1px dashed #cbd5e1; padding-bottom:4px; margin-bottom:5px;">
+                      <span>UAE TAX INVOICE</span><span class="mono" style="font-size:9px;">TRN: 1002948120</span>
+                    </div>
+                    <div class="bc-fld"><span>Marble Sealant &amp; Fittings</span><span class="mono">457.14</span></div>
+                    <div class="bc-fld"><span>UAE VAT (5%)</span><span class="mono" style="color:var(--bc-green);">22.86</span></div>
+                    <div style="display:flex; justify-content:space-between; font-weight:800; padding-top:4px;"><span>Total Paid</span><span class="mono">AED 480.00</span></div>
+                  </div>
+
+                  <div class="f-card" style="padding:8px; display:flex; justify-content:space-between; align-items:center;">
+                    <span class="f-lbl">Site Float</span><strong class="mono" id="s4-flt" style="color:var(--fs-blue);">AED 4,000.00</strong>
+                  </div>
+
+                  <div style="margin-top:auto;"><div class="mob-cta" id="s4-cta">Scan &amp; Submit PCR-881</div></div>
+                </div>
+                <div class="mob-tabbar"><span class="active">Petty Cash</span><span>Receipts</span><span>Float</span></div>
+              </div>
+            </div>
+          </div>
+
+          ${bridgeHTML('s4', 'IMPREST SYNC')}
+
+          <div class="d365-win" id="s4-bc">
+            ${suiteBar('bc', 'Business Central | Petty Cash Imprest', 'Tell me (Alt+Q)')}
+            <div class="bc-navstrip">
+              <div class="bc-menus"><span class="active">Finance</span><span>Journals</span><span>UAE VAT</span></div>
+              <span class="f-btn primary-bc" id="s4-post">${ICO.check} Post (F9)</span>
+            </div>
+            <div class="bc-notif" id="s4-notif"><span>✓ Imprest Batch SITE-EH12 Posted · AED 22.86 UAE Input VAT Claimed</span><span>GL OK</span></div>
+            <div class="bc-workspace">
+              <div class="bc-doc">
+                <div class="bc-doc-header"><div class="bc-doc-title">Petty Cash Journal · SITE-EH12</div><span class="st st-blue" id="s4-jpill">Awaiting Scan</span></div>
+                <table class="bc-table">
+                  <thead><tr><th>G/L Account</th><th>Site</th><th>Dr (AED)</th><th>Cr (AED)</th></tr></thead>
+                  <tbody>
+                    <tr class="bc-tr" id="s4-r1"><td>5120 · Estate Consumables</td><td class="mono">EH12</td><td class="mono">457.14</td><td class="mono">—</td></tr>
+                    <tr class="bc-tr sel" id="s4-r2"><td><strong>2150 · UAE Input VAT (5%)</strong></td><td class="mono">FTA</td><td class="mono" style="color:var(--bc-green);"><strong>22.86</strong></td><td class="mono">—</td></tr>
+                    <tr class="bc-tr" id="s4-r3"><td>1040 · Petty Cash EH12</td><td class="mono">EH12</td><td class="mono">—</td><td class="mono">480.00</td></tr>
+                  </tbody>
+                </table>
+
+                <!-- VISUAL SITE FLOAT TANK LEVEL METER -->
+                <div class="float-tank">
+                  <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700;">
+                    <span>Site EH12 Imprest Float Level</span>
+                    <span class="mono" id="s4-tank-lbl">AED 4,000 / 4,000</span>
+                  </div>
+                  <div style="height:12px; background:#edebe9; border-radius:999px; overflow:hidden;">
+                    <div id="s4-tank" style="height:100%; width:100%; background:linear-gradient(90deg, #008272, #00a86b); transition:width 0.8s ease;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bc-factbox">
+                <div class="fb-title">Tax Recovery</div>
+                <div class="bc-cue green" id="s4-c2b"><div class="bc-cue-num mono" id="s4-c2">0.00</div><div class="bc-cue-lbl">5% Input VAT Claimed</div></div>
+                <div class="fb-meta">
+                  <div class="fb-row"><span>${ICO.clip} Tax_881.jpg</span><span id="s4-att" style="color:var(--fs-muted);">—</span></div>
+                  <div class="fb-row"><span>Custodian</span><span>Tariq S.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="win-strip">
+          <div class="win-chip" id="s4-w1">✓ Receipt OCR Capture</div>
+          <div class="win-chip" id="s4-w2">✓ Instant GL by Site Dimension</div>
+          <div class="win-chip" id="s4-w3">✓ Input VAT Posted by Site</div>
+          <div class="win-chip" id="s4-w4">✓ Live Site Float Sync</div>
+          <div class="win-chip" id="s4-w5">Expense Agent: Receipt → Expense Report <span class="rm-badge">Roadmap</span></div>
+        </div>
+      `;
+
+      const cur = document.getElementById('s4-cur');
+      at(450, () => {
+        document.getElementById('s4-phone').classList.add('glow-fs');
+        document.getElementById('s4-beam').classList.add('run');
+        moveCursorTo('s4-cur', 's4-cta', 's4-phone');
+      });
+      at(1450, () => { cur.classList.add('click'); document.getElementById('s4-cta').classList.add('tap'); });
+      at(1750, () => {
+        cur.classList.remove('click'); document.getElementById('s4-cta').classList.remove('tap');
+        document.getElementById('s4-cta').classList.add('done'); document.getElementById('s4-cta').textContent = '✓ Sent to Business Central';
+        document.getElementById('s4-w1').classList.add('lit');
+        fireBeam('s4', 'PCR-881 + VAT', 'right', 'Power Automate');
+      });
+      at(2750, () => {
+        document.getElementById('s4-phone').classList.remove('glow-fs');
+        document.getElementById('s4-bc').classList.add('glow-bc');
+        ['s4-r1','s4-r2','s4-r3'].forEach(id => document.getElementById(id).classList.add('show'));
+        document.getElementById('s4-att').textContent = '✓'; document.getElementById('s4-att').style.color = 'var(--bc-green)';
+        document.getElementById('s4-jpill').className = 'st st-teal'; document.getElementById('s4-jpill').textContent = 'Ready to Post';
+        document.getElementById('s4-w2').classList.add('lit');
+      });
+      at(3950, () => document.getElementById('s4-post').classList.add('clicking-bc'));
+      at(4250, () => {
+        document.getElementById('s4-post').classList.remove('clicking-bc');
+        document.getElementById('s4-jpill').className = 'st st-green'; document.getElementById('s4-jpill').textContent = 'Posted ✓';
+        document.getElementById('s4-tank').style.width = '88%';
+        document.getElementById('s4-tank-lbl').textContent = 'AED 3,520 / 4,000';
+        document.getElementById('s4-c2').textContent = '22.86'; document.getElementById('s4-c2b').classList.add('pop');
+        document.getElementById('s4-notif').classList.add('show');
+        document.getElementById('s4-w3').classList.add('lit');
+        fireBeam('s4', 'FLOAT 3,520', 'left', 'Balance Sync');
+      });
+      at(5350, () => { document.getElementById('s4-flt').textContent = 'AED 3,520.00'; document.getElementById('s4-w4').classList.add('lit'); document.getElementById('s4-w5').classList.add('lit'); });
+    }
+
+    // =========================================================================
+    // SCENE 6 (PPM): 8-BUILDING SKYLINE GRID (TOP) + BC CONTRACT BILLING (BOTTOM)
+    // =========================================================================
+    function renderPpmScene(stage) {
+      const bldgs = ['Bldg A', 'Bldg B', 'Bldg C', 'Bldg D', 'Bldg E', 'Bldg F', 'Bldg G', 'Bldg H'];
+      stage.innerHTML = `
+        <div style="width:100%; max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:12px;">
+          <!-- TOP: FIELD SERVICE 8-BUILDING PORTFOLIO + LIVE SLA RING -->
+          <div class="d365-win" id="s5-fs">
+            ${suiteBar('fs', 'Field Service | Ministry Complex (1 Account · 8 Buildings)', 'Search assets & SFG20...')}
+            <div style="display:grid; grid-template-columns:1fr 180px; gap:14px; padding:12px 16px; background:#fff; align-items:center;">
+              <div class="skyline-8">
+                ${bldgs.map((b, i) => `
+                  <div class="bldg-card" id="s5-b${i + 1}" style="color:var(--fs-blue);">
+                    ${ART.building}
+                    <div style="font-size:11px; font-weight:800; color:var(--fs-text);">${b}</div>
+                    <div class="mono" style="font-size:9.5px;" id="s5-bt${i + 1}">${i === 7 ? 'APN Due' : 'SFG20'}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:6px; border-left:1px solid var(--fs-border); padding-left:12px;">
+                ${ringGaugeSVG('s5-slaring', 74, '#0078d4', 'SLA Met')}
+                <span class="st st-blue" id="s5-sp">320 PPMs Running</span>
+                <span class="st st-teal" style="margin-top:2px;">AI Scheduling Agent</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM: BUSINESS CENTRAL SUBSCRIPTION CONTRACT & PROFIT BAR -->
+          <div class="d365-win" id="s5-bc">
+            ${suiteBar('bc', 'Business Central | Subscription Contract CTR-GOV-2026', 'Tell me (Alt+Q)')}
+            <div class="bc-notif" id="s5-notif"><span>✓ Recurring Monthly Invoice INV-GOV-11 Auto-Posted (AED 157,500 incl. 5% UAE VAT)</span><span>IFRS 15</span></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; padding:12px 16px; background:#fff; align-items:center;">
+              <div>
+                <div class="f-lbl">Monthly Contract Revenue (0% SLA Penalty)</div>
+                <div class="mono" style="font-size:22px; font-weight:800; color:var(--bc-teal);" id="s5-rev">Pending...</div>
+              </div>
+              <div>
+                <div class="f-lbl" style="margin-bottom:5px;">Revenue vs Actual Delivery Cost</div>
+                <div style="height:14px; background:#edebe9; border-radius:999px; overflow:hidden; display:flex;">
+                  <div id="s5-costbar" style="height:100%; width:0%; background:#f59e0b; transition:width 0.8s ease;"></div>
+                  <div id="s5-profbar" style="height:100%; width:0%; background:#107c10; transition:width 0.8s ease;"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--fs-muted); margin-top:4px;">
+                  <span>Cost: AED 112.4K</span><span style="color:var(--bc-green); font-weight:700;">Profit: AED 37.6K</span>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:flex-end; align-items:center; gap:12px;">
+                <div class="bc-cue green" id="s5-mbox" style="min-width:136px; text-align:center;">
+                  <div class="bc-cue-num mono" id="s5-mv">—</div>
+                  <div class="bc-cue-lbl">Net Contract Margin</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="win-strip" style="margin-top:2px;">
+            <div class="win-chip" id="s5-w1">✓ SFG20 &amp; APNs Preserved</div>
+            <div class="win-chip" id="s5-w2">✓ Replaces Custom Contract Build</div>
+            <div class="win-chip" id="s5-w3">✓ Auto Monthly UAE VAT Bill</div>
+            <div class="win-chip" id="s5-w4">✓ Live Margin by Building</div>
+            <div class="win-chip" id="s5-w5">✓ Scheduled Monthly Report Pack (PDF)</div>
+          </div>
+        </div>
+      `;
+
+      at(450, () => {
+        document.getElementById('s5-fs').classList.add('glow-fs');
+        [1,2,3,4].forEach(i => { document.getElementById('s5-b' + i).classList.add('done'); document.getElementById('s5-bt' + i).textContent = 'SFG20 ✓'; });
+      });
+      at(1450, () => {
+        [5,6,7,8].forEach(i => { document.getElementById('s5-b' + i).classList.add('done'); document.getElementById('s5-bt' + i).textContent = 'Passed ✓'; });
+        setRingGauge('s5-slaring', 98.4, '98.4%', '#107c10');
+        document.getElementById('s5-sp').className = 'st st-green'; document.getElementById('s5-sp').textContent = '98.4% SLA Met';
+        document.getElementById('s5-w1').classList.add('lit');
+      });
+      at(2600, () => {
+        document.getElementById('s5-fs').classList.remove('glow-fs');
+        document.getElementById('s5-bc').classList.add('glow-bc');
+        document.getElementById('s5-rev').textContent = 'AED 157,500';
+        document.getElementById('s5-costbar').style.width = '74.9%';
+        document.getElementById('s5-profbar').style.width = '25.1%';
+        document.getElementById('s5-mv').textContent = '25.1%';
+        document.getElementById('s5-mbox').classList.add('pop');
+        document.getElementById('s5-notif').classList.add('show');
+        document.getElementById('s5-w2').classList.add('lit'); document.getElementById('s5-w3').classList.add('lit'); document.getElementById('s5-w4').classList.add('lit'); document.getElementById('s5-w5').classList.add('lit');
+      });
+    }
+
+    // =========================================================================
+    // SCENE 7 (CAMP): WORKFORCE-TO-COST 3-BRANCH VISUAL FAN-OUT FLOW
+    // =========================================================================
+    function renderCampScene(stage) {
+      stage.innerHTML = `
+        <div style="width:100%; max-width:1240px; margin:0 auto;">
+          <div class="fan-stage">
+            <!-- LEFT: ~100 TECH MOBILE TIMESHEET -->
+            <div class="phone-wrap">
+              <div class="iphone" id="s6-phone">
+                <div class="v-cursor" id="s6-cur" style="top:200px; left:180px;">${cursorSVG()}</div>
+                <div class="iphone-screen" style="min-height:400px;">
+                  <div class="ios-status"><span>9:41</span><div class="dynamic-island"></div><span>5G</span></div>
+                  <div class="mob-appbar">
+                    <div><div style="font-size:12px; font-weight:700;">Time &amp; Attendance</div><div style="font-size:10px; opacity:0.8;">~100 Self-Delivery Techs</div></div>
+                    <span class="st st-blue">Shift</span>
+                  </div>
+                  <div class="mob-body">
+                    <div class="f-card" style="padding:9px;">
+                      <div style="font-size:11.5px; font-weight:700;">TECH-042 · HVAC Specialist</div>
+                      <div style="font-size:10px; color:var(--fs-muted);">Camp: DIP-02 · Site: CMC Dubai</div>
+                    </div>
+                    <div class="f-card" style="padding:9px;">
+                      <div class="bc-fld"><span>Work Order Hours</span><span class="mono">7.5 hrs</span></div>
+                      <div class="bc-fld"><span>Approved Overtime</span><span class="mono" style="color:var(--bc-amber);">1.5 hrs</span></div>
+                    </div>
+                    <div style="margin-top:auto;"><div class="mob-cta" id="s6-cta">Approve Daily Timesheet</div></div>
+                  </div>
+                  <div class="mob-tabbar"><span>Bookings</span><span>Inventory</span><span class="active">Time</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CENTER: 3-BRANCH ANIMATED SVG FAN-OUT -->
+            <div class="fan-svg-box" style="display:flex; align-items:center; justify-content:center;">
+              <svg width="130" height="270" viewBox="0 0 130 270" fill="none">
+                <path d="M4 135 C55 135, 65 45, 124 45" stroke="rgba(148,163,184,0.28)" stroke-width="2" />
+                <path d="M4 135 L124 135" stroke="rgba(148,163,184,0.28)" stroke-width="2" />
+                <path d="M4 135 C55 135, 65 225, 124 225" stroke="rgba(148,163,184,0.28)" stroke-width="2" />
+                <path id="s6-f1" d="M4 135 C55 135, 65 45, 124 45" stroke="#38bdf8" stroke-width="3" opacity="0.2" />
+                <path id="s6-f2" d="M4 135 L124 135" stroke="#2dd4bf" stroke-width="3" opacity="0.2" />
+                <path id="s6-f3" d="M4 135 C55 135, 65 225, 124 225" stroke="#00d084" stroke-width="3" opacity="0.2" />
+                <circle cx="6" cy="135" r="5" fill="#38bdf8" />
+                <circle cx="123" cy="45" r="4.5" fill="#38bdf8" />
+                <circle cx="123" cy="135" r="4.5" fill="#2dd4bf" />
+                <circle cx="123" cy="225" r="4.5" fill="#00d084" />
+              </svg>
+            </div>
+
+            <!-- RIGHT: 3 DISTINCT BUSINESS CENTRAL DESTINATION CARDS -->
+            <div class="dest-stack">
+              <div class="dest-card" id="s6-d1" style="border-left:5px solid var(--fs-blue);">
+                <div style="display:flex; justify-content:center;">${LOGOS.bc(34)}</div>
+                <div>
+                  <div style="font-size:13.5px; font-weight:800;">Project Labor Journal</div>
+                  <div style="font-size:11px; color:var(--fs-muted);">WO Hours + OT + EOSB Gratuity → <span class="mono">PRJ-CMC</span></div>
+                </div>
+                <div class="mono" style="font-size:16px; font-weight:800; color:var(--fs-blue);">AED 142.8K</div>
+              </div>
+
+              <div class="dest-card" id="s6-d2" style="border-left:5px solid var(--bc-teal);">
+                <div style="display:flex; justify-content:center;">${ART.camp}</div>
+                <div>
+                  <div style="font-size:13.5px; font-weight:800;">Camp Cost Allocation</div>
+                  <div style="font-size:11px; color:var(--fs-muted);"><span class="mono">CAMP-DIP-02</span> Rent, DEWA &amp; Bus split by site headcount</div>
+                </div>
+                <div class="mono" style="font-size:16px; font-weight:800; color:var(--bc-teal);">AED 72.0K</div>
+              </div>
+
+              <div class="dest-card" id="s6-d3" style="border-left:5px solid var(--bc-green);">
+                <div style="display:flex; justify-content:center;">${ART.shield}</div>
+                <div>
+                  <div style="font-size:13.5px; font-weight:800;">UAE WPS Payroll &amp; Visa Accruals</div>
+                  <div style="font-size:11px; color:var(--fs-muted);">100 Technicians Validated · Bank SIF Export</div>
+                </div>
+                <span class="st st-green" style="font-size:11.5px; padding:4px 10px;">READY ✓</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="win-strip">
+            <div class="win-chip" id="s6-w1">✓ Time Linked to Work Orders</div>
+            <div class="win-chip" id="s6-w2">✓ Replaces Custom Camp Build</div>
+            <div class="win-chip" id="s6-w3">✓ True Loaded Site Cost</div>
+            <div class="win-chip" id="s6-w4">✓ UAE WPS &amp; Gratuity Ready</div>
+          </div>
+        </div>
+      `;
+
+      const cur = document.getElementById('s6-cur');
+      at(450, () => { document.getElementById('s6-phone').classList.add('glow-fs'); moveCursorTo('s6-cur', 's6-cta', 's6-phone'); });
+      at(1250, () => { cur.classList.add('click'); document.getElementById('s6-cta').classList.add('tap'); });
+      at(1550, () => {
+        cur.classList.remove('click'); document.getElementById('s6-cta').classList.remove('tap');
+        document.getElementById('s6-cta').classList.add('done'); document.getElementById('s6-cta').textContent = '✓ Approved & Synced';
+        document.getElementById('s6-w1').classList.add('lit');
+        ['s6-f1','s6-f2','s6-f3'].forEach(id => { const p = document.getElementById(id); p.setAttribute('opacity', '1'); p.classList.add('dash-active'); });
+      });
+      at(2200, () => { document.getElementById('s6-phone').classList.remove('glow-fs'); document.getElementById('s6-d1').classList.add('show'); document.getElementById('s6-w3').classList.add('lit'); });
+      at(2850, () => { document.getElementById('s6-d2').classList.add('show'); document.getElementById('s6-w2').classList.add('lit'); });
+      at(3500, () => { document.getElementById('s6-d3').classList.add('show'); document.getElementById('s6-w4').classList.add('lit'); });
+    }
+
+    // =========================================================================
+    // SCENE 8 (WINS): EXECUTIVE BUSINESS CENTRAL ROLE CENTER SCORECARD
+    // =========================================================================
+    function renderWinsScene(stage) {
+      stage.innerHTML = `
+        <div style="text-align:center; max-width:1120px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:18px;">
+          <div class="logo-lockup">
+            ${LOGOS.kfm(34)} ${LOGOS.fs(30)} ${LOGOS.bc(30)}
+          </div>
+          <h1 class="hero-big" style="font-size:clamp(26px, 3.6vw, 44px);">The Business Central <span class="grad-accent">Advantage</span></h1>
+
+          <div class="finale-grid">
+            <div class="finale-tile" style="border-top-color:#38bdf8;">${ART.warehouse}<div class="finale-num mono" style="color:#38bdf8;">0</div><div class="finale-label">Excel Stock Uploads</div><div class="finale-sub">Live 4-tier inventory across Main, Site, Van &amp; ~100 Techs</div></div>
+            <div class="finale-tile" style="border-top-color:#2dd4bf;">${ART.receipt}<div class="finale-num mono" style="color:#2dd4bf;">AI Agents</div><div class="finale-label">Copilot Built Into the ERP</div><div class="finale-sub">Payables Agent reads vendor bills &amp; matches them to POs · Copilot chat across BC data <span class="rm-badge">Roadmap</span></div></div>
+            <div class="finale-tile" style="border-top-color:#00d084;">${ART.site}<div class="finale-num mono" style="color:#00d084;">100%</div><div class="finale-label">Live Contract P&amp;L</div><div class="finale-sub">Materials, labor, petty cash &amp; camp costs by building</div></div>
+            <div class="finale-tile" style="border-top-color:#f59e0b;">${ART.shield}<div class="finale-num mono" style="color:#f59e0b;">3-Way</div><div class="finale-label">Audited Procurement</div><div class="finale-sub">Hard project budgets, RFPQ comparison &amp; zero duplicate AP</div></div>
+            <div class="finale-tile" style="border-top-color:#a78bfa;">${ART.shield}<div class="finale-num mono" style="color:#a78bfa;">Audit-Ready</div><div class="finale-label">Tier 1 Controls &amp; Approvals</div><div class="finale-sub">Approval workflows (incl. fixed asset journals), logged financial report changes, sensitive data masking &amp; UAE VAT returns</div></div>
+            <div class="finale-tile" style="border-top-color:#e40032;">${LOGOS.dv(26)}<div class="finale-num mono" style="color:#f43f5e;">1 Cloud</div><div class="finale-label">Native Microsoft Stack</div><div class="finale-sub">Native BC–Field Service connector · AI Scheduling Agent &amp; Copilot</div></div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <button class="pill-btn primary" style="padding:11px 22px; font-size:13px;" onclick="goScene(2)">↺ Replay Live Transactions</button>
+            <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goScene(1)">❖ Architecture Map</button>
+            <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goScene(0)">⌂ Back to Title</button>
+          </div>
+        </div>
+      `;
+    }
+
+    goScene(0);
+  </script>
+</body>
+</html>
