@@ -498,6 +498,199 @@
     .win-chip .rm-badge.pt-badge, .finale-sub .rm-badge.pt-badge { color: #ccfbf1; background: rgba(45,212,191,0.16); border-color: #2dd4bf; }
     .win-chip .rm-badge, .finale-sub .rm-badge { color: #e9d5ff; background: rgba(167,139,250,0.18); border-color: #a78bfa; }
 
+    /* =========================================================================
+       "WHAT WE HEARD" SCENES — KFM OPERATING MODEL, ANIMATED (pages 3–7)
+       ========================================================================= */
+    .mdl { width: 100%; max-width: 1340px; margin: 0 auto; display: flex; flex-direction: column; gap: 11px; }
+    .hear-rib { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 7px 12px; border-radius: 12px; background: linear-gradient(90deg, rgba(245,158,11,0.14), rgba(15,23,42,0.6) 55%); border: 1px solid rgba(245,158,11,0.32); }
+    .hear-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: #0f172a; background: #fbbf24; padding: 3px 10px; border-radius: 999px; }
+    .hear-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #0f172a; animation: pulseDot 1.2s ease-in-out infinite; }
+    .hear-line { font-size: 13px; font-weight: 700; color: #f8fafc; flex: 1; min-width: 220px; }
+    .hear-src { font-size: 10.5px; color: #fcd34d; font-weight: 700; white-space: nowrap; }
+
+    .mpanel { background: rgba(15,23,42,0.84); border: 1px solid rgba(148,163,184,0.2); border-radius: 14px; padding: 11px 13px; min-width: 0; }
+    .mpanel-h { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #94a3b8; margin-bottom: 9px; display: flex; gap: 8px; align-items: center; }
+    .mpanel-h .num { width: 20px; height: 20px; border-radius: 50%; background: #1e293b; border: 1px solid #2dd4bf; color: #2dd4bf; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0; }
+    .lane-key { display: inline-flex; gap: 8px; margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 700; }
+    .lane-key span { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: #cbd5e1; }
+    .lane-key span::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--lc); }
+
+    /* Swimlane */
+    .swim { position: relative; display: grid; grid-template-columns: 92px repeat(var(--n), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); column-gap: 22px; row-gap: 12px; }
+    .swim.has-over { padding-top: 46px; }
+    .swim-lane-lbl { grid-column: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding-left: 10px; border-left: 3px solid var(--lc); z-index: 1; }
+    .swim-lane-lbl b { font-size: 12px; color: #f8fafc; }
+    .swim-lane-lbl span { font-size: 9.5px; color: #94a3b8; }
+    .swim-band { grid-column: 1 / -1; align-self: stretch; margin: -5px -8px; border-radius: 10px; background: color-mix(in srgb, var(--lc) 7%, transparent); border: 1px dashed color-mix(in srgb, var(--lc) 25%, transparent); z-index: 0; }
+    .swim-svg { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: visible; }
+    .mstep { position: relative; z-index: 2; background: rgba(8,13,26,0.96); border: 1px solid rgba(148,163,184,0.22); border-top: 3px solid var(--lc); border-radius: 10px; padding: 7px 8px 8px; opacity: 0.32; transform: scale(0.97); transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease; min-height: 62px; }
+    .mstep.on { opacity: 1; transform: scale(1); box-shadow: 0 0 0 1px color-mix(in srgb, var(--lc) 60%, transparent), 0 10px 24px -10px var(--lc); }
+    .mstep.cur { animation: stepGlow 1.2s ease-in-out infinite; }
+    @keyframes stepGlow { 0%, 100% { box-shadow: 0 0 0 1px var(--lc), 0 0 0 0 color-mix(in srgb, var(--lc) 50%, transparent); } 50% { box-shadow: 0 0 0 1px var(--lc), 0 0 0 7px color-mix(in srgb, var(--lc) 0%, transparent); } }
+    .mstep-n { position: absolute; top: -10px; right: 7px; width: 19px; height: 19px; border-radius: 50%; background: var(--lc); color: #0f172a; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .mstep-t { font-size: 11.5px; font-weight: 800; color: #f8fafc; line-height: 1.22; padding-right: 14px; }
+    .mstep-s { font-size: 9.8px; color: #94a3b8; margin-top: 3px; line-height: 1.3; }
+    .mstep-lane { display: none; font-size: 9px; font-weight: 800; color: var(--lc); text-transform: uppercase; letter-spacing: 0.06em; }
+    .mstep-tag { margin-top: 5px; font-size: 9px; font-weight: 800; color: #2dd4bf; opacity: 0; transform: translateY(-3px); transition: all 0.3s ease; }
+    .mstep-tag.show { opacity: 1; transform: none; }
+    .mlink { fill: none; stroke: #2dd4bf; stroke-width: 2.2; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(45,212,191,0.55)); }
+    .mlink.ghost { stroke: rgba(148,163,184,0.25); stroke-width: 1.4; filter: none; stroke-dasharray: 3 4; }
+    .mlink.over { stroke: #fbbf24; stroke-dasharray: 6 6; filter: drop-shadow(0 0 4px rgba(251,191,36,0.6)); opacity: 0; transition: opacity 0.5s ease; }
+    .mlink.over.on { opacity: 1; animation: dashRun 0.9s linear infinite; }
+    .over-lbl { fill: #fcd34d; font-size: 10.5px; font-weight: 800; opacity: 0; transition: opacity 0.5s ease; }
+    .over-lbl.on { opacity: 1; }
+    .mtoken { filter: drop-shadow(0 0 6px #fff); }
+    @media (max-width: 900px) {
+      .swim { display: flex; flex-direction: column; gap: 8px; padding-top: 0 !important; }
+      .swim-lane-lbl, .swim-band, .swim-svg { display: none; }
+      .mstep-lane { display: block; }
+    }
+
+    /* BC mapping panel */
+    .bcmap { background: #fff; color: var(--fs-text); border-radius: 14px; overflow: hidden; box-shadow: 0 22px 50px -20px rgba(0,130,114,0.55), 0 0 0 1.5px rgba(45,212,191,0.5); opacity: 0; transform: translateY(12px); transition: all 0.5s cubic-bezier(0.22,1,0.36,1); }
+    .bcmap.show { opacity: 1; transform: none; }
+    .bcmap-head { background: var(--bc-header); color: #fff; padding: 7px 12px; display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; }
+    .bcmap-head .bcmap-sub { margin-left: auto; font-weight: 600; font-size: 10.5px; opacity: 0.85; letter-spacing: 0; }
+    .bcmap-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+    @media (max-width: 1100px) { .bcmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .bcmap-grid { grid-template-columns: 1fr; } }
+    .bcm { display: grid; grid-template-columns: minmax(0, 0.9fr) 16px minmax(0, 1.25fr); gap: 6px; align-items: start; padding: 8px 11px; border-right: 1px solid #f0eeec; border-bottom: 1px solid #f0eeec; opacity: 0; transform: translateX(-6px); transition: all 0.35s ease; }
+    .bcm.show { opacity: 1; transform: none; }
+    .bcm-you { font-size: 10.5px; color: #8a5300; font-weight: 700; line-height: 1.3; }
+    .bcm-arrow { color: var(--bc-teal); font-weight: 900; font-size: 13px; line-height: 1; }
+    .bcm-bc b { font-size: 11px; color: var(--fs-text); line-height: 1.3; display: block; }
+    .bcm-b { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+    .bcm-b .dl-badge { font-size: 8.5px; padding: 0 6px; }
+
+    /* Operating model (p3) */
+    .om-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+    @media (max-width: 980px) { .om-grid { grid-template-columns: 1fr; } }
+    .om-sys { border-radius: 14px; padding: 12px; background: rgba(15,23,42,0.86); border: 1.5px solid var(--lc); box-shadow: 0 0 30px -12px var(--lc); opacity: 0; transform: translateY(10px); transition: all 0.5s ease; }
+    .om-sys.show { opacity: 1; transform: none; }
+    .om-sys-h { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+    .om-sys-h .big { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: #fff; line-height: 1; }
+    .om-sys-h .role { font-size: 12px; font-weight: 800; color: var(--lc); }
+    .om-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .om-chip { font-size: 11px; font-weight: 700; color: #e2e8f0; background: rgba(255,255,255,0.05); border: 1px solid rgba(148,163,184,0.2); border-left: 3px solid var(--lc); border-radius: 7px; padding: 6px 8px; opacity: 0; transform: scale(0.92); transition: all 0.3s ease; }
+    .om-chip.show { opacity: 1; transform: none; }
+    .om-mid { border-radius: 14px; padding: 12px; background: rgba(8,13,26,0.9); border: 1.5px dashed rgba(167,139,250,0.6); display: flex; flex-direction: column; gap: 8px; opacity: 0; transition: opacity 0.5s ease; }
+    .om-mid.show { opacity: 1; }
+    .om-mid-h { text-align: center; }
+    .om-mid-h b { font-size: 14px; color: #fff; display: block; }
+    .om-mid-h span { font-size: 10.5px; color: #c4b5fd; font-weight: 700; }
+    .om-track-lbl { font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; display: flex; justify-content: space-between; }
+    .om-track { position: relative; height: 26px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px dashed rgba(148,163,184,0.25); }
+    .om-pkt { position: absolute; top: 3px; white-space: nowrap; font-size: 10px; font-weight: 800; padding: 2px 9px; border-radius: 999px; opacity: 0; }
+    .om-track.r .om-pkt { background: rgba(56,189,248,0.2); color: #bae6fd; border: 1px solid #38bdf8; }
+    .om-track.l .om-pkt { background: rgba(45,212,191,0.2); color: #ccfbf1; border: 1px solid #2dd4bf; }
+    .om-track.run.r .om-pkt { animation: pktR 6.4s linear infinite; }
+    .om-track.run.l .om-pkt { animation: pktL 6.4s linear infinite; }
+    @keyframes pktR { 0% { left: -45%; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+    @keyframes pktL { 0% { left: 100%; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { left: -45%; opacity: 0; } }
+    .om-prin { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 2px; }
+    .om-prin span { font-size: 10px; font-weight: 700; color: #ddd6fe; background: rgba(167,139,250,0.12); border: 1px solid rgba(167,139,250,0.35); border-radius: 6px; padding: 4px 7px; text-align: center; }
+    .om-own { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 980px) { .om-own { grid-template-columns: 1fr 1fr; } }
+    .om-own-c { background: rgba(15,23,42,0.84); border: 1px solid rgba(148,163,184,0.2); border-top: 3px solid var(--lc); border-radius: 11px; padding: 8px 10px; opacity: 0; transform: translateY(8px); transition: all 0.4s ease; }
+    .om-own-c.show { opacity: 1; transform: none; }
+    .om-own-c b { font-size: 11.5px; color: var(--lc); display: block; margin-bottom: 2px; }
+    .om-own-c span { font-size: 10.5px; color: #cbd5e1; }
+
+    /* Budget (p4) */
+    .bud-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 11px; }
+    @media (max-width: 900px) { .bud-top { grid-template-columns: 1fr; } }
+    .tree { display: flex; flex-direction: column; gap: 0; }
+    .tnode { position: relative; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(148,163,184,0.25); border-left: 3px solid var(--lc, #2dd4bf); opacity: 0; transform: translateX(-6px); transition: all 0.35s ease; }
+    .tnode.show { opacity: 1; transform: none; }
+    .tnode b { font-size: 11.5px; color: #fff; }
+    .tnode i { font-style: normal; font-size: 10px; color: #94a3b8; }
+    .tlink { width: 2px; height: 12px; background: rgba(45,212,191,0.6); margin-left: 18px; transform: scaleY(0); transform-origin: top; transition: transform 0.3s ease; }
+    .tlink.show { transform: scaleY(1); }
+    .tcats { display: flex; flex-wrap: wrap; gap: 4px; margin-left: 28px; }
+    .tcat { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(251,191,36,0.14); color: #fcd34d; border: 1px solid rgba(251,191,36,0.4); opacity: 0; transform: scale(0.85); transition: all 0.3s ease; }
+    .tcat.show { opacity: 1; transform: none; }
+    .vsteps { display: flex; flex-direction: column; gap: 0; }
+    .vstep { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 5px 8px; border-radius: 8px; opacity: 0.3; transition: all 0.35s ease; }
+    .vstep.on { opacity: 1; background: rgba(255,255,255,0.04); }
+    .vstep .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--lc); color: #0f172a; font-size: 10.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .vstep b { font-size: 11.5px; color: #f8fafc; }
+    .vstep i { font-style: normal; font-size: 9.5px; font-weight: 800; color: var(--lc); text-transform: uppercase; }
+    .vline { width: 2px; height: 8px; margin-left: 18px; background: rgba(148,163,184,0.3); }
+    .chk-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; position: relative; }
+    @media (max-width: 900px) { .chk-row { grid-template-columns: 1fr 1fr; } }
+    .chk { position: relative; border-radius: 10px; padding: 8px 9px; background: rgba(8,13,26,0.95); border: 1px solid rgba(148,163,184,0.22); border-top: 3px solid var(--lc); opacity: 0.32; transition: all 0.35s ease; }
+    .chk.on { opacity: 1; box-shadow: 0 10px 24px -12px var(--lc), 0 0 0 1px color-mix(in srgb, var(--lc) 55%, transparent); }
+    .chk:not(:last-child)::after { content: "➜"; position: absolute; right: -15px; top: 50%; transform: translateY(-50%); color: rgba(148,163,184,0.5); font-size: 12px; }
+    .chk.on:not(:last-child)::after { color: #2dd4bf; }
+    .chk-act { font-size: 15px; font-weight: 900; color: var(--lc); letter-spacing: -0.01em; }
+    .chk-doc { font-size: 10px; font-weight: 800; color: #e2e8f0; text-transform: uppercase; letter-spacing: 0.05em; }
+    .chk-d { font-size: 10px; color: #94a3b8; margin-top: 3px; line-height: 1.3; }
+    .meter { margin-top: 11px; }
+    .meter-bar { height: 16px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(148,163,184,0.25); display: flex; overflow: hidden; }
+    .meter-bar div { height: 100%; transition: width 0.7s cubic-bezier(0.22,1,0.36,1); width: 0; }
+    .mseg-a { background: linear-gradient(90deg, #059669, #10b981); }
+    .mseg-c { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .mseg-r { background: repeating-linear-gradient(45deg, #38bdf8, #38bdf8 6px, #0ea5e9 6px, #0ea5e9 12px); }
+    .meter-leg { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; font-size: 10.5px; color: #cbd5e1; font-weight: 700; }
+    .meter-leg span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+    .meter-leg b { color: #fff; font-family: "Cascadia Code", ui-monospace, monospace; }
+    .pend { display: flex; align-items: center; gap: 9px; margin-top: 9px; font-size: 10.5px; color: #cbd5e1; background: rgba(167,139,250,0.1); border: 1px dashed rgba(167,139,250,0.45); border-radius: 9px; padding: 6px 10px; opacity: 0; transition: opacity 0.5s ease; }
+    .pend.show { opacity: 1; }
+    .pend .spin { display: inline-block; color: #c4b5fd; font-size: 15px; animation: spinR 1.6s linear infinite; }
+    @keyframes spinR { to { transform: rotate(360deg); } }
+
+    /* P2P cost landing (p5) */
+    .land { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 900px) { .land { grid-template-columns: 1fr; } }
+    .land-c { display: grid; grid-template-columns: 34px 1fr; gap: 9px; align-items: start; background: rgba(15,23,42,0.84); border: 1px solid rgba(148,163,184,0.2); border-radius: 11px; padding: 9px 11px; opacity: 0; transform: translateY(8px); transition: all 0.4s ease; }
+    .land-c.show { opacity: 1; transform: none; }
+    .land-c b { font-size: 12px; color: #fff; display: block; }
+    .land-c span { font-size: 10.5px; color: #94a3b8; line-height: 1.35; }
+    .land-tl { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+    .land-tl em { font-style: normal; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(45,212,191,0.12); color: #99f6e4; border: 1px solid rgba(45,212,191,0.35); }
+
+    /* O2C (p6) */
+    .o2c-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr); gap: 11px; }
+    @media (max-width: 980px) { .o2c-grid { grid-template-columns: 1fr; } }
+    .htree { display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .hnode { text-align: center; padding: 6px 10px; border-radius: 9px; background: rgba(255,255,255,0.05); border: 1px solid rgba(148,163,184,0.25); border-top: 3px solid var(--lc, #2dd4bf); opacity: 0; transform: scale(0.94); transition: all 0.35s ease; min-width: 120px; }
+    .hnode.show { opacity: 1; transform: none; }
+    .hnode b { font-size: 11.5px; color: #fff; display: block; }
+    .hnode i { font-style: normal; font-size: 9.8px; color: #94a3b8; }
+    .hv { width: 2px; height: 11px; background: rgba(45,212,191,0.55); transform: scaleY(0); transform-origin: top; transition: transform 0.3s ease; }
+    .hv.show { transform: scaleY(1); }
+    .hbranch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; position: relative; padding-top: 11px; }
+    .hbranch::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 2px; background: rgba(45,212,191,0.55); transform: scaleX(0); transition: transform 0.35s ease; }
+    .hbranch.show::before { transform: scaleX(1); }
+    .hcol { display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .hjobs { display: flex; gap: 6px; justify-content: center; }
+    .hjobs .hnode { min-width: 0; padding: 5px 7px; }
+    .wo-rib { margin-top: 10px; text-align: center; font-size: 10.5px; font-weight: 800; color: #fcd34d; padding: 5px 8px; border-radius: 999px; border: 1px dashed rgba(251,191,36,0.5); background: rgba(251,191,36,0.08); opacity: 0; transition: opacity 0.5s ease; }
+    .wo-rib.show { opacity: 1; animation: ribGlow 2s ease-in-out infinite; }
+    @keyframes ribGlow { 50% { box-shadow: 0 0 16px rgba(251,191,36,0.35); } }
+    .rules { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .rules span { font-size: 10px; font-weight: 700; color: #e2e8f0; padding: 3px 8px; border-radius: 999px; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); opacity: 0; transition: opacity 0.3s ease; }
+    .rules span.show { opacity: 1; }
+    .sub-h { font-size: 11px; font-weight: 800; color: #fff; margin: 2px 0 6px; display: flex; align-items: center; gap: 6px; }
+    .sub-h::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--lc); }
+
+    /* Labour controls (p7) */
+    .ctl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 900px) { .ctl { grid-template-columns: 1fr; } }
+    .ctl-c { background: rgba(15,23,42,0.84); border: 1px solid rgba(148,163,184,0.2); border-top: 3px solid var(--lc); border-radius: 11px; padding: 9px 11px; opacity: 0; transform: translateY(8px); transition: all 0.4s ease; }
+    .ctl-c.show { opacity: 1; transform: none; }
+    .ctl-c b { font-size: 12px; color: #fff; display: block; }
+    .ctl-c span { font-size: 10.5px; color: #94a3b8; line-height: 1.35; display: block; }
+    .tu { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; font-size: 10.5px; color: #cbd5e1; font-weight: 700; }
+    .tu .v { font-family: "Cascadia Code", ui-monospace, monospace; color: #fff; font-weight: 800; background: rgba(255,255,255,0.06); padding: 2px 7px; border-radius: 6px; }
+    .tu .v.var { color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); }
+
+    /* Dock markers */
+    .dock-btn.hear { color: #fcd34d; }
+    .dock-btn.hear::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #fbbf24; margin-right: 5px; vertical-align: 1px; }
+    .dock-btn.hear.active { color: #fff; }
+    .dock-grp { font-size: 9px; font-weight: 900; letter-spacing: 0.1em; color: #64748b; text-transform: uppercase; padding: 0 4px; white-space: nowrap; }
+
     /* Bottom Dock */
     .dock { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 60; background: rgba(8, 13, 26, 0.92); backdrop-filter: blur(20px); border: 1px solid rgba(148,163,184,0.25); border-radius: 999px; padding: 5px 9px; display: flex; align-items: center; gap: 3px; box-shadow: 0 20px 50px rgba(0,0,0,0.75); max-width: 96vw; overflow-x: auto; }
     .dock-btn { border: 0; background: transparent; color: #94a3b8; padding: 6.5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.2s ease; }
@@ -690,20 +883,26 @@
     // SCENES NAVIGATION
     // =========================================================================
     const scenes = [
-      { id: 'intro',   short: 'Intro',            kicker: 'KHANSAHEB FACILITIES MANAGEMENT', title: 'Glimpse Into Your Connected Future' },
-      { id: 'arch',    short: 'Architecture',     kicker: 'RECOMMENDED OPERATING MODEL', title: 'CAFM Runs the Work · Business Central Controls the Money' },
-      { id: 'quote',   short: '1. Quote → Job',   kicker: 'SCENE 1 · ORDER-TO-CASH · CHARGEABLE WORK', title: 'Quote Approved → Chargeable Job & Budget → Invoice' },
-      { id: 'stock',   short: '2. 4-Tier Stock',  kicker: 'SCENE 2 · 100 TECHNICIANS & VANS', title: 'Live Main → Site → Van → Tech Stock (Zero Excel)' },
-      { id: 'procure', short: '3. Budget & P2P',  kicker: 'SCENE 3 · BUDGET & PROCURE-TO-PAY', title: 'MR → PR Reserve → PO Commit → GR Consume → 3-Way Match' },
-      { id: 'ppm',     short: '4. PPM & Billing', kicker: 'SCENE 4 · ORDER-TO-CASH · FIXED FEE', title: 'SFG20 PPM & SLA → Contract Billing & e-Invoice' },
-      { id: 'camp',    short: '5. Labour',        kicker: 'SCENE 5 · LABOUR · HOURS TO COST', title: 'Hours × Trade Rate → Payroll → Monthly True-Up' },
-      { id: 'cover',   short: '6. Your 12 Needs', kicker: 'KFM CAFM–ERP OPERATING MODEL', title: 'How Business Central Covers Your 12 Requirements' },
-      { id: 'wins',    short: '7. Executive Wins',kicker: 'THE BUSINESS CENTRAL ADVANTAGE', title: 'Built to Scale Khansaheb FM' }
+      { id: 'intro',   short: 'Intro',             kicker: 'KHANSAHEB FACILITIES MANAGEMENT', title: 'Glimpse Into Your Connected Future', dur: 6000 },
+      { id: 'model',   short: 'Your Model',        hear: 1, grp: 'Overview', kicker: 'WHAT WE HEARD · RECOMMENDED OPERATING MODEL', title: 'CAFM Runs the Work · ERP Controls the Money', anim: 1, dur: 12000 },
+      { id: 'arch',    short: 'Architecture',      kicker: 'OUR UNDERSTANDING · HOW BC DELIVERS IT', title: 'Field Service × Business Central, Flow by Flow', dur: 8000 },
+      { id: 'mbudget', short: 'Budget',            hear: 1, grp: 'Budget & P2P', kicker: 'WHAT WE HEARD · CORE FLOW 1 · BUDGET', title: 'One Budget, Set Up in CAFM, Held Live in the ERP', anim: 1, dur: 15000 },
+      { id: 'mp2p',    short: 'Procure-to-Pay',    hear: 1, kicker: 'WHAT WE HEARD · CORE FLOW 2 · PROCURE-TO-PAY', title: 'From Material Request to Payment', anim: 1, dur: 13000 },
+      { id: 'procure', short: '▶ Budget &amp; P2P live', kicker: 'LIVE IN BUSINESS CENTRAL · BUDGET & PROCURE-TO-PAY', title: 'MR → PR Reserve → PO Commit → GR Consume → 3-Way Match', anim: 1, dur: 9000 },
+      { id: 'stock',   short: '▶ Stock live',      kicker: 'LIVE IN BUSINESS CENTRAL · STOCK & ISSUES', title: 'One Stock Ledger: Main → Site → Van → Job', anim: 1, dur: 9000 },
+      { id: 'mo2c',    short: 'Order-to-Cash',     hear: 1, grp: 'Order-to-Cash', kicker: 'WHAT WE HEARD · CORE FLOW 3 · ORDER-TO-CASH', title: 'Main Contract, Chargeable Jobs & Billing', anim: 1, dur: 14000 },
+      { id: 'quote',   short: '▶ Quote → Job live', kicker: 'LIVE IN BUSINESS CENTRAL · CHARGEABLE WORK', title: 'Quote Approved → Chargeable Job & Budget → Invoice', anim: 1, dur: 9000 },
+      { id: 'ppm',     short: '▶ PPM Billing live', kicker: 'LIVE IN BUSINESS CENTRAL · FIXED FEE', title: 'SFG20 PPM & SLA → Contract Billing & e-Invoice', anim: 1, dur: 9000 },
+      { id: 'mlab',    short: 'Labour',            hear: 1, grp: 'Labour', kicker: 'WHAT WE HEARD · CORE FLOW 4 · LABOUR', title: 'Hours to Cost, Payroll to True-Up', anim: 1, dur: 12000 },
+      { id: 'camp',    short: '▶ Labour live',     kicker: 'LIVE IN BUSINESS CENTRAL · LABOUR', title: 'Hours × Trade Rate → Payroll → Monthly True-Up', anim: 1, dur: 9000 },
+      { id: 'cover',   short: 'Your 12 Needs',     grp: 'Summary', kicker: 'YOUR REQUIREMENTS · PAGE 8', title: 'How Business Central Covers Your 12 Requirements', anim: 1, dur: 8000 },
+      { id: 'wins',    short: 'Executive Wins',    kicker: 'THE BUSINESS CENTRAL ADVANTAGE', title: 'Built to Scale Khansaheb FM', dur: 6500 }
     ];
 
     let curScene = 0, sceneTimers = [], autoTour = false, tourTimer = null, archTimer = null, archAuto = true, archActiveLane = 'contracts';
     function clearTimers() {
       sceneTimers.forEach(t => clearTimeout(t)); sceneTimers = [];
+      swimReg = {};
       if (archTimer) { clearInterval(archTimer); archTimer = null; }
     }
     function at(ms, fn) { sceneTimers.push(setTimeout(fn, ms)); }
@@ -713,7 +912,8 @@
     function renderDock() {
       document.getElementById('dock').innerHTML =
         `<button class="dock-btn" onclick="prevScene()">◀</button><div class="dock-sep"></div>` +
-        scenes.map((s, i) => `<button class="dock-btn ${i === curScene ? 'active' : ''}" onclick="goScene(${i})">${s.short}</button>`).join('') +
+        scenes.map((s, i) => (s.grp ? `<div class="dock-sep"></div><span class="dock-grp">${s.grp}</span>` : '') +
+          `<button class="dock-btn ${s.hear ? 'hear' : ''} ${i === curScene ? 'active' : ''}" onclick="goScene(${i})" title="${s.hear ? 'What we heard' : ''}">${s.short}</button>`).join('') +
         `<div class="dock-sep"></div><button class="dock-btn" onclick="nextScene()">▶</button>`;
     }
 
@@ -721,28 +921,28 @@
       clearTimers(); curScene = idx; const sc = scenes[idx];
       document.getElementById('top-kicker').textContent = sc.kicker;
       document.getElementById('top-title').textContent = sc.title;
-      document.getElementById('btn-replay').style.display = (idx >= 2 && idx <= 6) ? 'inline-flex' : 'none';
+      document.getElementById('btn-replay').style.display = sc.anim ? 'inline-flex' : 'none';
       renderDock();
 
       const stage = document.getElementById('stage');
-      if (sc.id === 'intro') renderIntro(stage);
-      else if (sc.id === 'arch') renderArchScene(stage);
-      else if (sc.id === 'quote') renderQuoteScene(stage);
-      else if (sc.id === 'stock') renderStockScene(stage);
-      else if (sc.id === 'procure') renderProcureScene(stage);
-      else if (sc.id === 'ppm') renderPpmScene(stage);
-      else if (sc.id === 'camp') renderCampScene(stage);
-      else if (sc.id === 'cover') renderCoverScene(stage);
-      else if (sc.id === 'wins') renderWinsScene(stage);
+      const RENDER = {
+        intro: renderIntro, model: renderModelScene, arch: renderArchScene,
+        mbudget: renderBudgetModelScene, mp2p: renderP2PModelScene, procure: renderProcureScene, stock: renderStockScene,
+        mo2c: renderO2CModelScene, quote: renderQuoteScene, ppm: renderPpmScene,
+        mlab: renderLabourModelScene, camp: renderCampScene, cover: renderCoverScene, wins: renderWinsScene
+      };
+      RENDER[sc.id](stage);
+      const dockBtn = document.querySelector('#dock .dock-btn.active'); if (dockBtn) dockBtn.scrollIntoView({ block: 'nearest', inline: 'center' });
 
       if (autoTour) {
         clearTimeout(tourTimer);
         tourTimer = setTimeout(() => {
           if (curScene < scenes.length - 1) goScene(curScene + 1);
           else toggleAutoTour();
-        }, (idx === 0 || idx === 1) ? 6000 : idx === scenes.length - 1 ? 6500 : 9000);
+        }, sc.dur || 9000);
       }
     }
+    function goSceneId(id) { const i = scenes.findIndex(x => x.id === id); if (i >= 0) goScene(i); }
     function nextScene() { goScene((curScene + 1) % scenes.length); }
     function prevScene() { goScene((curScene - 1 + scenes.length) % scenes.length); }
     function replayScene() { goScene(curScene); }
@@ -789,8 +989,8 @@
             <span class="win-chip lit">✓ Thin, Documented Integration</span>
           </div>
 
-          <button class="pill-btn primary" style="padding:13px 28px; font-size:14px; z-index:2;" onclick="goScene(1)">
-            Explore Architecture &amp; Live Flows →
+          <button class="pill-btn primary" style="padding:13px 28px; font-size:14px; z-index:2;" onclick="goSceneId('model')">
+            Start With What We Heard →
           </button>
         </div>
       `;
@@ -801,11 +1001,11 @@
     // =========================================================================
     const archOrder = ['contracts', 'inventory', 'procure', 'finance'];
     const archFlows = {
-      contracts: { idx: 1, title: 'Order-to-Cash',           down: 'Approved Quotes, Billing Schedule & SLA/KPI Deductions', up: 'Job & Budget Created · Invoice / Credit Note No.', tag: 'Projects · WIP · UAE e-Invoice',          targetScene: 5, targetLabel: 'See PPM & Billing →' },
-      inventory: { idx: 2, title: 'Stock & Issues',          down: 'Receipt Confirmed · Usage on the Job',                   up: 'GR, Stock by Location & Issue Status',             tag: 'One Stock Ledger · Main / Site / Van',     targetScene: 3, targetLabel: 'See 4-Tier Stock →' },
-      procure:   { idx: 3, title: 'Budget & Procure-to-Pay', down: 'Material Request (Stock Checked First)',                 up: 'Budget Result · PR / PO No. · Status',             tag: 'Reserve → Commit → Consume',               targetScene: 4, targetLabel: 'See Budget & P2P →' },
-      finance:   { idx: 4, title: 'Labour & True-Up',        down: 'Hours on Work Orders by Trade',                          up: 'Cost at Standard Rate · Contract & Site CVR',      tag: 'Payroll from HR System · Monthly True-Up', targetScene: 6, targetLabel: 'See Labour →' },
-      all:       { idx: 0, title: 'Full Stack Overview',     down: 'Requests · Receipt Confirmations · Usage · Progress',   up: 'Budget Result · Doc Numbers · Status · Master Data', tag: 'BEMEA Integration Layer · Click any module to focus', targetScene: 2, targetLabel: 'Watch Live Transactions →' }
+      contracts: { idx: 1, title: 'Order-to-Cash',           down: 'Approved Quotes, Billing Schedule & SLA/KPI Deductions', up: 'Job & Budget Created · Invoice / Credit Note No.', tag: 'Projects · WIP · UAE e-Invoice',          targetScene: 'ppm', targetLabel: 'See PPM & Billing →' },
+      inventory: { idx: 2, title: 'Stock & Issues',          down: 'Receipt Confirmed · Usage on the Job',                   up: 'GR, Stock by Location & Issue Status',             tag: 'One Stock Ledger · Main / Site / Van',     targetScene: 'stock', targetLabel: 'See 4-Tier Stock →' },
+      procure:   { idx: 3, title: 'Budget & Procure-to-Pay', down: 'Material Request (Stock Checked First)',                 up: 'Budget Result · PR / PO No. · Status',             tag: 'Reserve → Commit → Consume',               targetScene: 'procure', targetLabel: 'See Budget & P2P →' },
+      finance:   { idx: 4, title: 'Labour & True-Up',        down: 'Hours on Work Orders by Trade',                          up: 'Cost at Standard Rate · Contract & Site CVR',      tag: 'Payroll from HR System · Monthly True-Up', targetScene: 'camp', targetLabel: 'See Labour →' },
+      all:       { idx: 0, title: 'Full Stack Overview',     down: 'Requests · Receipt Confirmations · Usage · Progress',   up: 'Budget Result · Doc Numbers · Status · Master Data', tag: 'BEMEA Integration Layer · Click any module to focus', targetScene: 'quote', targetLabel: 'Watch Live Transactions →' }
     };
 
     function conduitSVG() {
@@ -831,7 +1031,7 @@
     function startArchCycle() {
       if (archTimer) clearInterval(archTimer);
       archTimer = setInterval(() => {
-        if (!archAuto || curScene !== 1) return;
+        if (!archAuto || scenes[curScene].id !== 'arch') return;
         const nextIdx = (archOrder.indexOf(archActiveLane) + 1) % archOrder.length;
         setArchFilter(archOrder[nextIdx], false);
       }, 4500);
@@ -892,7 +1092,7 @@
                   <span class="hud-flow-tag" id="hud-flow-badge">FLOW 1 OF 4 · ORDER-TO-CASH</span>
                   <span class="hud-wave-tag" id="hud-wave">Projects · WIP · UAE e-Invoice</span>
                 </div>
-                <button class="pill-btn primary" id="hud-jump" style="padding:5px 13px; font-size:11px;" onclick="goScene(5)">See PPM &amp; Billing →</button>
+                <button class="pill-btn primary" id="hud-jump" style="padding:5px 13px; font-size:11px;" onclick="goSceneId('ppm')">See PPM &amp; Billing →</button>
               </div>
               <div class="arch-hud-grid">
                 <div class="hud-payload"><span class="hud-dir down">↓ FS → BC</span><span id="hud-down">Approved Quotes, Billing Schedule &amp; SLA/KPI Deductions</span></div>
@@ -974,7 +1174,7 @@
       const hu = document.getElementById('hud-up');
       if (hu) hu.textContent = f.up;
       const hj = document.getElementById('hud-jump');
-      if (hj) { hj.textContent = f.targetLabel; hj.setAttribute('onclick', 'goScene(' + f.targetScene + ')'); }
+      if (hj) { hj.textContent = f.targetLabel; hj.setAttribute('onclick', "goSceneId('" + f.targetScene + "')"); }
     }
 
     // =========================================================================
@@ -1640,6 +1840,440 @@
     }
 
     // =========================================================================
+    // "WHAT WE HEARD" ENGINE — animated recreations of the KFM operating model
+    // =========================================================================
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const LANE = {
+      cafm: { label: 'CAFM', sub: 'on site · Field Service', c: '#38bdf8' },
+      erp:  { label: 'ERP', sub: 'control · Business Central', c: '#2dd4bf' },
+      hr:   { label: 'HR / Payroll', sub: 'system to be selected', c: '#a78bfa' },
+      int:  { label: 'Integration', sub: 'BEMEA layer', c: '#c4b5fd' }
+    };
+    let swimReg = {};
+
+    function hearRibbon(page, line) {
+      return `<div class="hear-rib"><span class="hear-pill">What we heard</span><span class="hear-line">${line}</span><span class="hear-src">Source: your CAFM–ERP Operating Model · page ${page}</span></div>`;
+    }
+    function laneKey(lanes) {
+      return `<span class="lane-key">${lanes.map(l => `<span style="--lc:${LANE[l].c}">${LANE[l].label}</span>`).join('')}</span>`;
+    }
+
+    function swimHTML(id, lanes, steps, hasOver) {
+      let h = `<div class="swim${hasOver ? ' has-over' : ''}" id="${id}" style="--n:${steps.length}; --rows:${lanes.length};">`;
+      lanes.forEach((ln, r) => {
+        h += `<div class="swim-band" style="grid-row:${r + 1}; --lc:${LANE[ln].c};"></div>`;
+        h += `<div class="swim-lane-lbl" style="grid-row:${r + 1}; --lc:${LANE[ln].c};"><b>${LANE[ln].label}</b><span>${LANE[ln].sub}</span></div>`;
+      });
+      steps.forEach((st, i) => {
+        h += `<div class="mstep" id="${id}-s${i}" style="grid-row:${lanes.indexOf(st.lane) + 1}; grid-column:${i + 2}; --lc:${LANE[st.lane].c};">
+                <div class="mstep-n">${i + 1}</div><div class="mstep-lane">${LANE[st.lane].label}</div>
+                <div class="mstep-t">${st.t}</div>${st.s ? `<div class="mstep-s">${st.s}</div>` : ''}
+                <div class="mstep-tag" id="${id}-g${i}">${st.tag || ''}</div></div>`;
+      });
+      return h + `<svg class="swim-svg" id="${id}-svg"></svg></div>`;
+    }
+
+    function registerSwim(id, n, extra) {
+      const links = [];
+      for (let i = 0; i < n - 1; i++) links.push({ from: i, to: i + 1 });
+      (extra || []).forEach(x => links.push(x));
+      swimReg[id] = { links, lit: new Set(), overOn: false };
+      requestAnimationFrame(() => requestAnimationFrame(() => drawSwim(id)));
+    }
+
+    function drawSwim(id) {
+      const reg = swimReg[id], box = document.getElementById(id), svg = document.getElementById(id + '-svg');
+      if (!reg || !box || !svg) return;
+      const W = box.clientWidth, H = box.clientHeight;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+      svg.innerHTML = `<defs><marker id="${id}-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2dd4bf"/></marker></defs>`;
+      const br = box.getBoundingClientRect();
+      const R = i => { const r = document.getElementById(`${id}-s${i}`).getBoundingClientRect();
+        return { l: r.left - br.left, r: r.right - br.left, t: r.top - br.top, cx: (r.left + r.right) / 2 - br.left, cy: (r.top + r.bottom) / 2 - br.top }; };
+      reg.links.forEach((L, k) => {
+        const a = R(L.from), b = R(L.to); let d;
+        if (L.kind === 'over') {
+          const lift = 40;
+          const top = Math.min(a.t, b.t) - lift;
+          d = `M${a.cx} ${a.t} C${a.cx} ${top}, ${b.cx} ${top}, ${b.cx} ${b.t - 3}`;
+          const t = document.createElementNS(SVGNS, 'text');
+          t.setAttribute('x', (a.cx + b.cx) / 2); t.setAttribute('y', Math.min(a.t, b.t) - lift + 4);
+          t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'over-lbl' + (reg.overOn ? ' on' : '')); t.id = `${id}-ol`;
+          t.textContent = L.label; svg.appendChild(t);
+        } else {
+          const x1 = a.r, y1 = a.cy, x2 = b.l - 3, y2 = b.cy;
+          if (Math.abs(y1 - y2) < 3) d = `M${x1} ${y1} L${x2} ${y2}`;
+          else { const mx = (x1 + x2) / 2; d = `M${x1} ${y1} C${mx + 6} ${y1}, ${mx - 6} ${y2}, ${x2} ${y2}`; }
+          const g = document.createElementNS(SVGNS, 'path'); g.setAttribute('d', d); g.setAttribute('class', 'mlink ghost'); svg.appendChild(g);
+        }
+        const p = document.createElementNS(SVGNS, 'path');
+        p.setAttribute('d', d); p.id = `${id}-l${k}`;
+        if (L.kind === 'over') {
+          p.setAttribute('class', 'mlink over' + (reg.overOn ? ' on' : ''));
+          p.setAttribute('marker-end', `url(#${id}-ah)`);
+        } else {
+          p.setAttribute('class', 'mlink'); svg.appendChild(p);
+          const len = p.getTotalLength(); p.style.strokeDasharray = len;
+          const on = reg.lit.has(L.to) && reg.lit.has(L.from);
+          p.style.strokeDashoffset = on ? 0 : len;
+          if (on) p.setAttribute('marker-end', `url(#${id}-ah)`);
+          return;
+        }
+        svg.appendChild(p);
+      });
+    }
+
+    function runToken(svg, path, color) {
+      const len = path.getTotalLength(), c = document.createElementNS(SVGNS, 'circle');
+      c.setAttribute('r', 4.5); c.setAttribute('class', 'mtoken'); c.style.fill = color || '#fff'; svg.appendChild(c);
+      const t0 = performance.now(), dur = 520;
+      (function f(now) { const k = Math.min(1, (now - t0) / dur), pt = path.getPointAtLength(len * k);
+        c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y);
+        if (k < 1 && c.isConnected) requestAnimationFrame(f); else c.remove(); })(t0);
+    }
+
+    function lightStep(id, i, tagShow) {
+      const reg = swimReg[id]; if (!reg) return;
+      const el = document.getElementById(`${id}-s${i}`); if (!el) return;
+      document.querySelectorAll(`#${id} .mstep.cur`).forEach(x => x.classList.remove('cur'));
+      el.classList.add('on', 'cur'); reg.lit.add(i);
+      if (tagShow) { const g = document.getElementById(`${id}-g${i}`); if (g) g.classList.add('show'); }
+      const svg = document.getElementById(id + '-svg');
+      reg.links.forEach((L, k) => {
+        if (L.kind === 'over' || L.to !== i || !reg.lit.has(L.from)) return;
+        const p = document.getElementById(`${id}-l${k}`); if (!p) return;
+        p.style.transition = 'stroke-dashoffset 0.5s ease'; p.style.strokeDashoffset = 0;
+        setTimeout(() => p.setAttribute('marker-end', `url(#${id}-ah)`), 420);
+        runToken(svg, p, getComputedStyle(el).getPropertyValue('--lc').trim());
+      });
+    }
+    function lightOver(id) {
+      const reg = swimReg[id]; if (!reg) return; reg.overOn = true;
+      document.querySelectorAll(`#${id}-svg .mlink.over, #${id}-svg .over-lbl`).forEach(x => x.classList.add('on'));
+    }
+    function endSwim(id) { document.querySelectorAll(`#${id} .mstep.cur`).forEach(x => x.classList.remove('cur')); }
+    window.addEventListener('resize', () => Object.keys(swimReg).forEach(drawSwim));
+
+    function bcMapHTML(id, rows, cols, sub) {
+      return `<div class="bcmap" id="${id}">
+        <div class="bcmap-head">${LOGOS.bc(16)}<span>HOW BUSINESS CENTRAL HANDLES IT</span><span class="bcmap-sub">${sub || 'Your requirement → our understanding in BC'}</span></div>
+        <div class="bcmap-grid" style="--cols:${cols};">
+          ${rows.map((r, i) => `<div class="bcm" id="${id}-${i}"><div class="bcm-you">${r[0]}</div><div class="bcm-arrow">→</div>
+            <div class="bcm-bc"><b>${r[1]}</b><div class="bcm-b">${r[2].map(k => coverBadge[k]).join('')}</div></div></div>`).join('')}
+        </div></div>`;
+    }
+    function showMap(id, n, start, gap) {
+      at(start, () => document.getElementById(id).classList.add('show'));
+      for (let i = 0; i < n; i++) at(start + 250 + i * (gap || 110), () => document.getElementById(`${id}-${i}`).classList.add('show'));
+    }
+    function showSeq(ids, start, gap) { ids.forEach((x, i) => at(start + i * gap, () => { const e = document.getElementById(x); if (e) e.classList.add('show'); })); }
+
+    // -------------------------------------------------------------------------
+    // PAGE 3 · RECOMMENDED OPERATING MODEL
+    // -------------------------------------------------------------------------
+    function renderModelScene(stage) {
+      const cafm = ['Work orders', 'Sites &amp; assets', 'Scheduling &amp; PPM', 'Material requests', 'Receipt confirmed', 'Usage on the job'];
+      const erp = ['Budget', 'PR &amp; PO', 'GR &amp; stock', 'Invoices &amp; payment', 'Revenue &amp; WIP', 'Ledger &amp; tax'];
+      const toErp = ['Requests', 'Receipt confirmations', 'Usage', 'Progress'];
+      const toCafm = ['Budget result', 'Doc numbers', 'Status', 'Master data'];
+      const own = [
+        ['ERP owns', 'Customers · suppliers · items · accounts · tax', '#2dd4bf'],
+        ['CAFM owns', 'Sites · assets · work orders · contract billing schedule', '#38bdf8'],
+        ['Linked by IDs', 'Contract ref · work order ID on every cost', '#fbbf24'],
+        ['ERP calculates', 'Invoices · accruals · WIP · revenue · CVR figures', '#2dd4bf']
+      ];
+      const map = [
+        ['CAFM = your customised Field Service', 'Field Service stays the work system; standard FS ↔ BC link reused where it fits', ['std', 'int']],
+        ['ERP controls the money', 'Business Central: Projects, Purchasing, Inventory, Payables, Sales, General Ledger', ['std']],
+        ['Thin, documented, KFM-owned', 'BEMEA integration layer on BC APIs, documented and handed over to KFM', ['int']],
+        ['Unique IDs · error queue · audit', 'CAFM request ID check, staging &amp; exception queue, reconciliation reports', ['int']],
+        ['ERP owns master data', 'Customers, vendors, items, accounts &amp; VAT live in BC and sync to CAFM', ['std', 'int']],
+        ['ERP calculates WIP, revenue, CVR', 'Project WIP, deferrals &amp; accruals in BC; CVR as a BC report / Power BI', ['std', 'ext']]
+      ];
+      stage.innerHTML = `
+        <div class="mdl">
+          ${hearRibbon(3, 'Two systems with a clear split of duties, joined by a thin layer that KFM owns.')}
+          <div class="om-grid">
+            <div class="om-sys" id="om-cafm" style="--lc:#38bdf8;">
+              <div class="om-sys-h">${LOGOS.fs(26)}<div><div class="big">CAFM</div><div class="role">Runs the work</div></div></div>
+              <div class="om-chips">${cafm.map((c, i) => `<div class="om-chip" id="om-c${i}">${c}</div>`).join('')}</div>
+            </div>
+            <div class="om-mid" id="om-mid">
+              <div class="om-mid-h"><b>Thin integration layer</b><span>Routes and records</span></div>
+              <div class="om-track-lbl"><span>CAFM</span><span>→ to ERP</span></div>
+              <div class="om-track r" id="om-tr">${toErp.map((p, i) => `<span class="om-pkt" style="animation-delay:${i * 1.6}s;">${p}</span>`).join('')}</div>
+              <div class="om-track-lbl"><span>← to CAFM</span><span>ERP</span></div>
+              <div class="om-track l" id="om-tl">${toCafm.map((p, i) => `<span class="om-pkt" style="animation-delay:${0.8 + i * 1.6}s;">${p}</span>`).join('')}</div>
+              <div class="om-prin"><span>Standard platform first</span><span>Unique transaction IDs</span><span>Error queue, retry</span><span>Reconciliation, audit</span></div>
+            </div>
+            <div class="om-sys" id="om-erp" style="--lc:#2dd4bf;">
+              <div class="om-sys-h">${LOGOS.bc(26)}<div><div class="big">ERP</div><div class="role">Controls the money</div></div></div>
+              <div class="om-chips">${erp.map((c, i) => `<div class="om-chip" id="om-e${i}">${c}</div>`).join('')}</div>
+            </div>
+          </div>
+          <div class="om-own">${own.map((o, i) => `<div class="om-own-c" id="om-o${i}" style="--lc:${o[2]};"><b>${o[0]}</b><span>${o[1]}</span></div>`).join('')}</div>
+          ${bcMapHTML('om-map', map, 3)}
+        </div>`;
+      at(150, () => document.getElementById('om-cafm').classList.add('show'));
+      showSeq(cafm.map((_, i) => 'om-c' + i), 450, 140);
+      at(1200, () => document.getElementById('om-erp').classList.add('show'));
+      showSeq(erp.map((_, i) => 'om-e' + i), 1500, 140);
+      at(2400, () => { document.getElementById('om-mid').classList.add('show'); document.getElementById('om-tr').classList.add('run'); document.getElementById('om-tl').classList.add('run'); });
+      showSeq(own.map((_, i) => 'om-o' + i), 3300, 220);
+      showMap('om-map', map.length, 4700, 140);
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 4 · CORE FLOW 1 · BUDGET
+    // -------------------------------------------------------------------------
+    function renderBudgetModelScene(stage) {
+      const setup = [
+        ['Contract or quote approved', 'cafm'], ['Monthly budget by category, set up &amp; approved', 'cafm'],
+        ['Sent to the ERP once', 'int'], ['Held live in the ERP', 'erp']
+      ];
+      const chk = [
+        ['Visibility', 'Material request', 'Stock checked first; budget balance shown as a warning', '#38bdf8'],
+        ['Reserve', 'Purchase request', 'ERP checks the category budget live and reserves it', '#2dd4bf'],
+        ['Commit', 'Purchase order', 'Commitment moves to the PO; only increases rechecked', '#2dd4bf'],
+        ['Actual', 'Goods received', 'Budget consumed at receipt; stock goes to inventory', '#2dd4bf'],
+        ['No re-check', 'Issued to the job', 'Material moves to cost or job WIP; already consumed', '#2dd4bf']
+      ];
+      // AED, Material budget 42,000 for the month
+      const meter = [
+        { a: 0, c: 0, r: 0, lbl: ['0', '0', '0', '42,000'] },
+        { a: 0, c: 0, r: 33.3, lbl: ['0', '0', '14,000', '28,000'] },
+        { a: 0, c: 31.4, r: 0, lbl: ['0', '13,200', '0', '28,800'] },
+        { a: 31.4, c: 0, r: 0, lbl: ['13,200', '0', '0', '28,800'] },
+        { a: 31.4, c: 0, r: 0, lbl: ['13,200', '0', '0', '28,800'] }
+      ];
+      const map = [
+        ['Contract (fixed budget)', 'Project per main contract', ['std']],
+        ['Service line item (agreement)', 'Project task under the contract project', ['std']],
+        ['Category: Material · Labour · Subcontract · Plant · Overhead', 'Cost Category dimension on every budget and cost line', ['std']],
+        ['Monthly budget by category', 'Project planning lines (budget) dated by month', ['std']],
+        ['Chargeable job, own budget', 'Its own project, linked to the parent contract', ['std']],
+        ['Reserve → Commit → Actual, no re-check at issue', 'Budget control ledger by contract, agreement &amp; category', ['ext']],
+        ['Balance visible in CAFM', 'Live budget balance API read by CAFM', ['int']],
+        ['Pending ERP, no duplicates', 'CAFM request ID check with a retry queue', ['int']]
+      ];
+      stage.innerHTML = `
+        <div class="mdl">
+          ${hearRibbon(4, 'One budget per contract and category, set up in CAFM, then held and checked live in the ERP.')}
+          <div class="bud-top">
+            <div class="mpanel">
+              <div class="mpanel-h"><span class="num">1</span>Budget structure</div>
+              <div class="tree">
+                <div class="tnode" id="bt-1" style="--lc:#2dd4bf;"><b>Contract</b><i>Fixed budget</i></div>
+                <div class="tlink" id="bt-l1"></div>
+                <div class="tnode" id="bt-2" style="--lc:#2dd4bf; margin-left:18px;"><b>Service line item</b><i>Called the agreement</i></div>
+                <div class="tlink" id="bt-l2" style="margin-left:36px;"></div>
+                <div class="tcats">${['Material', 'Labour', 'Subcontract', 'Plant', 'Overhead'].map((c, i) => `<span class="tcat" id="bt-c${i}">${c}</span>`).join('')}</div>
+                <div class="tnode" id="bt-3" style="--lc:#fbbf24; margin-top:10px;"><b>Chargeable job</b><i>Has its own budget by category</i></div>
+              </div>
+            </div>
+            <div class="mpanel">
+              <div class="mpanel-h"><span class="num">2</span>Budget setup ${laneKey(['cafm', 'int', 'erp'])}</div>
+              <div class="vsteps">
+                ${setup.map((s, i) => `${i ? '<div class="vline"></div>' : ''}<div class="vstep" id="bs-${i}" style="--lc:${LANE[s[1]].c};"><span class="dot">${i + 1}</span><b>${s[0]}</b><i>${LANE[s[1]].label}</i></div>`).join('')}
+              </div>
+              <div style="font-size:10.5px; color:#94a3b8; margin-top:7px; padding-left:8px;">↺ Revisions follow the same route</div>
+            </div>
+          </div>
+          <div class="mpanel">
+            <div class="mpanel-h"><span class="num">3</span>Budget checks · example: JAFZA-09 · Material · AED 42,000 this month</div>
+            <div class="chk-row">${chk.map((c, i) => `<div class="chk" id="bk-${i}" style="--lc:${c[3]};"><div class="chk-doc">${c[1]}</div><div class="chk-act">${c[0]}</div><div class="chk-d">${c[2]}</div></div>`).join('')}</div>
+            <div class="meter">
+              <div class="meter-bar"><div class="mseg-a" id="bm-a"></div><div class="mseg-c" id="bm-c"></div><div class="mseg-r" id="bm-r"></div></div>
+              <div class="meter-leg">
+                <span style="--c:#10b981;">Actual <b id="bm-la">0</b></span><span style="--c:#f59e0b;">Committed <b id="bm-lc">0</b></span>
+                <span style="--c:#38bdf8;">Reserved <b id="bm-lr">0</b></span><span style="--c:rgba(255,255,255,0.25);">Available <b id="bm-lv">42,000</b></span>
+              </div>
+            </div>
+            <div class="pend" id="b-pend"><span class="spin">↻</span>If the ERP is down, purchase requests wait as <b style="color:#fff;">“Pending ERP”</b> and resubmit; the CAFM request ID prevents duplicates.</div>
+          </div>
+          ${bcMapHTML('bd-map', map, 4)}
+        </div>`;
+      showSeq(['bt-1', 'bt-l1', 'bt-2', 'bt-l2', 'bt-c0', 'bt-c1', 'bt-c2', 'bt-c3', 'bt-c4', 'bt-3'], 200, 150);
+      setup.forEach((_, i) => at(1900 + i * 380, () => document.getElementById('bs-' + i).classList.add('on')));
+      chk.forEach((_, i) => at(3700 + i * 1100, () => {
+        document.querySelectorAll('.chk').forEach((e, j) => e.classList.toggle('on', j <= i));
+        const m = meter[i];
+        document.getElementById('bm-a').style.width = m.a + '%'; document.getElementById('bm-c').style.width = m.c + '%'; document.getElementById('bm-r').style.width = m.r + '%';
+        ['bm-la', 'bm-lc', 'bm-lr', 'bm-lv'].forEach((id, k) => document.getElementById(id).textContent = m.lbl[k]);
+      }));
+      at(9300, () => document.getElementById('b-pend').classList.add('show'));
+      showMap('bd-map', map.length, 9900, 130);
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 5 · CORE FLOW 2 · PROCURE-TO-PAY
+    // -------------------------------------------------------------------------
+    function renderP2PModelScene(stage) {
+      const steps = [
+        { lane: 'cafm', t: 'Material request', s: 'Raised on site' },
+        { lane: 'cafm', t: 'Stock check', s: 'Against live ERP stock' },
+        { lane: 'erp', t: 'PR: budget check &amp; reserve', tag: '↑ status to CAFM' },
+        { lane: 'erp', t: 'Approval &amp; PO', s: 'DOA · price agreement', tag: '↑ PO no. to CAFM' },
+        { lane: 'cafm', t: 'Receipt confirmed', s: 'Mobile, on site' },
+        { lane: 'erp', t: 'GR posted to stock', tag: '↑ status to CAFM' },
+        { lane: 'erp', t: 'Issued to job', tag: '↑ status to CAFM' },
+        { lane: 'erp', t: 'Cost to job or job WIP' },
+        { lane: 'erp', t: 'Invoice match &amp; payment', tag: '↑ status to CAFM' }
+      ];
+      const land = [
+        [ART.warehouse, 'Inventory material', 'Bought to stock.', ['Budget: at receipt', 'Cost to job: when issued']],
+        [ART.motor, 'Direct consumption', 'Bought for a job.', ['Budget &amp; cost: both at receipt']],
+        [ART.shield, 'Subcontract &amp; AMC', 'Progress acceptance replaces the receipt.', ['Certificate', 'Retention', 'Advance recovery']]
+      ];
+      const map = [
+        ['Material request &amp; stock check', 'CAFM reads live BC stock by location', ['int']],
+        ['PR raised in the ERP', 'BEMEA PR add-on', ['addon']],
+        ['Budget check &amp; reserve at PR', 'Budget control ledger', ['ext']],
+        ['Approval &amp; PO under DOA, price checked', 'Approval workflows, vendor price lists, purchase orders', ['std']],
+        ['Receipt confirmed on site → GR', 'API posts the BC purchase receipt', ['int', 'std']],
+        ['Issue · cost to job or WIP', 'Project consumption &amp; WIP; direct purchase to project', ['std']],
+        ['Invoice match &amp; payment, incl. non-PO', '3-way match, Payables Agent, payment journals', ['std']],
+        ['Subcontract certificates, retention, advances', 'Certificates &amp; retention extension; prepayments for advances', ['ext', 'std']]
+      ];
+      stage.innerHTML = `
+        <div class="mdl">
+          ${hearRibbon(5, 'Request in CAFM, control in the ERP — and the purchase is skipped when stock is already there.')}
+          <div class="mpanel">
+            <div class="mpanel-h"><span class="num">1</span>Procure-to-pay ${laneKey(['cafm', 'erp'])}</div>
+            ${swimHTML('p2p', ['cafm', 'erp'], steps, true)}
+          </div>
+          <div class="mpanel">
+            <div class="mpanel-h"><span class="num">2</span>How the cost and budget land</div>
+            <div class="land">${land.map((l, i) => `<div class="land-c" id="pl-${i}"><div>${l[0]}</div><div><b>${l[1]}</b><span>${l[2]}</span><div class="land-tl">${l[3].map(x => `<em>${x}</em>`).join('')}</div></div></div>`).join('')}</div>
+          </div>
+          ${bcMapHTML('pp-map', map, 4)}
+        </div>`;
+      registerSwim('p2p', steps.length, [{ from: 1, to: 6, kind: 'over', label: 'In stock? Purchase steps skipped — straight to issue' }]);
+      steps.forEach((st, i) => at(400 + i * 650, () => lightStep('p2p', i, st.lane === 'erp')));
+      at(400 + 1 * 650 + 350, () => lightOver('p2p'));
+      at(400 + steps.length * 650, () => endSwim('p2p'));
+      showSeq(['pl-0', 'pl-1', 'pl-2'], 6500, 350);
+      showMap('pp-map', map.length, 7800, 130);
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 6 · CORE FLOW 3 · ORDER-TO-CASH
+    // -------------------------------------------------------------------------
+    function renderO2CModelScene(stage) {
+      const fixed = [
+        { lane: 'cafm', t: 'Billing schedule', s: 'Frequency set per contract' },
+        { lane: 'cafm', t: 'SLA / KPI deductions' },
+        { lane: 'erp', t: 'Invoice / credit note' },
+        { lane: 'erp', t: 'E-invoice', s: 'Issued from the ERP' },
+        { lane: 'erp', t: 'Accrual, deferral' }
+      ];
+      const charge = [
+        { lane: 'cafm', t: 'Quote approved' },
+        { lane: 'erp', t: 'Job &amp; budget created', s: 'Linked to the main contract' },
+        { lane: 'cafm', t: 'Work &amp; evidence', s: 'Cost, progress, completion' },
+        { lane: 'erp', t: 'WIP, revenue, invoice', s: 'Calculated from CAFM inputs' }
+      ];
+      const rules = ['One job per approved quote', 'Budget created on approval', 'Parent link for reporting', 'Margin tracked vs estimate', 'Closes with the work order'];
+      const map = [
+        ['Main contract (parent)', 'Project per contract + Contract dimension', ['std']],
+        ['Chargeable job per approved quote', 'Its own project, linked to the parent contract', ['std', 'int']],
+        ['Work order ID on every cost', 'WO ID field carried on every ledger entry', ['ext']],
+        ['Billing schedule set in CAFM', 'Billing trigger creates the BC sales invoice', ['int', 'std']],
+        ['SLA / KPI deductions', 'Deduction lines and credit notes', ['std']],
+        ['E-invoice issued from the ERP', 'BC e-documents + accredited service provider', ['std', 'pt']],
+        ['Accrual, deferral', 'Deferral templates &amp; accrual journals', ['std']],
+        ['WIP, revenue, margin vs estimate', 'Project WIP methods &amp; job margin', ['std']]
+      ];
+      stage.innerHTML = `
+        <div class="mdl">
+          ${hearRibbon(6, 'Fixed-fee work draws on the contract; every approved quote becomes its own job with its own budget and margin.')}
+          <div class="o2c-grid">
+            <div class="mpanel">
+              <div class="mpanel-h"><span class="num">1</span>Hierarchy in the ERP</div>
+              <div class="htree">
+                <div class="hnode" id="oh-1" style="--lc:#94a3b8;"><b>Customer</b></div>
+                <div class="hv" id="oh-v1"></div>
+                <div class="hnode" id="oh-2" style="--lc:#2dd4bf;"><b>Main contract (parent)</b><i>Fixed budget</i></div>
+                <div class="hbranch" id="oh-br">
+                  <div class="hcol"><div class="hv" id="oh-v2"></div><div class="hnode" id="oh-3" style="--lc:#38bdf8;"><b>Fixed-fee work orders</b><i>Draw on the contract budget</i></div></div>
+                  <div class="hcol"><div class="hv" id="oh-v3"></div><div class="hnode" id="oh-4" style="--lc:#fbbf24;"><b>Chargeable jobs</b><i>One per approved quote</i></div>
+                    <div class="hv" id="oh-v4"></div>
+                    <div class="hjobs"><div class="hnode" id="oh-5" style="--lc:#fbbf24;"><b>Job A</b><i>Own budget, price, margin</i></div><div class="hnode" id="oh-6" style="--lc:#fbbf24;"><b>Job B</b><i>Own budget, price, margin</i></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="wo-rib" id="oh-wo">Work order ID travels on every cost as a reference</div>
+            </div>
+            <div class="mpanel">
+              <div class="mpanel-h"><span class="num">2</span>Billing flows ${laneKey(['cafm', 'erp'])}</div>
+              <div class="sub-h" style="--lc:#38bdf8;">Fixed fee</div>
+              ${swimHTML('o2f', ['cafm', 'erp'], fixed, false)}
+              <div class="sub-h" style="--lc:#fbbf24; margin-top:12px;">Chargeable work</div>
+              ${swimHTML('o2c', ['cafm', 'erp'], charge, false)}
+              <div class="rules">${rules.map((r, i) => `<span id="or-${i}">✓ ${r}</span>`).join('')}</div>
+            </div>
+          </div>
+          ${bcMapHTML('oc-map', map, 4)}
+        </div>`;
+      registerSwim('o2f', fixed.length); registerSwim('o2c', charge.length);
+      showSeq(['oh-1', 'oh-v1', 'oh-2', 'oh-br', 'oh-v2', 'oh-3', 'oh-v3', 'oh-4', 'oh-v4', 'oh-5', 'oh-6', 'oh-wo'], 200, 170);
+      fixed.forEach((_, i) => at(2400 + i * 600, () => lightStep('o2f', i)));
+      at(2400 + fixed.length * 600, () => endSwim('o2f'));
+      charge.forEach((_, i) => at(5600 + i * 650, () => lightStep('o2c', i)));
+      at(5600 + charge.length * 650, () => endSwim('o2c'));
+      showSeq(rules.map((_, i) => 'or-' + i), 8300, 160);
+      showMap('oc-map', map.length, 9300, 130);
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 7 · CORE FLOW 4 · LABOUR
+    // -------------------------------------------------------------------------
+    function renderLabourModelScene(stage) {
+      const steps = [
+        { lane: 'hr', t: 'Employee master', s: 'Trade, site, rate' },
+        { lane: 'cafm', t: 'Roster &amp; attendance' },
+        { lane: 'cafm', t: 'Hours on work orders' },
+        { lane: 'erp', t: 'Cost at standard rate by trade' },
+        { lane: 'hr', t: 'Monthly payroll run' },
+        { lane: 'erp', t: 'Payroll cost posted' },
+        { lane: 'erp', t: 'True-up: variance allocated' },
+        { lane: 'erp', t: 'Cost by contract &amp; site', s: 'Feeds the CVR' }
+      ];
+      const map = [
+        ['Employee master: trade, site, rate', 'Resources &amp; resource groups by trade, synced from HR', ['std', 'int']],
+        ['Hours on work orders', 'Project journal lines carrying the WO ID', ['std', 'int']],
+        ['Cost at standard rate by trade', 'Resource unit cost by trade', ['std']],
+        ['Payroll cost posted', 'Payroll journal from your chosen HR system', ['int']],
+        ['Monthly true-up by contract &amp; site', 'Statistical accounts + allocation accounts', ['std']],
+        ['Idle &amp; non-billable time', 'To contract or overhead by allocation rule', ['std']]
+      ];
+      stage.innerHTML = `
+        <div class="mdl">
+          ${hearRibbon(7, 'Hours are costed at a standard trade rate; actual payroll is trued up monthly by contract and site, not by work order.')}
+          <div class="mpanel">
+            <div class="mpanel-h"><span class="num">1</span>Hours to cost, payroll to true-up ${laneKey(['hr', 'cafm', 'erp'])}</div>
+            ${swimHTML('lab', ['hr', 'cafm', 'erp'], steps, false)}
+          </div>
+          <div class="ctl">
+            <div class="ctl-c" id="lc-0" style="--lc:#38bdf8;"><b>Standard rate by trade</b><span>Hours × rate post to the work order or job.</span>
+              <div class="tu"><span class="v">7.5 h</span>×<span class="v">HVAC rate</span>→<span class="v">WO-44910</span></div></div>
+            <div class="ctl-c" id="lc-1" style="--lc:#2dd4bf;"><b>Monthly true-up</b><span>Actual payroll vs cost absorbed; variance allocated to contract and site by rule, not by work order.</span>
+              <div class="tu"><span class="v">151.2K</span>−<span class="v">142.8K</span>=<span class="v var" id="lc-var">0.0K</span></div></div>
+            <div class="ctl-c" id="lc-2" style="--lc:#a78bfa;"><b>Idle &amp; non-billable time</b><span>To contract or overhead by rule.</span>
+              <div class="tu"><span class="v">0.5 h idle</span>→<span class="v">Overhead</span></div></div>
+          </div>
+          ${bcMapHTML('lb-map', map, 3)}
+        </div>`;
+      registerSwim('lab', steps.length);
+      steps.forEach((_, i) => at(400 + i * 650, () => lightStep('lab', i)));
+      at(400 + steps.length * 650, () => endSwim('lab'));
+      showSeq(['lc-0', 'lc-1', 'lc-2'], 5800, 350);
+      at(6400, () => { let v = 0; const el = document.getElementById('lc-var');
+        const iv = setInterval(() => { v = Math.min(8.4, v + 0.6); if (!el.isConnected) return clearInterval(iv); el.textContent = v.toFixed(1) + 'K'; if (v >= 8.4) clearInterval(iv); }, 45); });
+      showMap('lb-map', map.length, 7300, 140);
+    }
+
+    // =========================================================================
     // SCENE: KFM 12 REQUIREMENTS COVERAGE MAP
     // =========================================================================
     const coverReqs = [
@@ -1708,9 +2342,9 @@
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-            <button class="pill-btn primary" style="padding:11px 22px; font-size:13px;" onclick="goScene(2)">↺ Replay Live Transactions</button>
-            <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goScene(1)">❖ Architecture Map</button>
-            <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goScene(7)">☰ Your 12 Needs</button>
+            <button class="pill-btn primary" style="padding:11px 22px; font-size:13px;" onclick="goSceneId('model')">↺ Replay the Story</button>
+            <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goSceneId('arch')">❖ Architecture Map</button>
+            <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goSceneId('cover')">☰ Your 12 Needs</button>
             <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goScene(0)">⌂ Back to Title</button>
           </div>
         </div>
