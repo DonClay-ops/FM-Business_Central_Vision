@@ -470,6 +470,32 @@
     /* Roadmap badge: Microsoft features in preview / not yet generally available (no dates by design) */
     .rm-badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #7c3aed; background: #f3e8ff; border: 1px dashed #a78bfa; vertical-align: middle; white-space: nowrap; }
     .rm-badge::before { content: "◷"; font-size: 10px; }
+    .dl-pt { background: #ccfbf1; color: #0f766e; border: 1px solid #5eead4; }
+    .cover-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; font-size: 12px; }
+    .cover-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 1100px) { .cover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .cover-grid { grid-template-columns: 1fr; } }
+    .cover-card { background: #fff; color: var(--fs-text); border-radius: 10px; padding: 11px 12px; display: flex; gap: 10px; align-items: flex-start; border-top: 3px solid var(--bc-teal); opacity: 0; transform: translateY(8px); transition: all 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .cover-card.show { opacity: 1; transform: translateY(0); }
+    .cover-num { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--bc-header); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .cover-t { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+    .cover-d { font-size: 10.5px; color: var(--fs-muted); margin-top: 3px; line-height: 1.35; }
+    .cover-b { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .dl-badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+    .dl-std { background: #dff6dd; color: #0b5a0b; border: 1px solid #a7e3a5; }
+    .dl-addon { background: #deecf9; color: #005a9e; border: 1px solid #9cc7ec; }
+    .dl-ext { background: #fff4ce; color: #8a5300; border: 1px solid #f0d27a; }
+    .dl-int { background: #f3e8ff; color: #6b21a8; border: 1px solid #c4b5fd; }
+    .budget-ledger { margin-top: 12px; background: rgba(15,23,42,0.86); border: 1px solid rgba(45,212,191,0.3); border-radius: 12px; padding: 10px 14px; display: grid; grid-template-columns: 1.4fr repeat(5, 1fr); gap: 8px; align-items: center; }
+    @media (max-width: 900px) { .budget-ledger { grid-template-columns: repeat(2, 1fr); } }
+    .bl-title { font-size: 11px; font-weight: 800; color: #2dd4bf; text-transform: uppercase; letter-spacing: 0.06em; }
+    .bl-cell { background: rgba(255,255,255,0.05); border: 1px solid rgba(148,163,184,0.2); border-radius: 8px; padding: 6px 9px; transition: all 0.35s ease; }
+    .bl-cell.pulse { border-color: #2dd4bf; box-shadow: 0 0 14px rgba(45,212,191,0.35); }
+    .bl-lbl { font-size: 9.5px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+    .bl-val { font-size: 14px; font-weight: 800; color: #f8fafc; }
+    .rm-badge.pt-badge { color: #0f766e; background: #ccfbf1; border-color: #2dd4bf; }
+    .rm-badge.pt-badge::before { content: "⚭"; }
+    .win-chip .rm-badge.pt-badge, .finale-sub .rm-badge.pt-badge { color: #ccfbf1; background: rgba(45,212,191,0.16); border-color: #2dd4bf; }
     .win-chip .rm-badge, .finale-sub .rm-badge { color: #e9d5ff; background: rgba(167,139,250,0.18); border-color: #a78bfa; }
 
     /* Bottom Dock */
@@ -665,13 +691,13 @@
     // =========================================================================
     const scenes = [
       { id: 'intro',   short: 'Intro',            kicker: 'KHANSAHEB FACILITIES MANAGEMENT', title: 'Glimpse Into Your Connected Future' },
-      { id: 'arch',    short: 'Architecture',     kicker: 'HIGH-LEVEL ARCHITECTURE', title: 'Dynamics 365 Field Service × Business Central Modules' },
-      { id: 'quote',   short: '1. Quote → Bill',  kicker: 'SCENE 1 · HEALTHCARE (CMC DUBAI)', title: 'Reactive Quote → Auto PO → UAE 5% VAT Invoice' },
+      { id: 'arch',    short: 'Architecture',     kicker: 'RECOMMENDED OPERATING MODEL', title: 'CAFM Runs the Work · Business Central Controls the Money' },
+      { id: 'quote',   short: '1. Quote → Job',   kicker: 'SCENE 1 · ORDER-TO-CASH · CHARGEABLE WORK', title: 'Quote Approved → Chargeable Job & Budget → Invoice' },
       { id: 'stock',   short: '2. 4-Tier Stock',  kicker: 'SCENE 2 · 100 TECHNICIANS & VANS', title: 'Live Main → Site → Van → Tech Stock (Zero Excel)' },
-      { id: 'procure', short: '3. RFPQ & 3-Way',  kicker: 'SCENE 3 · INDUSTRIAL PROCUREMENT', title: 'MR → Budget Check → RFPQ → 3-Way Match AP' },
-      { id: 'petty',   short: '4. Petty Cash',    kicker: 'SCENE 4 · PRIVATE ESTATES MOBILE', title: 'Site MR → PCR → BC Imprest + 5% Input VAT' },
-      { id: 'ppm',     short: '5. PPM & Billing', kicker: 'SCENE 5 · 8-BUILDING GOVERNMENT', title: 'SFG20 PPM & APNs → Auto Contract Billing' },
-      { id: 'camp',    short: '6. Tech & Camp',   kicker: 'SCENE 6 · SELF-DELIVERY WORKFORCE', title: 'Mobile Time → Project Labor & Camp Costing' },
+      { id: 'procure', short: '3. Budget & P2P',  kicker: 'SCENE 3 · BUDGET & PROCURE-TO-PAY', title: 'MR → PR Reserve → PO Commit → GR Consume → 3-Way Match' },
+      { id: 'ppm',     short: '4. PPM & Billing', kicker: 'SCENE 4 · ORDER-TO-CASH · FIXED FEE', title: 'SFG20 PPM & SLA → Contract Billing & e-Invoice' },
+      { id: 'camp',    short: '5. Labour',        kicker: 'SCENE 5 · LABOUR · HOURS TO COST', title: 'Hours × Trade Rate → Payroll → Monthly True-Up' },
+      { id: 'cover',   short: '6. Your 12 Needs', kicker: 'KFM CAFM–ERP OPERATING MODEL', title: 'How Business Central Covers Your 12 Requirements' },
       { id: 'wins',    short: '7. Executive Wins',kicker: 'THE BUSINESS CENTRAL ADVANTAGE', title: 'Built to Scale Khansaheb FM' }
     ];
 
@@ -682,7 +708,7 @@
     }
     function at(ms, fn) { sceneTimers.push(setTimeout(fn, ms)); }
 
-    document.getElementById('top-brand').innerHTML = `${LOGOS.kfm(34)}<div><div style="font-size:11px; font-weight:700; color:var(--stage-muted);">Field Service × Business Central</div></div>`;
+    document.getElementById('top-brand').innerHTML = `${LOGOS.kfm(34)}<div><div style="font-size:11px; font-weight:700; color:var(--stage-muted);">CAFM (Field Service) × Business Central</div></div>`;
 
     function renderDock() {
       document.getElementById('dock').innerHTML =
@@ -695,7 +721,7 @@
       clearTimers(); curScene = idx; const sc = scenes[idx];
       document.getElementById('top-kicker').textContent = sc.kicker;
       document.getElementById('top-title').textContent = sc.title;
-      document.getElementById('btn-replay').style.display = (idx >= 2 && idx <= 7) ? 'inline-flex' : 'none';
+      document.getElementById('btn-replay').style.display = (idx >= 2 && idx <= 6) ? 'inline-flex' : 'none';
       renderDock();
 
       const stage = document.getElementById('stage');
@@ -704,9 +730,9 @@
       else if (sc.id === 'quote') renderQuoteScene(stage);
       else if (sc.id === 'stock') renderStockScene(stage);
       else if (sc.id === 'procure') renderProcureScene(stage);
-      else if (sc.id === 'petty') renderPettyScene(stage);
       else if (sc.id === 'ppm') renderPpmScene(stage);
       else if (sc.id === 'camp') renderCampScene(stage);
+      else if (sc.id === 'cover') renderCoverScene(stage);
       else if (sc.id === 'wins') renderWinsScene(stage);
 
       if (autoTour) {
@@ -749,18 +775,18 @@
           <div class="logo-lockup">
             <div class="logo-pill" style="padding:7px 10px;">${LOGOS.kfm(38)}</div>
             <span style="color:#64748b; font-weight:800;">×</span>
-            <div class="logo-pill" style="border-color:rgba(56,189,248,0.4);">${LOGOS.fs(28)}<span>Dynamics 365 Field Service</span></div>
+            <div class="logo-pill" style="border-color:rgba(56,189,248,0.4);">${LOGOS.fs(28)}<span>CAFM · Dynamics 365 Field Service</span></div>
             <span style="color:#2dd4bf; font-weight:900; font-size:18px;">⇄</span>
             <div class="logo-pill" style="border-color:rgba(45,212,191,0.45);">${LOGOS.bc(28)}<span>Dynamics 365 Business Central</span></div>
           </div>
 
-          <h1 class="hero-big">Field Service Executes.<br/><span class="grad-accent">Business Central Accounts.</span></h1>
+          <h1 class="hero-big">CAFM Runs the Work.<br/><span class="grad-accent">Business Central Controls the Money.</span></h1>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; z-index:2;">
-            <span class="win-chip lit">✓ Native Microsoft Cloud</span>
-            <span class="win-chip lit">✓ Zero Excel Uploads</span>
-            <span class="win-chip lit">✓ Automated UAE 5% VAT</span>
-            <span class="win-chip lit">✓ Live Contract Margin</span>
+            <span class="win-chip lit">✓ One Budget, Held in the ERP</span>
+            <span class="win-chip lit">✓ PR, PO, GR &amp; Stock in the ERP</span>
+            <span class="win-chip lit">✓ All Invoices &amp; Payments in the ERP</span>
+            <span class="win-chip lit">✓ Thin, Documented Integration</span>
           </div>
 
           <button class="pill-btn primary" style="padding:13px 28px; font-size:14px; z-index:2;" onclick="goScene(1)">
@@ -775,11 +801,11 @@
     // =========================================================================
     const archOrder = ['contracts', 'inventory', 'procure', 'finance'];
     const archFlows = {
-      contracts: { idx: 1, title: 'Contracts & Billing',   down: 'SLA & Multi-Building PPM Completed',       up: 'Auto 5% VAT Invoice & Credit Status',    tag: 'IFRS 15 · AI Scheduling Agent',                      targetScene: 6, targetLabel: 'See PPM & Billing →' },
-      inventory: { idx: 2, title: '4-Tier Inventory Sync', down: 'Mobile Parts Consumed on Work Order',      up: 'Live Main / Site / Van Stock & Reorder', tag: 'Native Location Sync · Direct Transfers',                         targetScene: 3, targetLabel: 'See 4-Tier Stock →' },
-      procure:   { idx: 3, title: 'Procurement & AP Match',down: 'Approved Quote & Material Req. (MR)',      up: 'Budget Check, Live Cost & PO ETA',       tag: 'RFPQ · 3-Way AP Match',                                    targetScene: 4, targetLabel: 'See RFPQ & 3-Way →' },
-      finance:   { idx: 4, title: 'Finance, Camp & WPS',   down: 'Tech Shift Hours & OCR Petty Cash (PCR)',  up: 'Site Float Balance & Project Margin',    tag: 'UAE 5% Input VAT · Camp Dimensions',                       targetScene: 5, targetLabel: 'See Petty Cash →' },
-      all:       { idx: 0, title: 'Full Stack Overview',   down: 'Real-Time Operational Triggers',           up: 'Live Financial, Stock & Credit Controls',tag: 'Native Dataverse Sync · Click any module to focus',targetScene: 2, targetLabel: 'Watch Live Transactions →' }
+      contracts: { idx: 1, title: 'Order-to-Cash',           down: 'Approved Quotes, Billing Schedule & SLA/KPI Deductions', up: 'Job & Budget Created · Invoice / Credit Note No.', tag: 'Projects · WIP · UAE e-Invoice',          targetScene: 5, targetLabel: 'See PPM & Billing →' },
+      inventory: { idx: 2, title: 'Stock & Issues',          down: 'Receipt Confirmed · Usage on the Job',                   up: 'GR, Stock by Location & Issue Status',             tag: 'One Stock Ledger · Main / Site / Van',     targetScene: 3, targetLabel: 'See 4-Tier Stock →' },
+      procure:   { idx: 3, title: 'Budget & Procure-to-Pay', down: 'Material Request (Stock Checked First)',                 up: 'Budget Result · PR / PO No. · Status',             tag: 'Reserve → Commit → Consume',               targetScene: 4, targetLabel: 'See Budget & P2P →' },
+      finance:   { idx: 4, title: 'Labour & True-Up',        down: 'Hours on Work Orders by Trade',                          up: 'Cost at Standard Rate · Contract & Site CVR',      tag: 'Payroll from HR System · Monthly True-Up', targetScene: 6, targetLabel: 'See Labour →' },
+      all:       { idx: 0, title: 'Full Stack Overview',     down: 'Requests · Receipt Confirmations · Usage · Progress',   up: 'Budget Result · Doc Numbers · Status · Master Data', tag: 'BEMEA Integration Layer · Click any module to focus', targetScene: 2, targetLabel: 'Watch Live Transactions →' }
     };
 
     function conduitSVG() {
@@ -836,23 +862,23 @@
       stage.innerHTML = `
         <div class="arch-stack">
           <div class="arch-layer fs">
-            ${suiteBar('fs', 'Front-Office Operations · Dynamics 365 Field Service', 'Cases · WOs · Mobile')}
+            ${suiteBar('fs', 'CAFM · Runs the Work · Dynamics 365 Field Service', 'Cases · WOs · Mobile')}
             <div class="arch-4col">
               <div class="arch-card lane-contracts" data-lane="contracts" onclick="setArchFilter('contracts', true)" style="border-top:3px solid var(--fs-blue);">
-                <div class="arch-card-t"><span>Accounts, Sites &amp; PPM</span><span class="live-dot">● LIVE</span></div>
-                <div class="arch-card-s"><span>Multi-Building · SFG20</span><span style="color:var(--fs-blue);">${ART.site}</span></div>
+                <div class="arch-card-t"><span>Sites, Assets, PPM &amp; Quotes</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>SFG20 · Billing Schedule</span><span style="color:var(--fs-blue);">${ART.site}</span></div>
               </div>
               <div class="arch-card lane-inventory" data-lane="inventory" onclick="setArchFilter('inventory', true)" style="border-top:3px solid var(--fs-blue);">
                 <div class="arch-card-t"><span>Work Orders &amp; Mobile</span><span class="live-dot">● LIVE</span></div>
                 <div class="arch-card-s"><span>~100 Techs · Van Stock</span><span>${ART.van}</span></div>
               </div>
               <div class="arch-card lane-procure" data-lane="procure" onclick="setArchFilter('procure', true)" style="border-top:3px solid var(--fs-blue);">
-                <div class="arch-card-t"><span>Quotes &amp; Material Req.</span><span class="live-dot">● LIVE</span></div>
-                <div class="arch-card-s"><span>Estimation · MR</span><span>${ART.motor}</span></div>
+                <div class="arch-card-t"><span>Material Requests</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>Stock Check · Budget Warning</span><span>${ART.motor}</span></div>
               </div>
               <div class="arch-card lane-finance" data-lane="finance" onclick="setArchFilter('finance', true)" style="border-top:3px solid var(--fs-blue);">
-                <div class="arch-card-t"><span>Time &amp; Petty Cash App</span><span class="live-dot">● LIVE</span></div>
-                <div class="arch-card-s"><span>Shift Hours · PCR App</span><span>${ART.receipt}</span></div>
+                <div class="arch-card-t"><span>Roster &amp; Hours on WOs</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>Attendance · Trade</span><span>${ART.receipt}</span></div>
               </div>
             </div>
           </div>
@@ -863,51 +889,51 @@
               <div class="arch-hud-top">
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                   ${LOGOS.dv(18)}
-                  <span class="hud-flow-tag" id="hud-flow-badge">FLOW 1 OF 4 · CONTRACTS &amp; BILLING</span>
-                  <span class="hud-wave-tag" id="hud-wave">IFRS 15 · AI Scheduling Agent</span>
+                  <span class="hud-flow-tag" id="hud-flow-badge">FLOW 1 OF 4 · ORDER-TO-CASH</span>
+                  <span class="hud-wave-tag" id="hud-wave">Projects · WIP · UAE e-Invoice</span>
                 </div>
-                <button class="pill-btn primary" id="hud-jump" style="padding:5px 13px; font-size:11px;" onclick="goScene(6)">See PPM &amp; Billing →</button>
+                <button class="pill-btn primary" id="hud-jump" style="padding:5px 13px; font-size:11px;" onclick="goScene(5)">See PPM &amp; Billing →</button>
               </div>
               <div class="arch-hud-grid">
-                <div class="hud-payload"><span class="hud-dir down">↓ FS → BC</span><span id="hud-down">SLA &amp; Multi-Building PPM Completed</span></div>
-                <div class="hud-payload"><span class="hud-dir up">↑ BC → FS</span><span id="hud-up">Auto 5% VAT Invoice &amp; Credit Status</span></div>
+                <div class="hud-payload"><span class="hud-dir down">↓ FS → BC</span><span id="hud-down">Approved Quotes, Billing Schedule &amp; SLA/KPI Deductions</span></div>
+                <div class="hud-payload"><span class="hud-dir up">↑ BC → FS</span><span id="hud-up">Job &amp; Budget Created · Invoice / Credit Note No.</span></div>
               </div>
             </div>
             ${conduitRowHTML()}
           </div>
 
           <div class="arch-layer bc">
-            ${suiteBar('bc', 'Back-Office ERP · Dynamics 365 Business Central', 'GL · Stock · AP · Billing')}
+            ${suiteBar('bc', 'ERP · Controls the Money · Dynamics 365 Business Central', 'GL · Stock · AP · Billing')}
             <div class="arch-4col" style="background:#fff;">
               <div class="arch-card lane-contracts" data-lane="contracts" onclick="setArchFilter('contracts', true)" style="border-top:3px solid var(--bc-teal);">
-                <div class="arch-card-t"><span>Contracts &amp; Billing</span><span class="live-dot">● LIVE</span></div>
-                <div class="arch-card-s"><span>Subscriptions · Auto 5% VAT</span><span class="st st-teal">IFRS 15</span></div>
+                <div class="arch-card-t"><span>Projects, Billing &amp; WIP</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>Jobs · Invoices · e-Invoice</span><span class="st st-teal">WIP</span></div>
               </div>
               <div class="arch-card lane-inventory" data-lane="inventory" onclick="setArchFilter('inventory', true)" style="border-top:3px solid var(--bc-green);">
                 <div class="arch-card-t"><span>4-Tier Inventory</span><span class="live-dot">● LIVE</span></div>
-                <div class="arch-card-s"><span>Main · Site · Van · FIFO</span><span>${ART.warehouse}</span></div>
+                <div class="arch-card-s"><span>GR · Issues · Transfers · Returns</span><span>${ART.warehouse}</span></div>
               </div>
               <div class="arch-card lane-procure" data-lane="procure" onclick="setArchFilter('procure', true)" style="border-top:3px solid var(--bc-amber);">
-                <div class="arch-card-t"><span>Procurement &amp; AP</span><span class="live-dot">● LIVE</span></div>
-                <div class="arch-card-s"><span>Budgets · RFPQ · 3-Way Match</span><span>${ART.shield}</span></div>
+                <div class="arch-card-t"><span>Budget, PR/PO &amp; AP</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>Reserve · Commit · 3-Way Match</span><span>${ART.shield}</span></div>
               </div>
               <div class="arch-card lane-finance" data-lane="finance" onclick="setArchFilter('finance', true)" style="border-top:3px solid var(--fs-blue);">
-                <div class="arch-card-t"><span>Finance, Camp &amp; WPS</span><span class="live-dot">● LIVE</span></div>
-                <div class="arch-card-s"><span>GL · 5% VAT · Camp Dims</span><span>${ART.camp}</span></div>
+                <div class="arch-card-t"><span>Labour, Ledger &amp; Tax</span><span class="live-dot">● LIVE</span></div>
+                <div class="arch-card-s"><span>Std Rates · True-Up · CVR</span><span>${ART.camp}</span></div>
               </div>
             </div>
             <div class="arch-base">
-              <span>Single Financial Core: General Ledger · UAE 5% VAT (FTA) · Live Contract P&amp;L</span>
-              <span class="st st-teal">Native Warehouse-to-Location Sync · Convert to Customer Asset ✓ · AI Scheduling Agent</span>
+              <span>ERP owns customers · suppliers · items · accounts · tax &nbsp;|&nbsp; CAFM owns sites · assets · work orders · billing schedule</span>
+              <span class="st st-teal">Linked by IDs: contract ref &amp; work order ID on every cost</span>
             </div>
           </div>
         </div>
 
         <div class="win-strip" style="margin-top:11px;">
-          <button class="arch-pill active" id="af-contracts" onclick="setArchFilter('contracts', true)">1. Contracts</button>
-          <button class="arch-pill" id="af-inventory" onclick="setArchFilter('inventory', true)">2. Inventory</button>
-          <button class="arch-pill" id="af-procure" onclick="setArchFilter('procure', true)">3. Procurement</button>
-          <button class="arch-pill" id="af-finance" onclick="setArchFilter('finance', true)">4. Finance &amp; Camp</button>
+          <button class="arch-pill active" id="af-contracts" onclick="setArchFilter('contracts', true)">1. Order-to-Cash</button>
+          <button class="arch-pill" id="af-inventory" onclick="setArchFilter('inventory', true)">2. Stock</button>
+          <button class="arch-pill" id="af-procure" onclick="setArchFilter('procure', true)">3. Budget &amp; P2P</button>
+          <button class="arch-pill" id="af-finance" onclick="setArchFilter('finance', true)">4. Labour</button>
           <button class="arch-pill" id="af-all" onclick="setArchFilter('all', true)">Overview</button>
           <button class="pill-btn" id="af-auto" onclick="toggleArchAuto()">⏸ Pause Spotlight</button>
         </div>
@@ -959,7 +985,7 @@
         <div class="split-stage">
           <div class="d365-win" id="s1-fs">
             <div class="v-cursor" id="s1-cur" style="top:180px; left:280px;">${cursorSVG()}</div>
-            ${suiteBar('fs', 'Field Service', 'Search quotes & WOs...')}
+            ${suiteBar('fs', 'CAFM · Field Service', 'Search quotes & WOs...')}
             <div class="fs-body">
               ${fsSitemap('Quotes')}
               <div class="fs-main">
@@ -995,7 +1021,8 @@
                   <div class="f-card" id="s1-qcard">
                     <div class="f-sec-title"><span>Quotation Summary</span><span class="st st-amber" id="s1-qpill">Awaiting Approval</span></div>
                     <div class="f-row"><span class="f-lbl">Account</span><div class="f-input"><span class="f-lookup">CMC Hospital Dubai</span></div></div>
-                    <div class="f-row"><span class="f-lbl">BC Live Unit Cost</span><div class="f-input mono"><span>AED 18,500.00</span>${ICO.lock}</div></div>
+                    <div class="f-row"><span class="f-lbl">Estimated Cost</span><div class="f-input mono"><span>AED 18,500.00 · Material</span>${ICO.lock}</div></div>
+                    <div class="f-row"><span class="f-lbl">Main Contract</span><div class="f-input"><span class="f-lookup">CTR-CMC-2026</span></div></div>
                     <div class="f-row"><span class="f-lbl">Client LPO</span><div class="f-input" id="s1-lpo"><span>Pending Upload</span></div></div>
                   </div>
                   <div class="f-card" id="s1-wcard">
@@ -1008,38 +1035,39 @@
             </div>
           </div>
 
-          ${bridgeHTML('s1', 'QUOTE → ERP')}
+          ${bridgeHTML('s1', 'QUOTE → JOB')}
 
           <div class="d365-win" id="s1-bc">
             ${suiteBar('bc', 'Business Central | Khansaheb FM LLC', 'Tell me (Alt+Q)')}
             <div class="bc-navstrip">
-              <div class="bc-menus"><span>Finance</span><span class="active">Purchasing &amp; Sales</span><span>Inventory</span><span>Projects</span></div>
-              <span class="st st-teal mono">PRJ-CMC-2026</span>
+              <div class="bc-menus"><span>Finance</span><span>Purchasing &amp; Sales</span><span>Inventory</span><span class="active">Projects</span></div>
+              <span class="st st-teal mono">JOB-Q9021</span>
             </div>
-            <div class="bc-notif" id="s1-notif"><span>✓ Posted Sales Invoice INV-2026-4102 (AED 27,602.40 incl. 5% UAE VAT)</span><span>GL OK</span></div>
+            <div class="bc-notif" id="s1-notif"><span>✓ Posted Sales Invoice INV-2026-4102 (AED 27,602.40 incl. 5% VAT) · e-Invoice issued</span><span>Job closed</span></div>
             <div class="bc-workspace">
               <div class="bc-doc">
                 <div class="bc-doc-header">
-                  <div class="bc-doc-title" id="s1-btitle">Purchase Order · PO-7821</div>
-                  <span class="st st-blue" id="s1-bpill">Awaiting Trigger</span>
+                  <div class="bc-doc-title" id="s1-btitle">Chargeable Job · JOB-Q9021</div>
+                  <span class="st st-blue" id="s1-bpill">Awaiting Quote Approval</span>
                 </div>
                 <div>
                   <div class="bc-fasttab">⌄ General</div>
                   <div class="bc-fields-2">
-                    <div class="bc-fld"><span>Party</span><span id="s1-bparty">York UAE LLC</span></div>
-                    <div class="bc-fld"><span>Date</span><span class="mono">24/11/2026</span></div>
-                    <div class="bc-fld"><span>Project</span><span class="mono">PRJ-CMC-2026</span></div>
-                    <div class="bc-fld"><span>VAT Group</span><span class="mono">UAE-STD-5%</span></div>
+                    <div class="bc-fld"><span>Customer</span><span id="s1-bparty">CMC Hospital Dubai</span></div>
+                    <div class="bc-fld"><span>Parent Contract</span><span class="mono">CTR-CMC-2026</span></div>
+                    <div class="bc-fld"><span>Work Order ID</span><span class="mono">WO-44910</span></div>
+                    <div class="bc-fld"><span>Quote Price</span><span class="mono">AED 26,288</span></div>
                   </div>
                 </div>
                 <div>
                   <div class="bc-fasttab">⌄ Lines</div>
                   <table class="bc-table">
-                    <thead><tr><th>Description</th><th>Loc / Dim</th><th>Status</th><th>Amount (AED)</th></tr></thead>
+                    <thead><tr><th>Line</th><th>Category / WO</th><th>Status</th><th>Amount (AED)</th></tr></thead>
                     <tbody>
-                      <tr class="bc-tr" id="s1-r1"><td>PO-7821 · COMP-YORK-45T</td><td class="mono">SITE-CMC</td><td><span class="st st-green">GRN ✓</span></td><td class="mono">18,500.00</td></tr>
-                      <tr class="bc-tr" id="s1-r2"><td>WO-44910 · Out-of-Scope Rev</td><td class="mono">PRJ-CMC</td><td><span class="st st-teal">Billed</span></td><td class="mono">26,288.00</td></tr>
-                      <tr class="bc-tr sel" id="s1-r3"><td><strong>UAE Output VAT (5% FTA)</strong></td><td class="mono">TRN-UAE</td><td><span class="st st-green">Posted</span></td><td class="mono"><strong>1,314.40</strong></td></tr>
+                      <tr class="bc-tr" id="s1-r1"><td>Budget · Compressor Material</td><td class="mono">MATERIAL</td><td><span class="st st-blue">Budget</span></td><td class="mono">18,500.00</td></tr>
+                      <tr class="bc-tr" id="s1-r0"><td>Actual · COMP-YORK-45T Issued</td><td class="mono">WO-44910</td><td><span class="st st-green">Cost ✓</span></td><td class="mono">18,500.00</td></tr>
+                      <tr class="bc-tr" id="s1-r2"><td>Invoice · Out-of-Scope Repair</td><td class="mono">WO-44910</td><td><span class="st st-teal">Billed</span></td><td class="mono">26,288.00</td></tr>
+                      <tr class="bc-tr sel" id="s1-r3"><td><strong>UAE Output VAT (5%)</strong></td><td class="mono">TRN-UAE</td><td><span class="st st-green">Posted</span></td><td class="mono"><strong>1,314.40</strong></td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -1052,7 +1080,7 @@
 
               <div class="bc-factbox">
                 <div class="fb-title">FactBox · Live KPIs</div>
-                <div class="bc-cue" id="s1-c1"><div class="bc-cue-num mono" id="s1-n1">0</div><div class="bc-cue-lbl">Auto POs Created</div></div>
+                <div class="bc-cue" id="s1-c1"><div class="bc-cue-num mono" id="s1-n1">0</div><div class="bc-cue-lbl">Chargeable Jobs Created</div></div>
                 <div class="fb-meta" style="align-items:center; padding:8px;">
                   ${ringGaugeSVG('s1-ring', 0, '#107c10', 'Job Margin')}
                 </div>
@@ -1066,10 +1094,11 @@
         </div>
 
         <div class="win-strip">
-          <div class="win-chip" id="s1-w1">✓ Live BC Cost in Quotes</div>
-          <div class="win-chip" id="s1-w2">✓ Auto PO &amp; GRN</div>
-          <div class="win-chip" id="s1-w3">✓ Instant UAE 5% VAT Invoice</div>
-          <div class="win-chip" id="s1-w4">✓ Real-Time 29.6% Margin</div>
+          <div class="win-chip" id="s1-w1">✓ One Job per Approved Quote</div>
+          <div class="win-chip" id="s1-w2">✓ Budget Created on Approval</div>
+          <div class="win-chip" id="s1-w5">✓ Work Order ID on Every Cost</div>
+          <div class="win-chip" id="s1-w3">✓ Invoice &amp; UAE e-Invoice from BC <span class="rm-badge pt-badge">Partner ASP</span></div>
+          <div class="win-chip" id="s1-w4">✓ 29.6% Margin vs Estimate</div>
         </div>
       `;
 
@@ -1085,12 +1114,12 @@
         document.getElementById('s1-b2').className = 'bpf-node done'; document.getElementById('s1-b2').querySelector('.bpf-dot').textContent = '✓';
         document.getElementById('s1-b3').className = 'bpf-node active';
         document.getElementById('s1-w1').classList.add('lit');
-        fireBeam('s1', 'QUOTE → PO', 'right', 'Power Automate');
+        fireBeam('s1', 'QUOTE → JOB', 'right', 'BEMEA Integration');
       });
       at(2350, () => {
         document.getElementById('s1-fs').classList.remove('glow-fs');
         document.getElementById('s1-bc').classList.add('glow-bc');
-        document.getElementById('s1-bpill').className = 'st st-green'; document.getElementById('s1-bpill').textContent = 'Received (GRN)';
+        document.getElementById('s1-bpill').className = 'st st-green'; document.getElementById('s1-bpill').textContent = 'Job & Budget Created';
         document.getElementById('s1-r1').classList.add('show');
         document.getElementById('s1-n1').textContent = '1'; document.getElementById('s1-c1').classList.add('pop');
         document.getElementById('s1-w2').classList.add('lit');
@@ -1104,14 +1133,15 @@
         document.getElementById('s1-wcard').classList.add('flash-green');
         document.getElementById('s1-b3').className = 'bpf-node done'; document.getElementById('s1-b3').querySelector('.bpf-dot').textContent = '✓';
         document.getElementById('s1-b4').className = 'bpf-node active';
-        fireBeam('s1', 'WO → INVOICE', 'right', 'Native BC-FS Sync');
+        fireBeam('s1', 'WO → INVOICE', 'right', 'Costs + WO ID');
+        document.getElementById('s1-w5').classList.add('lit');
       });
       at(5700, () => {
         document.getElementById('s1-fs').classList.remove('glow-fs');
         document.getElementById('s1-bc').classList.add('glow-bc');
         document.getElementById('s1-btitle').textContent = 'Posted Sales Invoice · INV-2026-4102';
-        document.getElementById('s1-bparty').textContent = 'CMC Hospital Dubai';
         document.getElementById('s1-bpill').textContent = 'Posted ✓';
+        document.getElementById('s1-r0').classList.add('show');
         document.getElementById('s1-r2').classList.add('show'); document.getElementById('s1-r3').classList.add('show');
         document.getElementById('s1-t1').textContent = '26,288.00'; document.getElementById('s1-t2').textContent = '1,314.40'; document.getElementById('s1-t3').textContent = '27,602.40';
         setRingGauge('s1-ring', 29.6, '29.6%', '#107c10');
@@ -1119,7 +1149,7 @@
         document.getElementById('s1-notif').classList.add('show');
         document.getElementById('s1-w3').classList.add('lit'); document.getElementById('s1-w4').classList.add('lit');
       });
-      at(6900, () => fireBeam('s1', 'INV-4102 ✓', 'left', 'Status Sync'));
+      at(6900, () => fireBeam('s1', 'INV-4102 ✓', 'left', 'Status Back'));
       at(7700, () => {
         document.getElementById('s1-inv').innerHTML = '<span style="color:var(--bc-green);">INV-2026-4102 (Posted)</span>' + ICO.lock;
         document.getElementById('s1-b4').className = 'bpf-node done'; document.getElementById('s1-b4').querySelector('.bpf-dot').textContent = '✓';
@@ -1269,7 +1299,7 @@
             <div class="funnel-card" id="s3-c1">
               <div class="v-cursor" id="s3-cur" style="top:180px; left:180px;">${cursorSVG()}</div>
               <div class="funnel-head" style="background:var(--fs-header);">
-                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.fs(17)} 1. Field Service MR</span>
+                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.fs(17)} 1. CAFM Material Request</span>
                 <span class="st st-amber" id="s3-mpill">Draft</span>
               </div>
               <div class="funnel-body">
@@ -1277,9 +1307,10 @@
                   ${ART.motor}
                   <div><div style="font-size:12px; font-weight:800;">MR-6024</div><div style="font-size:10.5px; color:var(--fs-muted);">2 × 15kW Motor · JAFZA</div></div>
                 </div>
-                <div class="bc-fld"><span>Project</span><span class="mono">PRJ-JAFZA-09</span></div>
-                <div class="bc-fld"><span>Est. Value</span><span class="mono">AED 14,000</span></div>
-                <div class="bc-fld"><span>Live BC ETA</span><span class="mono" id="s3-edt" style="color:var(--fs-muted);">Pending...</span></div>
+                <div class="bc-fld"><span>Contract · Category</span><span class="mono">JAFZA-09 · MAT</span></div>
+                <div class="bc-fld"><span>Stock (BC, live)</span><span class="mono" style="color:var(--bc-red);">0 · Buy needed</span></div>
+                <div class="bc-fld"><span>Budget balance</span><span class="mono">AED 42,000 ⚠ info</span></div>
+                <div class="bc-fld"><span>PR / PO status</span><span class="mono" id="s3-edt" style="color:var(--fs-muted);">Pending...</span></div>
                 <div style="margin-top:auto;"><span class="f-btn primary" id="s3-btn" style="width:100%; justify-content:center; padding:8px;">${ICO.send} Submit MR-6024</span></div>
               </div>
             </div>
@@ -1287,14 +1318,15 @@
             <!-- STAGE 2: BC BUDGET GATE RING -->
             <div class="funnel-card" id="s3-c2">
               <div class="funnel-head" style="background:var(--bc-header);">
-                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.bc(17)} 2. BC Budget Gate</span>
+                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.bc(17)} 2. PR · Check &amp; Reserve</span>
                 <span class="st st-blue" id="s3-bpill">Waiting</span>
               </div>
               <div class="funnel-body" style="align-items:center; justify-content:center; text-align:center;">
-                ${ringGaugeSVG('s3-budring', 0, '#008272', 'Budget Used')}
+                <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:center;"><span class="dl-badge dl-addon">BEMEA PR add-on</span><span class="dl-badge dl-ext">Budget control ext.</span></div>
+                ${ringGaugeSVG('s3-budring', 0, '#008272', 'Reserved')}
                 <div style="width:100%;">
-                  <div class="bc-fld"><span>Approved Budget</span><span class="mono">AED 42,000</span></div>
-                  <div class="bc-fld"><span>Requested</span><span class="mono">AED 14,000</span></div>
+                  <div class="bc-fld"><span>Material budget</span><span class="mono">AED 42,000</span></div>
+                  <div class="bc-fld"><span>PR-3310 reserve</span><span class="mono">AED 14,000</span></div>
                 </div>
               </div>
             </div>
@@ -1302,8 +1334,8 @@
             <!-- STAGE 3: BC RFPQ BID PODIUM -->
             <div class="funnel-card" id="s3-c3">
               <div class="funnel-head" style="background:var(--bc-header);">
-                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.bc(17)} 3. RFPQ Bid Podium</span>
-                <span class="st st-teal">RFQ-992</span>
+                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.bc(17)} 3. PO · Approve &amp; Commit</span>
+                <span class="st st-teal">DOA</span>
               </div>
               <div class="funnel-body" style="justify-content:center;">
                 <div class="bid-row" id="s3-q1">
@@ -1318,13 +1350,14 @@
                   <div style="display:flex; justify-content:space-between; color:var(--bc-green); font-weight:800;"><span>★ Al-Futtaim Eng (2d)</span><span class="mono">13,200 (-6%)</span></div>
                   <div class="bid-bar-bg"><div class="bid-bar" style="width:82%; background:var(--bc-green);"></div></div>
                 </div>
+                <div class="bc-fld" style="margin-top:4px;"><span>PO-8105 commitment</span><span class="mono" id="s3-cmt" style="color:var(--fs-muted);">—</span></div>
               </div>
             </div>
 
             <!-- STAGE 4: 3-WAY MATCH VERIFIED SEAL -->
             <div class="funnel-card" id="s3-c4">
               <div class="funnel-head" style="background:var(--bc-header);">
-                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.bc(17)} 4. 3-Way Match AP</span>
+                <span style="display:flex; align-items:center; gap:6px;">${LOGOS.bc(17)} 4. GR · Consume &amp; Match</span>
                 <span class="st st-blue" id="s3-apst">Pending</span>
               </div>
               <div class="funnel-body" style="align-items:center; justify-content:center; text-align:center;">
@@ -1342,11 +1375,19 @@
           </div>
 
           <div class="win-strip">
-            <div class="win-chip" id="s3-w1">✓ Hard Project Budget Gate</div>
-            <div class="win-chip" id="s3-w2">✓ Audited RFPQ Savings (-6%)</div>
-            <div class="win-chip" id="s3-w3">✓ Live PO ETA in Field Service</div>
-            <div class="win-chip" id="s3-w4">✓ Zero Duplicate Vendor Bills</div>
+            <div class="win-chip" id="s3-w1">✓ Stock Checked First · Live Reserve at PR</div>
+            <div class="win-chip" id="s3-w2">✓ Commit at PO · Only Increases Rechecked</div>
+            <div class="win-chip" id="s3-w3">✓ Status &amp; Doc Numbers Back to CAFM</div>
+            <div class="win-chip" id="s3-w4">✓ Budget Consumed at GR · 3-Way Match</div>
             <div class="win-chip" id="s3-w5">✓ Payables Agent Matches Bill to PO</div>
+          </div>
+          <div class="budget-ledger">
+            <div><div class="bl-title">Budget Ledger</div><div style="font-size:10.5px; color:#94a3b8;">JAFZA-09 · Material · this month</div></div>
+            <div class="bl-cell"><div class="bl-lbl">Budget</div><div class="bl-val mono">42,000</div></div>
+            <div class="bl-cell" id="s3-l1"><div class="bl-lbl">Reserved (PR)</div><div class="bl-val mono" id="s3-v1">0</div></div>
+            <div class="bl-cell" id="s3-l2"><div class="bl-lbl">Committed (PO)</div><div class="bl-val mono" id="s3-v2">0</div></div>
+            <div class="bl-cell" id="s3-l3"><div class="bl-lbl">Actual (GR)</div><div class="bl-val mono" id="s3-v3">0</div></div>
+            <div class="bl-cell" id="s3-l4"><div class="bl-lbl">Available</div><div class="bl-val mono" id="s3-v4" style="color:#2dd4bf;">42,000</div></div>
           </div>
         </div>
       `;
@@ -1362,17 +1403,26 @@
       });
       at(2100, () => {
         setRingGauge('s3-budring', 33, '33%', '#107c10');
-        document.getElementById('s3-bpill').className = 'st st-green'; document.getElementById('s3-bpill').textContent = 'PASS ✓';
+        document.getElementById('s3-bpill').className = 'st st-green'; document.getElementById('s3-bpill').textContent = 'Reserved ✓';
+        document.getElementById('s3-v1').textContent = '14,000'; document.getElementById('s3-v4').textContent = '28,000';
+        ['s3-l1','s3-l4'].forEach(id => document.getElementById(id).classList.add('pulse'));
         document.getElementById('s3-w1').classList.add('lit');
       });
       at(3250, () => {
         document.getElementById('s3-c2').classList.remove('lit-bc');
         document.getElementById('s3-c3').classList.add('lit-bc');
         ['s3-q1','s3-q3','s3-q2'].forEach(id => document.getElementById(id).classList.add('show'));
+        ['s3-l1','s3-l4'].forEach(id => document.getElementById(id).classList.remove('pulse'));
+      });
+      at(4000, () => {
+        document.getElementById('s3-cmt').textContent = 'AED 13,200 ✓'; document.getElementById('s3-cmt').style.color = 'var(--bc-green)';
+        document.getElementById('s3-v1').textContent = '0'; document.getElementById('s3-v2').textContent = '13,200'; document.getElementById('s3-v4').textContent = '28,800';
+        ['s3-l1','s3-l2','s3-l4'].forEach(id => document.getElementById(id).classList.add('pulse'));
         document.getElementById('s3-w2').classList.add('lit');
       });
       at(4450, () => {
-        document.getElementById('s3-edt').textContent = 'Thu 10:00 AM ✓';
+        ['s3-l1','s3-l2','s3-l4'].forEach(id => document.getElementById(id).classList.remove('pulse'));
+        document.getElementById('s3-edt').textContent = 'PO-8105 · ETA Thu ✓';
         document.getElementById('s3-edt').style.color = 'var(--bc-green)';
         document.getElementById('s3-c1').classList.add('lit-fs');
         document.getElementById('s3-w3').classList.add('lit');
@@ -1386,137 +1436,12 @@
         document.getElementById('s3-m3').textContent = 'Matched ✓';
         document.getElementById('s3-apst').className = 'st st-green'; document.getElementById('s3-apst').textContent = 'EFT Ready';
         document.getElementById('s3-seal').style.opacity = '1'; document.getElementById('s3-seal').style.transform = 'scale(1.06)';
-        document.getElementById('s3-seal-txt').textContent = '3-Way Match Verified';
+        document.getElementById('s3-seal-txt').textContent = 'Consumed at GR · 3-Way Matched';
+        document.getElementById('s3-v2').textContent = '0'; document.getElementById('s3-v3').textContent = '13,200';
+        ['s3-l2','s3-l3'].forEach(id => document.getElementById(id).classList.add('pulse'));
         document.getElementById('s3-w4').classList.add('lit');
         document.getElementById('s3-w5').classList.add('lit');
       });
-    }
-
-    // =========================================================================
-    // SCENE 5 (PETTY): MOBILE TAX RECEIPT SCANNER + BC JOURNAL & FLOAT TANK
-    // =========================================================================
-    function renderPettyScene(stage) {
-      stage.innerHTML = `
-        <div class="split-stage">
-          <div class="phone-wrap">
-            <div class="iphone" id="s4-phone">
-              <div class="v-cursor" id="s4-cur" style="top:200px; left:180px;">${cursorSVG()}</div>
-              <div class="iphone-screen">
-                <div class="ios-status"><span>9:41</span><div class="dynamic-island"></div><span>5G 100%</span></div>
-                <div class="mob-appbar">
-                  <div><div style="font-size:12px; font-weight:700;">Site Petty Cash App</div><div style="font-size:10px; opacity:0.8;">Emirates Hills · EH12</div></div>
-                  <span class="st st-teal">PCR-881</span>
-                </div>
-                <div class="mob-body">
-                  <!-- ILLUSTRATED UAE TAX RECEIPT WITH ANIMATED LASER SCAN -->
-                  <div class="receipt-box">
-                    <div class="scan-beam" id="s4-beam"></div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; border-bottom:1px dashed #cbd5e1; padding-bottom:4px; margin-bottom:5px;">
-                      <span>UAE TAX INVOICE</span><span class="mono" style="font-size:9px;">TRN: 1002948120</span>
-                    </div>
-                    <div class="bc-fld"><span>Marble Sealant &amp; Fittings</span><span class="mono">457.14</span></div>
-                    <div class="bc-fld"><span>UAE VAT (5%)</span><span class="mono" style="color:var(--bc-green);">22.86</span></div>
-                    <div style="display:flex; justify-content:space-between; font-weight:800; padding-top:4px;"><span>Total Paid</span><span class="mono">AED 480.00</span></div>
-                  </div>
-
-                  <div class="f-card" style="padding:8px; display:flex; justify-content:space-between; align-items:center;">
-                    <span class="f-lbl">Site Float</span><strong class="mono" id="s4-flt" style="color:var(--fs-blue);">AED 4,000.00</strong>
-                  </div>
-
-                  <div style="margin-top:auto;"><div class="mob-cta" id="s4-cta">Scan &amp; Submit PCR-881</div></div>
-                </div>
-                <div class="mob-tabbar"><span class="active">Petty Cash</span><span>Receipts</span><span>Float</span></div>
-              </div>
-            </div>
-          </div>
-
-          ${bridgeHTML('s4', 'IMPREST SYNC')}
-
-          <div class="d365-win" id="s4-bc">
-            ${suiteBar('bc', 'Business Central | Petty Cash Imprest', 'Tell me (Alt+Q)')}
-            <div class="bc-navstrip">
-              <div class="bc-menus"><span class="active">Finance</span><span>Journals</span><span>UAE VAT</span></div>
-              <span class="f-btn primary-bc" id="s4-post">${ICO.check} Post (F9)</span>
-            </div>
-            <div class="bc-notif" id="s4-notif"><span>✓ Imprest Batch SITE-EH12 Posted · AED 22.86 UAE Input VAT Claimed</span><span>GL OK</span></div>
-            <div class="bc-workspace">
-              <div class="bc-doc">
-                <div class="bc-doc-header"><div class="bc-doc-title">Petty Cash Journal · SITE-EH12</div><span class="st st-blue" id="s4-jpill">Awaiting Scan</span></div>
-                <table class="bc-table">
-                  <thead><tr><th>G/L Account</th><th>Site</th><th>Dr (AED)</th><th>Cr (AED)</th></tr></thead>
-                  <tbody>
-                    <tr class="bc-tr" id="s4-r1"><td>5120 · Estate Consumables</td><td class="mono">EH12</td><td class="mono">457.14</td><td class="mono">—</td></tr>
-                    <tr class="bc-tr sel" id="s4-r2"><td><strong>2150 · UAE Input VAT (5%)</strong></td><td class="mono">FTA</td><td class="mono" style="color:var(--bc-green);"><strong>22.86</strong></td><td class="mono">—</td></tr>
-                    <tr class="bc-tr" id="s4-r3"><td>1040 · Petty Cash EH12</td><td class="mono">EH12</td><td class="mono">—</td><td class="mono">480.00</td></tr>
-                  </tbody>
-                </table>
-
-                <!-- VISUAL SITE FLOAT TANK LEVEL METER -->
-                <div class="float-tank">
-                  <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700;">
-                    <span>Site EH12 Imprest Float Level</span>
-                    <span class="mono" id="s4-tank-lbl">AED 4,000 / 4,000</span>
-                  </div>
-                  <div style="height:12px; background:#edebe9; border-radius:999px; overflow:hidden;">
-                    <div id="s4-tank" style="height:100%; width:100%; background:linear-gradient(90deg, #008272, #00a86b); transition:width 0.8s ease;"></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bc-factbox">
-                <div class="fb-title">Tax Recovery</div>
-                <div class="bc-cue green" id="s4-c2b"><div class="bc-cue-num mono" id="s4-c2">0.00</div><div class="bc-cue-lbl">5% Input VAT Claimed</div></div>
-                <div class="fb-meta">
-                  <div class="fb-row"><span>${ICO.clip} Tax_881.jpg</span><span id="s4-att" style="color:var(--fs-muted);">—</span></div>
-                  <div class="fb-row"><span>Custodian</span><span>Tariq S.</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="win-strip">
-          <div class="win-chip" id="s4-w1">✓ Receipt OCR Capture</div>
-          <div class="win-chip" id="s4-w2">✓ Instant GL by Site Dimension</div>
-          <div class="win-chip" id="s4-w3">✓ Input VAT Posted by Site</div>
-          <div class="win-chip" id="s4-w4">✓ Live Site Float Sync</div>
-          <div class="win-chip" id="s4-w5">Expense Agent: Receipt → Expense Report <span class="rm-badge">Roadmap</span></div>
-        </div>
-      `;
-
-      const cur = document.getElementById('s4-cur');
-      at(450, () => {
-        document.getElementById('s4-phone').classList.add('glow-fs');
-        document.getElementById('s4-beam').classList.add('run');
-        moveCursorTo('s4-cur', 's4-cta', 's4-phone');
-      });
-      at(1450, () => { cur.classList.add('click'); document.getElementById('s4-cta').classList.add('tap'); });
-      at(1750, () => {
-        cur.classList.remove('click'); document.getElementById('s4-cta').classList.remove('tap');
-        document.getElementById('s4-cta').classList.add('done'); document.getElementById('s4-cta').textContent = '✓ Sent to Business Central';
-        document.getElementById('s4-w1').classList.add('lit');
-        fireBeam('s4', 'PCR-881 + VAT', 'right', 'Power Automate');
-      });
-      at(2750, () => {
-        document.getElementById('s4-phone').classList.remove('glow-fs');
-        document.getElementById('s4-bc').classList.add('glow-bc');
-        ['s4-r1','s4-r2','s4-r3'].forEach(id => document.getElementById(id).classList.add('show'));
-        document.getElementById('s4-att').textContent = '✓'; document.getElementById('s4-att').style.color = 'var(--bc-green)';
-        document.getElementById('s4-jpill').className = 'st st-teal'; document.getElementById('s4-jpill').textContent = 'Ready to Post';
-        document.getElementById('s4-w2').classList.add('lit');
-      });
-      at(3950, () => document.getElementById('s4-post').classList.add('clicking-bc'));
-      at(4250, () => {
-        document.getElementById('s4-post').classList.remove('clicking-bc');
-        document.getElementById('s4-jpill').className = 'st st-green'; document.getElementById('s4-jpill').textContent = 'Posted ✓';
-        document.getElementById('s4-tank').style.width = '88%';
-        document.getElementById('s4-tank-lbl').textContent = 'AED 3,520 / 4,000';
-        document.getElementById('s4-c2').textContent = '22.86'; document.getElementById('s4-c2b').classList.add('pop');
-        document.getElementById('s4-notif').classList.add('show');
-        document.getElementById('s4-w3').classList.add('lit');
-        fireBeam('s4', 'FLOAT 3,520', 'left', 'Balance Sync');
-      });
-      at(5350, () => { document.getElementById('s4-flt').textContent = 'AED 3,520.00'; document.getElementById('s4-w4').classList.add('lit'); document.getElementById('s4-w5').classList.add('lit'); });
     }
 
     // =========================================================================
@@ -1528,7 +1453,7 @@
         <div style="width:100%; max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:12px;">
           <!-- TOP: FIELD SERVICE 8-BUILDING PORTFOLIO + LIVE SLA RING -->
           <div class="d365-win" id="s5-fs">
-            ${suiteBar('fs', 'Field Service | Ministry Complex (1 Account · 8 Buildings)', 'Search assets & SFG20...')}
+            ${suiteBar('fs', 'CAFM · Field Service | Ministry Complex (1 Account · 8 Buildings)', 'Search assets & SFG20...')}
             <div style="display:grid; grid-template-columns:1fr 180px; gap:14px; padding:12px 16px; background:#fff; align-items:center;">
               <div class="skyline-8">
                 ${bldgs.map((b, i) => `
@@ -1542,18 +1467,18 @@
               <div style="display:flex; flex-direction:column; align-items:center; gap:6px; border-left:1px solid var(--fs-border); padding-left:12px;">
                 ${ringGaugeSVG('s5-slaring', 74, '#0078d4', 'SLA Met')}
                 <span class="st st-blue" id="s5-sp">320 PPMs Running</span>
-                <span class="st st-teal" style="margin-top:2px;">AI Scheduling Agent</span>
+                <span class="st st-teal" style="margin-top:2px;">Billing schedule · Monthly</span>
               </div>
             </div>
           </div>
 
           <!-- BOTTOM: BUSINESS CENTRAL SUBSCRIPTION CONTRACT & PROFIT BAR -->
           <div class="d365-win" id="s5-bc">
-            ${suiteBar('bc', 'Business Central | Subscription Contract CTR-GOV-2026', 'Tell me (Alt+Q)')}
-            <div class="bc-notif" id="s5-notif"><span>✓ Recurring Monthly Invoice INV-GOV-11 Auto-Posted (AED 157,500 incl. 5% UAE VAT)</span><span>IFRS 15</span></div>
+            ${suiteBar('bc', 'Business Central | Main Contract CTR-GOV-2026 · Fixed Fee', 'Tell me (Alt+Q)')}
+            <div class="bc-notif" id="s5-notif"><span>✓ Monthly Invoice INV-GOV-11 Posted (AED 157,500 incl. 5% VAT) · e-Invoice issued</span><span>Accrual · Deferral</span></div>
             <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; padding:12px 16px; background:#fff; align-items:center;">
               <div>
-                <div class="f-lbl">Monthly Contract Revenue (0% SLA Penalty)</div>
+                <div class="f-lbl">Monthly Contract Billing (SLA/KPI deductions: none this month)</div>
                 <div class="mono" style="font-size:22px; font-weight:800; color:var(--bc-teal);" id="s5-rev">Pending...</div>
               </div>
               <div>
@@ -1577,8 +1502,9 @@
 
           <div class="win-strip" style="margin-top:2px;">
             <div class="win-chip" id="s5-w1">✓ SFG20 &amp; APNs Preserved</div>
-            <div class="win-chip" id="s5-w2">✓ Replaces Custom Contract Build</div>
-            <div class="win-chip" id="s5-w3">✓ Auto Monthly UAE VAT Bill</div>
+            <div class="win-chip" id="s5-w2">✓ Billing Schedule Set in CAFM</div>
+            <div class="win-chip" id="s5-w3">✓ SLA/KPI Deductions &amp; Credit Notes</div>
+            <div class="win-chip" id="s5-w6">✓ UAE e-Invoice from BC <span class="rm-badge pt-badge">Partner ASP</span></div>
             <div class="win-chip" id="s5-w4">✓ Live Margin by Building</div>
             <div class="win-chip" id="s5-w5">✓ Scheduled Monthly Report Pack (PDF)</div>
           </div>
@@ -1604,7 +1530,7 @@
         document.getElementById('s5-mv').textContent = '25.1%';
         document.getElementById('s5-mbox').classList.add('pop');
         document.getElementById('s5-notif').classList.add('show');
-        document.getElementById('s5-w2').classList.add('lit'); document.getElementById('s5-w3').classList.add('lit'); document.getElementById('s5-w4').classList.add('lit'); document.getElementById('s5-w5').classList.add('lit');
+        document.getElementById('s5-w2').classList.add('lit'); document.getElementById('s5-w3').classList.add('lit'); document.getElementById('s5-w4').classList.add('lit'); document.getElementById('s5-w5').classList.add('lit'); document.getElementById('s5-w6').classList.add('lit');
       });
     }
 
@@ -1622,17 +1548,18 @@
                 <div class="iphone-screen" style="min-height:400px;">
                   <div class="ios-status"><span>9:41</span><div class="dynamic-island"></div><span>5G</span></div>
                   <div class="mob-appbar">
-                    <div><div style="font-size:12px; font-weight:700;">Time &amp; Attendance</div><div style="font-size:10px; opacity:0.8;">~100 Self-Delivery Techs</div></div>
+                    <div><div style="font-size:12px; font-weight:700;">Roster &amp; Attendance</div><div style="font-size:10px; opacity:0.8;">CAFM · ~100 Technicians</div></div>
                     <span class="st st-blue">Shift</span>
                   </div>
                   <div class="mob-body">
                     <div class="f-card" style="padding:9px;">
                       <div style="font-size:11.5px; font-weight:700;">TECH-042 · HVAC Specialist</div>
-                      <div style="font-size:10px; color:var(--fs-muted);">Camp: DIP-02 · Site: CMC Dubai</div>
+                      <div style="font-size:10px; color:var(--fs-muted);">Trade: HVAC · Site: CMC Dubai</div>
                     </div>
                     <div class="f-card" style="padding:9px;">
-                      <div class="bc-fld"><span>Work Order Hours</span><span class="mono">7.5 hrs</span></div>
+                      <div class="bc-fld"><span>Hours on WO-44910</span><span class="mono">7.5 hrs</span></div>
                       <div class="bc-fld"><span>Approved Overtime</span><span class="mono" style="color:var(--bc-amber);">1.5 hrs</span></div>
+                      <div class="bc-fld"><span>Idle / Non-Billable</span><span class="mono">0.5 hrs</span></div>
                     </div>
                     <div style="margin-top:auto;"><div class="mob-cta" id="s6-cta">Approve Daily Timesheet</div></div>
                   </div>
@@ -1662,37 +1589,38 @@
               <div class="dest-card" id="s6-d1" style="border-left:5px solid var(--fs-blue);">
                 <div style="display:flex; justify-content:center;">${LOGOS.bc(34)}</div>
                 <div>
-                  <div style="font-size:13.5px; font-weight:800;">Project Labor Journal</div>
-                  <div style="font-size:11px; color:var(--fs-muted);">WO Hours + OT + EOSB Gratuity → <span class="mono">PRJ-CMC</span></div>
+                  <div style="font-size:13.5px; font-weight:800;">Cost at Standard Rate by Trade</div>
+                  <div style="font-size:11px; color:var(--fs-muted);">Month: WO hours × trade rate → work orders &amp; jobs <span class="dl-badge dl-std">Standard BC</span></div>
                 </div>
                 <div class="mono" style="font-size:16px; font-weight:800; color:var(--fs-blue);">AED 142.8K</div>
               </div>
 
               <div class="dest-card" id="s6-d2" style="border-left:5px solid var(--bc-teal);">
-                <div style="display:flex; justify-content:center;">${ART.camp}</div>
+                <div style="display:flex; justify-content:center;">${ART.receipt}</div>
                 <div>
-                  <div style="font-size:13.5px; font-weight:800;">Camp Cost Allocation</div>
-                  <div style="font-size:11px; color:var(--fs-muted);"><span class="mono">CAMP-DIP-02</span> Rent, DEWA &amp; Bus split by site headcount</div>
+                  <div style="font-size:13.5px; font-weight:800;">Monthly Payroll Cost Posted</div>
+                  <div style="font-size:11px; color:var(--fs-muted);">From your HR / payroll system (to be selected) <span class="dl-badge dl-int">Integration</span></div>
                 </div>
-                <div class="mono" style="font-size:16px; font-weight:800; color:var(--bc-teal);">AED 72.0K</div>
+                <div class="mono" style="font-size:16px; font-weight:800; color:var(--bc-teal);">AED 151.2K</div>
               </div>
 
               <div class="dest-card" id="s6-d3" style="border-left:5px solid var(--bc-green);">
-                <div style="display:flex; justify-content:center;">${ART.shield}</div>
+                <div style="display:flex; justify-content:center;">${ART.site}</div>
                 <div>
-                  <div style="font-size:13.5px; font-weight:800;">UAE WPS Payroll &amp; Visa Accruals</div>
-                  <div style="font-size:11px; color:var(--fs-muted);">100 Technicians Validated · Bank SIF Export</div>
+                  <div style="font-size:13.5px; font-weight:800;">True-Up · AED 8.4K Variance</div>
+                  <div style="font-size:11px; color:var(--fs-muted);">Allocated to contract &amp; site by hours, not by WO · idle time to overhead <span class="dl-badge dl-std">Standard BC</span></div>
                 </div>
-                <span class="st st-green" style="font-size:11.5px; padding:4px 10px;">READY ✓</span>
+                <span class="st st-green" style="font-size:11.5px; padding:4px 10px;">CVR ✓</span>
               </div>
             </div>
           </div>
 
           <div class="win-strip">
-            <div class="win-chip" id="s6-w1">✓ Time Linked to Work Orders</div>
-            <div class="win-chip" id="s6-w2">✓ Replaces Custom Camp Build</div>
-            <div class="win-chip" id="s6-w3">✓ True Loaded Site Cost</div>
-            <div class="win-chip" id="s6-w4">✓ UAE WPS &amp; Gratuity Ready</div>
+            <div class="win-chip" id="s6-w1">✓ Hours Linked to Work Orders</div>
+            <div class="win-chip" id="s6-w3">✓ Cost at Standard Rate by Trade</div>
+            <div class="win-chip" id="s6-w2">✓ Payroll from Your HR System</div>
+            <div class="win-chip" id="s6-w4">✓ Monthly True-Up by Contract &amp; Site</div>
+            <div class="win-chip" id="s6-w5">✓ Idle Time to Contract or Overhead by Rule</div>
           </div>
         </div>
       `;
@@ -1708,7 +1636,55 @@
       });
       at(2200, () => { document.getElementById('s6-phone').classList.remove('glow-fs'); document.getElementById('s6-d1').classList.add('show'); document.getElementById('s6-w3').classList.add('lit'); });
       at(2850, () => { document.getElementById('s6-d2').classList.add('show'); document.getElementById('s6-w2').classList.add('lit'); });
-      at(3500, () => { document.getElementById('s6-d3').classList.add('show'); document.getElementById('s6-w4').classList.add('lit'); });
+      at(3500, () => { document.getElementById('s6-d3').classList.add('show'); document.getElementById('s6-w4').classList.add('lit'); document.getElementById('s6-w5').classList.add('lit'); });
+    }
+
+    // =========================================================================
+    // SCENE: KFM 12 REQUIREMENTS COVERAGE MAP
+    // =========================================================================
+    const coverReqs = [
+      { n: 1,  t: 'Budget check at commitment',          d: 'Live check by contract &amp; category at PR and PO; balance shown in CAFM', b: ['ext','int'] },
+      { n: 2,  t: 'Commitments from requests',           d: 'Reserve, commit, amend, cancel and short-close, driven by CAFM requests', b: ['ext'] },
+      { n: 3,  t: 'PR/PO approval, price check',         d: 'PR on the BEMEA add-on; DOA approval workflows and vendor price lists in BC', b: ['addon','std'] },
+      { n: 4,  t: 'GR posted from site confirmation',    d: 'Mobile confirmation in CAFM posts the BC goods receipt through an API', b: ['int'] },
+      { n: 5,  t: 'Stock quantity and value',            d: 'One item ledger for issues, transfers and returns across Main, Site and Van', b: ['std'] },
+      { n: 6,  t: 'Work order on every cost',            d: 'Contract, site, job and category as dimensions; work order ID carried on every ledger entry', b: ['std','ext'] },
+      { n: 7,  t: 'Subcontract certificates, retention', d: 'Progress certificates and retention as an extension; advances through BC prepayments', b: ['ext','std'] },
+      { n: 8,  t: 'Billing, UAE e-invoicing',            d: 'Invoices and credit notes in BC; e-invoices through an accredited service provider', b: ['std','pt'] },
+      { n: 9,  t: 'Accruals, WIP, provisions',           d: 'Project WIP, received-not-invoiced accruals and deferrals; CAFM-driven provisions', b: ['std','ext'] },
+      { n: 10, t: 'Duplicate-safe posting, error queue', d: 'CAFM request ID on every message, retries and one monitored exception queue', b: ['int'] },
+      { n: 11, t: 'Status back, audit trail',            d: 'Document numbers and status returned to CAFM; change log and reconciliation reports', b: ['int','std'] },
+      { n: 12, t: 'Period control, segregation of duties', d: 'Posting periods, permission sets and approval workflows', b: ['std'] }
+    ];
+    const coverBadge = {
+      std:   '<span class="dl-badge dl-std">Standard BC</span>',
+      addon: '<span class="dl-badge dl-addon">BEMEA add-on</span>',
+      ext:   '<span class="dl-badge dl-ext">Extension</span>',
+      int:   '<span class="dl-badge dl-int">BEMEA integration</span>',
+      pt:    '<span class="dl-badge dl-pt">Partner ASP</span>'
+    };
+
+    function renderCoverScene(stage) {
+      stage.innerHTML = `
+        <div style="width:100%; max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:12px;">
+          <div class="cover-legend">
+            <span style="color:#cbd5e1; font-weight:700;">Your 12 ERP &amp; integration needs, from the CAFM–ERP Operating Model:</span>
+            ${coverBadge.std}${coverBadge.addon}${coverBadge.ext}${coverBadge.int}${coverBadge.pt}
+          </div>
+          <div class="cover-grid">
+            ${coverReqs.map(r => `
+              <div class="cover-card" id="cv-${r.n}">
+                <div class="cover-num mono">${r.n}</div>
+                <div style="min-width:0;">
+                  <div class="cover-t">${r.t}</div>
+                  <div class="cover-d">${r.d}</div>
+                  <div class="cover-b">${r.b.map(k => coverBadge[k]).join('')}</div>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>
+      `;
+      coverReqs.forEach((r, i) => at(150 + i * 140, () => document.getElementById('cv-' + r.n).classList.add('show')));
     }
 
     // =========================================================================
@@ -1723,17 +1699,18 @@
           <h1 class="hero-big" style="font-size:clamp(26px, 3.6vw, 44px);">The Business Central <span class="grad-accent">Advantage</span></h1>
 
           <div class="finale-grid">
-            <div class="finale-tile" style="border-top-color:#38bdf8;">${ART.warehouse}<div class="finale-num mono" style="color:#38bdf8;">0</div><div class="finale-label">Excel Stock Uploads</div><div class="finale-sub">Live 4-tier inventory across Main, Site, Van &amp; ~100 Techs</div></div>
+            <div class="finale-tile" style="border-top-color:#38bdf8;">${ART.warehouse}<div class="finale-num mono" style="color:#38bdf8;">0</div><div class="finale-label">Excel Stock Uploads</div><div class="finale-sub">GR, stock and issues in one BC ledger across Main, Site &amp; Van</div></div>
             <div class="finale-tile" style="border-top-color:#2dd4bf;">${ART.receipt}<div class="finale-num mono" style="color:#2dd4bf;">AI Agents</div><div class="finale-label">Copilot Built Into the ERP</div><div class="finale-sub">Payables Agent reads vendor bills &amp; matches them to POs · Copilot chat across BC data <span class="rm-badge">Roadmap</span></div></div>
-            <div class="finale-tile" style="border-top-color:#00d084;">${ART.site}<div class="finale-num mono" style="color:#00d084;">100%</div><div class="finale-label">Live Contract P&amp;L</div><div class="finale-sub">Materials, labor, petty cash &amp; camp costs by building</div></div>
-            <div class="finale-tile" style="border-top-color:#f59e0b;">${ART.shield}<div class="finale-num mono" style="color:#f59e0b;">3-Way</div><div class="finale-label">Audited Procurement</div><div class="finale-sub">Hard project budgets, RFPQ comparison &amp; zero duplicate AP</div></div>
-            <div class="finale-tile" style="border-top-color:#a78bfa;">${ART.shield}<div class="finale-num mono" style="color:#a78bfa;">Audit-Ready</div><div class="finale-label">Tier 1 Controls &amp; Approvals</div><div class="finale-sub">Approval workflows (incl. fixed asset journals), logged financial report changes, sensitive data masking &amp; UAE VAT returns</div></div>
-            <div class="finale-tile" style="border-top-color:#e40032;">${LOGOS.dv(26)}<div class="finale-num mono" style="color:#f43f5e;">1 Cloud</div><div class="finale-label">Native Microsoft Stack</div><div class="finale-sub">Native BC–Field Service connector · AI Scheduling Agent &amp; Copilot</div></div>
+            <div class="finale-tile" style="border-top-color:#00d084;">${ART.site}<div class="finale-num mono" style="color:#00d084;">Live CVR</div><div class="finale-label">By Contract, Site &amp; Job</div><div class="finale-sub">Budget, committed, actual, WIP and margin, calculated in BC from CAFM inputs</div></div>
+            <div class="finale-tile" style="border-top-color:#f59e0b;">${ART.shield}<div class="finale-num mono" style="color:#f59e0b;">1 Budget</div><div class="finale-label">Held in the ERP</div><div class="finale-sub">Reserved at PR, committed at PO, consumed at GR, 3-way matched before payment</div></div>
+            <div class="finale-tile" style="border-top-color:#a78bfa;">${ART.shield}<div class="finale-num mono" style="color:#a78bfa;">Audit-Ready</div><div class="finale-label">Tier 1 Controls &amp; Approvals</div><div class="finale-sub">Period control, segregation of duties, DOA approval workflows, change log &amp; sensitive data masking</div></div>
+            <div class="finale-tile" style="border-top-color:#e40032;">${LOGOS.dv(26)}<div class="finale-num mono" style="color:#f43f5e;">Thin</div><div class="finale-label">Documented, KFM-Owned Integration</div><div class="finale-sub">BEMEA layer on BC APIs · unique IDs · error queue &amp; retry · status back &amp; reconciliation</div></div>
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
             <button class="pill-btn primary" style="padding:11px 22px; font-size:13px;" onclick="goScene(2)">↺ Replay Live Transactions</button>
             <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goScene(1)">❖ Architecture Map</button>
+            <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goScene(7)">☰ Your 12 Needs</button>
             <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goScene(0)">⌂ Back to Title</button>
           </div>
         </div>
