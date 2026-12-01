@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khansaheb FM — Dynamics 365 Field Service × Business Central Live Vision</title>
+  <title>Khansaheb FM — Business Central & Field Service</title>
   <style>
     /* =========================================================================
        KHANSAHEB FM × MICROSOFT DYNAMICS 365 — VISUAL KEYNOTE STAGE
@@ -691,6 +691,180 @@
     .dock-btn.hear.active { color: #fff; }
     .dock-grp { font-size: 9px; font-weight: 900; letter-spacing: 0.1em; color: #64748b; text-transform: uppercase; padding: 0 4px; white-space: nowrap; }
 
+    /* =========================================================================
+       V5 · CLEAR CHAPTERS & COLOUR LEGEND
+       amber = KFM requirement · green = standard BC Premium · red = gap · blue = Field Service integration
+       ========================================================================= */
+    :root { --c-req: #f59e0b; --c-std: #22c55e; --c-gap: #ef4444; --c-fs: #38bdf8; --c-app: #94a3b8; }
+    .chapbar { display: flex; align-items: stretch; gap: 6px; padding: 8px 22px; border-bottom: 1px solid var(--stage-border); background: rgba(7,11,20,0.7); flex-shrink: 0; overflow-x: auto; }
+    .chap { flex: 1; min-width: 150px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.18); background: rgba(255,255,255,0.03); color: #64748b; cursor: pointer; transition: all 0.25s ease; position: relative; overflow: hidden; }
+    .chap:hover { border-color: var(--cc); color: #cbd5e1; }
+    .chap .cn { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; border: 2px solid var(--cc); color: var(--cc); }
+    .chap .cl { font-size: 11.5px; font-weight: 800; line-height: 1.15; }
+    .chap .cs { font-size: 9.5px; font-weight: 700; opacity: 0.8; }
+    .chap.done { color: #94a3b8; }
+    .chap.done .cn { background: var(--cc); color: #0f172a; }
+    .chap.active { color: #fff; border-color: var(--cc); background: color-mix(in srgb, var(--cc) 16%, transparent); box-shadow: 0 0 22px -8px var(--cc); }
+    .chap.active .cn { background: var(--cc); color: #0f172a; }
+    .chap .prog { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--cc); transition: width 0.4s ease; }
+    .chap.appx { flex: 0 0 auto; min-width: 0; }
+
+    .dock .slide-dot { width: 26px; height: 26px; padding: 0; border-radius: 50%; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
+    .dock .slide-dot.active { background: var(--cc) !important; color: #0f172a; box-shadow: 0 0 14px -2px var(--cc); }
+    .dock .dock-ch { font-size: 10.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cc); padding: 0 6px; white-space: nowrap; }
+
+    .s5 { width: 100%; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .lead { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--cc) 45%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--cc) 18%, transparent), rgba(15,23,42,0.5) 70%); }
+    .lead .tag { flex-shrink: 0; font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: #0f172a; background: var(--cc); padding: 4px 10px; border-radius: 999px; }
+    .lead .txt { font-size: clamp(15px, 1.5vw, 19px); font-weight: 800; color: #fff; line-height: 1.3; }
+
+    /* Title & legend */
+    .t5 { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 30px 20px; }
+    .t5 h1 { font-size: clamp(30px, 4.2vw, 52px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.08; }
+    .t5 p { font-size: clamp(14px, 1.4vw, 18px); color: #cbd5e1; max-width: 760px; }
+    .chips5 { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .chip5 { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #fff; border: 1.5px solid var(--cc); background: color-mix(in srgb, var(--cc) 14%, transparent); opacity: 0; transform: translateY(8px); transition: all 0.4s ease; }
+    .chip5.show { opacity: 1; transform: none; }
+    .chip5 .cn { width: 20px; height: 20px; border-radius: 50%; background: var(--cc); color: #0f172a; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
+    .legend-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 980px) { .legend-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .legend-grid { grid-template-columns: 1fr; } }
+    .lg { border-radius: 16px; padding: 18px; background: rgba(15,23,42,0.86); border: 1.5px solid var(--cc); border-top-width: 6px; opacity: 0; transform: translateY(10px); transition: all 0.45s ease; }
+    .lg.show { opacity: 1; transform: none; }
+    .lg .sw { width: 42px; height: 42px; border-radius: 12px; background: var(--cc); display: flex; align-items: center; justify-content: center; color: #0f172a; font-size: 20px; font-weight: 900; margin-bottom: 12px; }
+    .lg b { font-size: 16px; color: #fff; display: block; }
+    .lg .ch { font-size: 11px; font-weight: 800; color: var(--cc); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+    .lg span { font-size: 12.5px; color: #cbd5e1; display: block; margin-top: 8px; line-height: 1.45; }
+    .lg-note { text-align: center; font-size: 13px; color: #94a3b8; }
+    .lg-note b { color: #fff; }
+
+    /* Generic cards */
+    .cards { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 980px) { .cards { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+    .cd { border-radius: 14px; padding: 15px; background: rgba(15,23,42,0.86); border: 1px solid rgba(148,163,184,0.2); border-top: 4px solid var(--cc); opacity: 0; transform: translateY(10px); transition: all 0.4s ease; display: flex; flex-direction: column; gap: 6px; }
+    .cd.show { opacity: 1; transform: none; }
+    .cd .k { font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cc); }
+    .cd b { font-size: 15px; color: #fff; line-height: 1.25; }
+    .cd span { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
+    .cd .go { margin-top: auto; align-self: flex-start; font-size: 11.5px; font-weight: 800; color: var(--cc); background: none; border: 1px solid var(--cc); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+    .cd .go:hover { background: color-mix(in srgb, var(--cc) 18%, transparent); }
+
+    /* 12 requirements list */
+    .reqs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 14px; }
+    @media (max-width: 760px) { .reqs { grid-template-columns: 1fr; } }
+    .rq { display: grid; grid-template-columns: 32px 1fr auto; gap: 11px; align-items: center; padding: 10px 13px; border-radius: 12px; background: rgba(15,23,42,0.86); border: 1px solid rgba(148,163,184,0.2); border-left: 4px solid var(--c-req); opacity: 0; transform: translateX(-8px); transition: all 0.35s ease; }
+    .rq.show { opacity: 1; transform: none; }
+    .rq .n { width: 32px; height: 32px; border-radius: 50%; background: rgba(245,158,11,0.15); border: 2px solid var(--c-req); color: #fcd34d; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .rq b { font-size: 13.5px; color: #fff; display: block; }
+    .rq span { font-size: 11.5px; color: #94a3b8; }
+    .st5 { font-size: 10.5px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; white-space: nowrap; opacity: 0; transform: scale(0.8); transition: all 0.35s ease; }
+    .st5.show { opacity: 1; transform: none; }
+    .st5.std { background: var(--c-std); color: #052e16; }
+    .st5.part { background: rgba(34,197,94,0.14); color: #86efac; border: 1.5px dashed var(--c-std); }
+    .st5.gap { background: var(--c-gap); color: #fff; }
+
+    /* Feature slide: flow chain + meets list + note */
+    .fchain { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 22px; }
+    @media (max-width: 900px) { .fchain { grid-template-columns: 1fr; gap: 10px; } }
+    .fs5 { position: relative; border-radius: 12px; padding: 12px; min-height: 88px; background: rgba(15,23,42,0.88); border: 1px solid rgba(148,163,184,0.22); border-top: 4px solid var(--cc); opacity: 0.28; transform: scale(0.97); transition: all 0.4s ease; }
+    .fs5.on { opacity: 1; transform: none; box-shadow: 0 12px 28px -14px var(--cc), 0 0 0 1px color-mix(in srgb, var(--cc) 55%, transparent); }
+    .fs5:not(:last-child)::after { content: "➜"; position: absolute; right: -18px; top: 50%; transform: translateY(-50%); color: rgba(148,163,184,0.45); font-size: 14px; }
+    .fs5.on:not(:last-child)::after { color: var(--cc); }
+    @media (max-width: 900px) { .fs5:not(:last-child)::after { display: none; } }
+    .fs5 .n { font-size: 10px; font-weight: 900; color: var(--cc); letter-spacing: 0.08em; }
+    .fs5 b { font-size: 13.5px; color: #fff; display: block; margin-top: 3px; line-height: 1.25; }
+    .fs5 span { font-size: 11px; color: #94a3b8; display: block; margin-top: 4px; line-height: 1.35; }
+    .two { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 14px; }
+    @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+    .box5 { border-radius: 14px; padding: 14px 15px; background: rgba(15,23,42,0.86); border: 1px solid rgba(148,163,184,0.2); }
+    .box5 h4 { font-size: 11px; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; color: #94a3b8; margin-bottom: 10px; }
+    .meet { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 7px 0; border-bottom: 1px solid rgba(148,163,184,0.12); opacity: 0; transform: translateX(-6px); transition: all 0.35s ease; }
+    .meet:last-child { border-bottom: 0; }
+    .meet.show { opacity: 1; transform: none; }
+    .meet .rf { font-size: 10px; font-weight: 900; color: #fcd34d; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+    .meet .tx { font-size: 13px; color: #e2e8f0; line-height: 1.4; }
+    .meet .tx::before { content: "✓ "; color: var(--c-std); font-weight: 900; }
+    .note5 { border-radius: 14px; padding: 14px 15px; background: rgba(148,163,184,0.08); border: 1px dashed rgba(148,163,184,0.45); font-size: 13px; color: #cbd5e1; line-height: 1.5; opacity: 0; transition: opacity 0.5s ease; }
+    .note5.show { opacity: 1; }
+    .note5 b { color: #fff; }
+    .note5 .nl { display: block; font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; margin-bottom: 6px; }
+
+    /* Scorecard */
+    .tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .tl { border-radius: 14px; padding: 12px 16px; background: rgba(15,23,42,0.86); border: 1.5px solid var(--cc); display: flex; align-items: center; gap: 14px; }
+    .tl .v { font-size: 38px; font-weight: 900; color: var(--cc); line-height: 1; font-family: "Cascadia Code", ui-monospace, monospace; }
+    .tl b { font-size: 14px; color: #fff; display: block; }
+    .tl span { font-size: 11.5px; color: #94a3b8; }
+    @media (max-width: 760px) { .tally { grid-template-columns: 1fr; } }
+
+    /* Gaps table */
+    .gtab { border-radius: 14px; overflow: hidden; border: 1px solid rgba(239,68,68,0.35); }
+    .grow { display: grid; grid-template-columns: 92px minmax(0, 1.35fr) 34px minmax(0, 1.2fr) 150px; gap: 12px; align-items: center; padding: 11px 15px; background: rgba(15,23,42,0.88); border-bottom: 1px solid rgba(148,163,184,0.12); opacity: 0; transform: translateX(-8px); transition: all 0.4s ease; }
+    .grow.show { opacity: 1; transform: none; }
+    .grow.hd { opacity: 1; transform: none; background: rgba(239,68,68,0.14); font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #fca5a5; padding: 8px 15px; }
+    .grow .rf { font-size: 10.5px; font-weight: 900; color: #fcd34d; }
+    .grow .gp { font-size: 13.5px; font-weight: 700; color: #fff; line-height: 1.35; }
+    .grow .gp::before { content: "✕ "; color: var(--c-gap); font-weight: 900; }
+    .grow .ar { color: #94a3b8; font-size: 16px; text-align: center; }
+    .grow .fx { font-size: 13px; color: #bbf7d0; font-weight: 700; line-height: 1.35; }
+    .grow .ty { justify-self: start; }
+    @media (max-width: 900px) { .grow { grid-template-columns: 1fr; gap: 4px; } .grow .ar { display: none; } .grow.hd { display: none; } }
+    .ty5 { font-size: 10px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .ty5.addon { background: #deecf9; color: #005a9e; }
+    .ty5.ext { background: #fff4ce; color: #8a5300; }
+    .ty5.int { background: #f3e8ff; color: #6b21a8; }
+    .ty5.pt { background: #ccfbf1; color: #0f766e; }
+    .ty5.rep { background: #e2e8f0; color: #334155; }
+
+    /* Field Service sync diagram */
+    .sync { display: grid; grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); gap: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(56,189,248,0.35); }
+    .sync-h { padding: 11px 15px; display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 900; color: #fff; }
+    .sync-h.bc { background: var(--bc-header); }
+    .sync-h.fs { background: var(--fs-header); justify-content: flex-end; }
+    .sync-h.mid { background: rgba(15,23,42,0.95); justify-content: center; font-size: 10.5px; color: #7dd3fc; letter-spacing: 0.08em; text-transform: uppercase; }
+    .sy { padding: 11px 15px; background: rgba(15,23,42,0.88); border-top: 1px solid rgba(148,163,184,0.12); font-size: 13.5px; font-weight: 700; color: #e2e8f0; display: flex; align-items: center; gap: 8px; opacity: 0.25; transition: opacity 0.4s ease; }
+    .sy.on { opacity: 1; }
+    .sy.r { justify-content: flex-end; text-align: right; }
+    .sy small { display: block; font-size: 10.5px; color: #94a3b8; font-weight: 600; }
+    .sy-mid { position: relative; background: rgba(8,13,26,0.96); border-top: 1px solid rgba(148,163,184,0.12); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; padding: 6px 8px; opacity: 0.25; transition: opacity 0.4s ease; }
+    .sy-mid.on { opacity: 1; }
+    .sy-mid .lane { position: relative; width: 100%; height: 4px; border-radius: 4px; background: rgba(56,189,248,0.2); overflow: hidden; }
+    .sy-mid .lane i { position: absolute; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: #7dd3fc; box-shadow: 0 0 10px #38bdf8; }
+    .sy-mid.on .lane.r i { animation: dotR 1.6s linear infinite; }
+    .sy-mid.on .lane.l i { animation: dotL 1.6s linear infinite; background: #86efac; box-shadow: 0 0 10px #22c55e; }
+    @keyframes dotR { from { left: -10px; } to { left: 100%; } }
+    @keyframes dotL { from { left: 100%; } to { left: -10px; } }
+    .sy-mid em { font-style: normal; font-size: 10px; font-weight: 800; color: #7dd3fc; text-align: center; line-height: 1.2; }
+    @media (max-width: 760px) { .sync { grid-template-columns: 1fr; } .sy.r { justify-content: flex-start; text-align: left; } }
+
+    /* Before / after */
+    .ba { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); gap: 0; }
+    .ba-h { font-size: 11px; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; padding: 8px 14px; border-radius: 10px 10px 0 0; }
+    .ba-h.bf { color: #fca5a5; background: rgba(239,68,68,0.12); }
+    .ba-h.af { color: #7dd3fc; background: rgba(56,189,248,0.14); }
+    .ba-c { padding: 11px 14px; font-size: 13.5px; line-height: 1.4; border-top: 1px solid rgba(148,163,184,0.12); opacity: 0; transition: opacity 0.4s ease; }
+    .ba-c.show { opacity: 1; }
+    .ba-c.bf { color: #94a3b8; background: rgba(15,23,42,0.7); text-decoration: line-through; text-decoration-color: rgba(239,68,68,0.6); }
+    .ba-c.af { color: #fff; font-weight: 700; background: rgba(15,23,42,0.92); }
+    .ba-c.af::before { content: "✓ "; color: var(--c-fs); font-weight: 900; }
+    .ba-ar { display: flex; align-items: center; justify-content: center; color: var(--c-fs); font-weight: 900; font-size: 18px; border-top: 1px solid rgba(148,163,184,0.12); opacity: 0; transition: opacity 0.4s ease; }
+    .ba-ar.show { opacity: 1; }
+    @media (max-width: 760px) { .ba { grid-template-columns: 1fr; } .ba-ar { display: none; } }
+
+    /* Summary bar */
+    .sbar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px; }
+    .sb { height: 62px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; transform: scaleY(0); transform-origin: bottom; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .sb.show { transform: none; }
+    .sb small { font-size: 8.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.85; }
+    .sb.std { background: var(--c-std); color: #052e16; }
+    .sb.part { background: rgba(34,197,94,0.22); color: #bbf7d0; border: 1.5px dashed var(--c-std); }
+    .sb.gap { background: var(--c-gap); color: #fff; }
+    .steps5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 900px) { .steps5 { grid-template-columns: 1fr; } }
+
+    .meet.blue .tx::before { color: var(--c-fs); }
+    .meet.pur .tx::before { color: #a78bfa; }
     /* Bottom Dock */
     .dock { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 60; background: rgba(8, 13, 26, 0.92); backdrop-filter: blur(20px); border: 1px solid rgba(148,163,184,0.25); border-radius: 999px; padding: 5px 9px; display: flex; align-items: center; gap: 3px; box-shadow: 0 20px 50px rgba(0,0,0,0.75); max-width: 96vw; overflow-x: auto; }
     .dock-btn { border: 0; background: transparent; color: #94a3b8; padding: 6.5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.2s ease; }
@@ -713,6 +887,7 @@
       <button class="pill-btn" onclick="toggleFS()">⛶ Present</button>
     </div>
   </header>
+  <div class="chapbar" id="chapbar"></div>
 
   <main class="stage-wrap" id="stage"></main>
   <nav class="dock" id="dock"></nav>
@@ -882,21 +1057,45 @@
     // =========================================================================
     // SCENES NAVIGATION
     // =========================================================================
+    const CHAPTERS = [
+      { n: '0', l: 'Start', s: 'How to read this deck', c: '#94a3b8' },
+      { n: '1', l: 'Your Requirements', s: 'What Khansaheb told us', c: '#f59e0b' },
+      { n: '2', l: 'What BC Does Today', s: 'Standard in BC Premium', c: '#22c55e' },
+      { n: '3', l: 'Gaps & How We Close Them', s: 'Add-ons, extensions, integration', c: '#ef4444' },
+      { n: '4', l: 'Field Service + BC', s: 'Microsoft standard connector', c: '#38bdf8' },
+      { n: '5', l: 'Summary', s: 'Fit and next steps', c: '#e2e8f0' },
+      { n: 'A', l: 'Appendix', s: 'See it live in BC', c: '#64748b', appx: true }
+    ];
     const scenes = [
-      { id: 'intro',   short: 'Intro',             kicker: 'KHANSAHEB FACILITIES MANAGEMENT', title: 'Glimpse Into Your Connected Future', dur: 6000 },
-      { id: 'model',   short: 'Your Model',        hear: 1, grp: 'Overview', kicker: 'WHAT WE HEARD · RECOMMENDED OPERATING MODEL', title: 'CAFM Runs the Work · ERP Controls the Money', anim: 1, dur: 12000 },
-      { id: 'arch',    short: 'Architecture',      kicker: 'OUR UNDERSTANDING · HOW BC DELIVERS IT', title: 'Field Service × Business Central, Flow by Flow', dur: 8000 },
-      { id: 'mbudget', short: 'Budget',            hear: 1, grp: 'Budget & P2P', kicker: 'WHAT WE HEARD · CORE FLOW 1 · BUDGET', title: 'One Budget, Set Up in CAFM, Held Live in the ERP', anim: 1, dur: 15000 },
-      { id: 'mp2p',    short: 'Procure-to-Pay',    hear: 1, kicker: 'WHAT WE HEARD · CORE FLOW 2 · PROCURE-TO-PAY', title: 'From Material Request to Payment', anim: 1, dur: 13000 },
-      { id: 'procure', short: '▶ Budget &amp; P2P live', kicker: 'LIVE IN BUSINESS CENTRAL · BUDGET & PROCURE-TO-PAY', title: 'MR → PR Reserve → PO Commit → GR Consume → 3-Way Match', anim: 1, dur: 9000 },
-      { id: 'stock',   short: '▶ Stock live',      kicker: 'LIVE IN BUSINESS CENTRAL · STOCK & ISSUES', title: 'One Stock Ledger: Main → Site → Van → Job', anim: 1, dur: 9000 },
-      { id: 'mo2c',    short: 'Order-to-Cash',     hear: 1, grp: 'Order-to-Cash', kicker: 'WHAT WE HEARD · CORE FLOW 3 · ORDER-TO-CASH', title: 'Main Contract, Chargeable Jobs & Billing', anim: 1, dur: 14000 },
-      { id: 'quote',   short: '▶ Quote → Job live', kicker: 'LIVE IN BUSINESS CENTRAL · CHARGEABLE WORK', title: 'Quote Approved → Chargeable Job & Budget → Invoice', anim: 1, dur: 9000 },
-      { id: 'ppm',     short: '▶ PPM Billing live', kicker: 'LIVE IN BUSINESS CENTRAL · FIXED FEE', title: 'SFG20 PPM & SLA → Contract Billing & e-Invoice', anim: 1, dur: 9000 },
-      { id: 'mlab',    short: 'Labour',            hear: 1, grp: 'Labour', kicker: 'WHAT WE HEARD · CORE FLOW 4 · LABOUR', title: 'Hours to Cost, Payroll to True-Up', anim: 1, dur: 12000 },
-      { id: 'camp',    short: '▶ Labour live',     kicker: 'LIVE IN BUSINESS CENTRAL · LABOUR', title: 'Hours × Trade Rate → Payroll → Monthly True-Up', anim: 1, dur: 9000 },
-      { id: 'cover',   short: 'Your 12 Needs',     grp: 'Summary', kicker: 'YOUR REQUIREMENTS · PAGE 8', title: 'How Business Central Covers Your 12 Requirements', anim: 1, dur: 8000 },
-      { id: 'wins',    short: 'Executive Wins',    kicker: 'THE BUSINESS CENTRAL ADVANTAGE', title: 'Built to Scale Khansaheb FM', dur: 6500 }
+      { id: 'title',   ch: 0, kicker: 'KHANSAHEB FACILITIES MANAGEMENT', title: 'Business Central for Khansaheb FM', dur: 6000 },
+      { id: 'legend',  ch: 0, kicker: 'START · HOW TO READ THIS DECK', title: 'Four Colours, Four Chapters', anim: 1, dur: 7000 },
+      { id: 'model',   ch: 1, kicker: '① YOUR REQUIREMENTS · OPERATING MODEL (PAGE 3)', title: 'CAFM Runs the Work · ERP Controls the Money', anim: 1, dur: 8000 },
+      { id: 'flows',   ch: 1, kicker: '① YOUR REQUIREMENTS · CORE FLOWS', title: 'Your 4 Core Flows at a Glance', anim: 1, dur: 6000 },
+      { id: 'mbudget', ch: 1, kicker: '① YOUR REQUIREMENTS · FLOW 1 · BUDGET (PAGE 4)', title: 'One Budget, Set Up in CAFM, Held Live in the ERP', anim: 1, dur: 11000 },
+      { id: 'mp2p',    ch: 1, kicker: '① YOUR REQUIREMENTS · FLOW 2 · PROCURE-TO-PAY (PAGE 5)', title: 'From Material Request to Payment', anim: 1, dur: 9000 },
+      { id: 'mo2c',    ch: 1, kicker: '① YOUR REQUIREMENTS · FLOW 3 · ORDER-TO-CASH (PAGE 6)', title: 'Main Contract, Chargeable Jobs & Billing', anim: 1, dur: 10000 },
+      { id: 'mlab',    ch: 1, kicker: '① YOUR REQUIREMENTS · FLOW 4 · LABOUR (PAGE 7)', title: 'Hours to Cost, Payroll to True-Up', anim: 1, dur: 8500 },
+      { id: 'reqs',    ch: 1, kicker: '① YOUR REQUIREMENTS · PAGE 8', title: 'Your 12 ERP & Integration Requirements', anim: 1, dur: 6000 },
+      { id: 'svc',     ch: 2, kicker: '② WHAT BC DOES TODAY · STANDARD IN PREMIUM', title: 'Service Management & Service Contracts', anim: 1, dur: 8000 },
+      { id: 'proj',    ch: 2, kicker: '② WHAT BC DOES TODAY · STANDARD IN PREMIUM', title: 'Projects: Budgets, Chargeable Jobs & WIP', anim: 1, dur: 8000 },
+      { id: 'purch',   ch: 2, kicker: '② WHAT BC DOES TODAY · STANDARD IN PREMIUM', title: 'Purchasing, Stock & Supplier Payment', anim: 1, dur: 8000 },
+      { id: 'fin',     ch: 2, kicker: '② WHAT BC DOES TODAY · STANDARD IN PREMIUM', title: 'Finance, Labour True-Up & Controls', anim: 1, dur: 8000 },
+      { id: 'score',   ch: 2, kicker: '② WHAT BC DOES TODAY · FIT SCORECARD', title: 'Your 12 Requirements vs Standard BC', anim: 1, dur: 7000 },
+      { id: 'gaps',    ch: 3, kicker: '③ GAPS & HOW WE CLOSE THEM', title: 'What Standard BC Doesn’t Do, and the Fix', anim: 1, dur: 7000 },
+      { id: 'intl',    ch: 3, kicker: '③ GAPS & HOW WE CLOSE THEM · INTEGRATION LAYER', title: 'The Thin, KFM-Owned Integration Layer', anim: 1, dur: 6000 },
+      { id: 'fsmodes', ch: 4, kicker: '④ FIELD SERVICE + BC · MICROSOFT CONNECTOR', title: 'Two Standard Connector Modes', anim: 1, dur: 6000 },
+      { id: 'fssync',  ch: 4, kicker: '④ FIELD SERVICE + BC · WHAT SYNCS', title: 'What Moves Between Field Service and BC', anim: 1, dur: 7000 },
+      { id: 'fsba',    ch: 4, kicker: '④ FIELD SERVICE + BC · BEFORE VS AFTER', title: 'What Gets Easier', anim: 1, dur: 6000 },
+      { id: 'fsnot',   ch: 4, kicker: '④ FIELD SERVICE + BC · CONNECTOR + BEMEA LAYER', title: 'What the Connector Covers, and What We Add', anim: 1, dur: 7000 },
+      { id: 'summary', ch: 5, kicker: '⑤ SUMMARY', title: 'How Business Central Fits Khansaheb FM', anim: 1, dur: 7000 },
+      { id: 'next',    ch: 5, kicker: '⑤ SUMMARY · NEXT STEPS', title: 'From This Walk-Through to a Proof of Concept', anim: 1, dur: 6000 },
+      { id: 'procure', ch: 6, kicker: 'APPENDIX · LIVE IN BC · BUDGET & PROCURE-TO-PAY', title: 'MR → PR Reserve → PO Commit → GR Consume → 3-Way Match', anim: 1, dur: 9000 },
+      { id: 'stock',   ch: 6, kicker: 'APPENDIX · LIVE IN BC · STOCK & ISSUES', title: 'One Stock Ledger: Main → Site → Van → Job', anim: 1, dur: 9000 },
+      { id: 'quote',   ch: 6, kicker: 'APPENDIX · LIVE IN BC · CHARGEABLE WORK', title: 'Quote Approved → Chargeable Job & Budget → Invoice', anim: 1, dur: 9000 },
+      { id: 'ppm',     ch: 6, kicker: 'APPENDIX · LIVE IN BC · FIXED FEE', title: 'SFG20 PPM & SLA → Contract Billing & e-Invoice', anim: 1, dur: 9000 },
+      { id: 'camp',    ch: 6, kicker: 'APPENDIX · LIVE IN BC · LABOUR', title: 'Hours × Trade Rate → Payroll → Monthly True-Up', anim: 1, dur: 9000 },
+      { id: 'arch',    ch: 6, kicker: 'APPENDIX · ARCHITECTURE MAP', title: 'Field Service × Business Central, Flow by Flow', dur: 8000 },
+      { id: 'wins',    ch: 6, kicker: 'APPENDIX · THE BUSINESS CENTRAL ADVANTAGE', title: 'Built to Scale Khansaheb FM', dur: 6500 }
     ];
 
     let curScene = 0, sceneTimers = [], autoTour = false, tourTimer = null, archTimer = null, archAuto = true, archActiveLane = 'contracts';
@@ -910,26 +1109,43 @@
     document.getElementById('top-brand').innerHTML = `${LOGOS.kfm(34)}<div><div style="font-size:11px; font-weight:700; color:var(--stage-muted);">CAFM (Field Service) × Business Central</div></div>`;
 
     function renderDock() {
+      const sc = scenes[curScene], ch = CHAPTERS[sc.ch];
+      const inCh = scenes.map((x, i) => ({ x, i })).filter(o => o.x.ch === sc.ch);
       document.getElementById('dock').innerHTML =
-        `<button class="dock-btn" onclick="prevScene()">◀</button><div class="dock-sep"></div>` +
-        scenes.map((s, i) => (s.grp ? `<div class="dock-sep"></div><span class="dock-grp">${s.grp}</span>` : '') +
-          `<button class="dock-btn ${s.hear ? 'hear' : ''} ${i === curScene ? 'active' : ''}" onclick="goScene(${i})" title="${s.hear ? 'What we heard' : ''}">${s.short}</button>`).join('') +
-        `<div class="dock-sep"></div><button class="dock-btn" onclick="nextScene()">▶</button>`;
+        `<button class="dock-btn" onclick="prevScene()">◀ Back</button><div class="dock-sep"></div>` +
+        `<span class="dock-ch" style="--cc:${ch.c};">${ch.appx ? 'Appendix' : 'Chapter ' + ch.n} · ${ch.l}</span>` +
+        inCh.map((o, k) => `<button class="dock-btn slide-dot ${o.i === curScene ? 'active' : ''}" style="--cc:${ch.c};" title="${o.x.title.replace(/"/g, '&quot;')}" onclick="goScene(${o.i})">${k + 1}</button>`).join('') +
+        `<div class="dock-sep"></div><button class="dock-btn" onclick="nextScene()">Next ▶</button>`;
+    }
+    function renderChapbar() {
+      const sc = scenes[curScene];
+      document.getElementById('chapbar').innerHTML = CHAPTERS.map((c, k) => {
+        const idxs = scenes.map((x, i) => x.ch === k ? i : -1).filter(i => i >= 0);
+        const pos = idxs.indexOf(curScene);
+        const pct = k === sc.ch ? ((pos + 1) / idxs.length * 100) : (k < sc.ch && !c.appx ? 100 : 0);
+        const done = k < sc.ch && !c.appx && !CHAPTERS[sc.ch].appx;
+        return `<div class="chap ${k === sc.ch ? 'active' : ''} ${done ? 'done' : ''} ${c.appx ? 'appx' : ''}" style="--cc:${c.c};" onclick="goScene(${idxs[0]})" title="${c.l}">
+          <span class="cn">${done ? '✓' : c.n}</span><div><div class="cl">${c.l}</div><div class="cs">${c.s}</div></div><span class="prog" style="width:${pct}%;"></span></div>`;
+      }).join('');
     }
 
     function goScene(idx) {
       clearTimers(); curScene = idx; const sc = scenes[idx];
       document.getElementById('top-kicker').textContent = sc.kicker;
+      document.getElementById('top-kicker').style.color = CHAPTERS[sc.ch].c;
       document.getElementById('top-title').textContent = sc.title;
       document.getElementById('btn-replay').style.display = sc.anim ? 'inline-flex' : 'none';
-      renderDock();
+      renderDock(); renderChapbar();
 
       const stage = document.getElementById('stage');
       const RENDER = {
-        intro: renderIntro, model: renderModelScene, arch: renderArchScene,
-        mbudget: renderBudgetModelScene, mp2p: renderP2PModelScene, procure: renderProcureScene, stock: renderStockScene,
-        mo2c: renderO2CModelScene, quote: renderQuoteScene, ppm: renderPpmScene,
-        mlab: renderLabourModelScene, camp: renderCampScene, cover: renderCoverScene, wins: renderWinsScene
+        title: renderTitle5, legend: renderLegend5, model: renderModelScene, flows: renderFlows5,
+        mbudget: renderBudgetModelScene, mp2p: renderP2PModelScene, mo2c: renderO2CModelScene, mlab: renderLabourModelScene, reqs: renderReqs5,
+        svc: st => renderFeature5(st, 'svc'), proj: st => renderFeature5(st, 'proj'), purch: st => renderFeature5(st, 'purch'), fin: st => renderFeature5(st, 'fin'),
+        score: renderScore5, gaps: renderGaps5, intl: renderIntLayer5,
+        fsmodes: renderFSModes5, fssync: renderFSSync5, fsba: renderFSBA5, fsnot: renderFSNot5,
+        summary: renderSummary5, next: renderNext5,
+        procure: renderProcureScene, stock: renderStockScene, quote: renderQuoteScene, ppm: renderPpmScene, camp: renderCampScene, arch: renderArchScene, wins: renderWinsScene
       };
       RENDER[sc.id](stage);
       const dockBtn = document.querySelector('#dock .dock-btn.active'); if (dockBtn) dockBtn.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -1954,7 +2170,9 @@
     function endSwim(id) { document.querySelectorAll(`#${id} .mstep.cur`).forEach(x => x.classList.remove('cur')); }
     window.addEventListener('resize', () => Object.keys(swimReg).forEach(drawSwim));
 
+    const SHOW_MAP = false; // V5: requirement slides show only KFM's content
     function bcMapHTML(id, rows, cols, sub) {
+      if (!SHOW_MAP) return '';
       return `<div class="bcmap" id="${id}">
         <div class="bcmap-head">${LOGOS.bc(16)}<span>HOW BUSINESS CENTRAL HANDLES IT</span><span class="bcmap-sub">${sub || 'Your requirement → our understanding in BC'}</span></div>
         <div class="bcmap-grid" style="--cols:${cols};">
@@ -1963,6 +2181,7 @@
         </div></div>`;
     }
     function showMap(id, n, start, gap) {
+      if (!SHOW_MAP) return;
       at(start, () => document.getElementById(id).classList.add('show'));
       for (let i = 0; i < n; i++) at(start + 250 + i * (gap || 110), () => document.getElementById(`${id}-${i}`).classList.add('show'));
     }
@@ -2274,6 +2493,324 @@
     }
 
     // =========================================================================
+    // V5 · CLEAR CHAPTER SLIDES
+    // =========================================================================
+    const C_REQ = '#f59e0b', C_STD = '#22c55e', C_GAP = '#ef4444', C_FS = '#38bdf8', C_INT = '#a78bfa';
+
+    // Page 8 requirements (KFM's wording) + honest fit status against standard BC Premium
+    const REQS = [
+      ['Budget check at commitment', 'Hard check when a PR or PO commits money; balance visible in CAFM', 'gap'],
+      ['Commitments from requests', 'Reserve, commit, amend, cancel and short-close from CAFM requests', 'gap'],
+      ['PR/PO approval, price check', 'One approval under DOA; price agreement checked', 'part'],
+      ['GR posted from site confirmation', 'Mobile confirmation in CAFM creates the goods receipt in the ERP', 'part'],
+      ['Stock quantity and value', 'Issues, transfers and returns update one stock ledger', 'std'],
+      ['Work order on every cost', 'Work order, contract, site and job carried on every cost', 'part'],
+      ['Subcontract certificates, retention', 'Progress certificates, retention and advance recovery', 'gap'],
+      ['Billing, UAE e-invoicing', 'Invoices, credit notes and e-invoices issued from the ERP', 'part'],
+      ['Accruals, WIP, provisions', 'Calculated from CAFM inputs and traceable to source', 'std'],
+      ['Duplicate-safe posting, error queue', 'Unique IDs, retries and one monitored exception queue', 'gap'],
+      ['Status back, audit trail', 'Document numbers and status returned; reconciliation reports', 'part'],
+      ['Period control, segregation of duties', 'Closed periods respected; roles and approvals separated', 'std']
+    ];
+    const STLBL = { std: 'Standard', part: 'Partly standard', gap: 'Gap' };
+
+    function lead5(color, tag, txt) { return `<div class="lead" style="--cc:${color};"><span class="tag">${tag}</span><span class="txt">${txt}</span></div>`; }
+    function countUp(id, to, ms) { const el = document.getElementById(id); if (!el) return; let v = 0; const step = Math.max(1, Math.ceil(to / 12));
+      const iv = setInterval(() => { if (!el.isConnected) return clearInterval(iv); v = Math.min(to, v + step); el.textContent = v; if (v >= to) clearInterval(iv); }, (ms || 600) / 12); }
+
+    // ---------------- Chapter 0 ----------------
+    function renderTitle5(stage) {
+      stage.innerHTML = `<div class="s5"><div class="t5">
+        <div class="logo-lockup">
+          <div class="logo-pill" style="padding:7px 10px;">${LOGOS.kfm(40)}</div><span style="color:#64748b; font-weight:800;">×</span>
+          <div class="logo-pill" style="border-color:rgba(56,189,248,0.45);">${LOGOS.fs(26)}<span>Dynamics 365 Field Service</span></div>
+          <span style="color:#2dd4bf; font-weight:900; font-size:18px;">⇄</span>
+          <div class="logo-pill" style="border-color:rgba(34,197,94,0.45);">${LOGOS.bc(26)}<span>Dynamics 365 Business Central Premium</span></div>
+        </div>
+        <h1>Business Central for<br/><span class="grad-accent">Khansaheb Facilities Management</span></h1>
+        <p>A clear walk-through in four chapters: what you asked for, what Business Central does as standard, the gaps and how we close them, and how Field Service fits in.</p>
+        <div class="chips5">${CHAPTERS.slice(1, 5).map((c, i) => `<span class="chip5" id="t5-${i}" style="--cc:${c.c};"><span class="cn">${c.n}</span>${c.l}</span>`).join('')}</div>
+        <button class="pill-btn primary" style="padding:13px 28px; font-size:14px;" onclick="nextScene()">Start →</button>
+      </div></div>`;
+      showSeq([0, 1, 2, 3].map(i => 't5-' + i), 300, 260);
+    }
+
+    function renderLegend5(stage) {
+      const L = [
+        [C_REQ, '!', 'Khansaheb requirement', 'Chapter 1', 'What you told us in your CAFM–ERP Operating Model, shown first and in your own words.'],
+        [C_STD, '✓', 'Standard in BC Premium', 'Chapter 2', 'Works out of the box in Business Central Premium, including Service Management and service contracts.'],
+        [C_GAP, '✕', 'Gap, and how we close it', 'Chapter 3', 'Not standard today. Each gap is named with its fix: BEMEA add-on, extension, partner or integration.'],
+        [C_FS, '⇄', 'Field Service integration', 'Chapter 4', 'What Microsoft’s standard Business Central ↔ Field Service connector does for you.']
+      ];
+      stage.innerHTML = `<div class="s5">
+        ${lead5('#94a3b8', 'How to read this deck', 'One colour per meaning, used on every slide.')}
+        <div class="legend-grid">${L.map((l, i) => `<div class="lg" id="lg-${i}" style="--cc:${l[0]};"><div class="sw">${l[1]}</div><b>${l[2]}</b><div class="ch">${l[3]}</div><span>${l[4]}</span></div>`).join('')}</div>
+        <div class="lg-note">Use <b>Next ▶</b> or the arrow keys. The bar at the top shows which chapter you are in.</div>
+      </div>`;
+      showSeq([0, 1, 2, 3].map(i => 'lg-' + i), 250, 300);
+    }
+
+    // ---------------- Chapter 1 ----------------
+    function renderFlows5(stage) {
+      const F = [
+        ['Flow 1 · page 4', 'Budget', 'One budget per contract and category, set up in CAFM and checked live in the ERP.', 'mbudget'],
+        ['Flow 2 · page 5', 'Procure-to-pay', 'Material request in CAFM; PR, PO, receipt, stock and payment controlled in the ERP.', 'mp2p'],
+        ['Flow 3 · page 6', 'Order-to-cash', 'Fixed-fee work draws on the contract; every approved quote becomes its own job.', 'mo2c'],
+        ['Flow 4 · page 7', 'Labour', 'Hours costed at a standard trade rate; payroll trued up monthly by contract and site.', 'mlab']
+      ];
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_REQ, 'Your 4 core flows', 'Four flows run between CAFM and the ERP. We walk through each one next, as you described it.')}
+        <div class="cards" style="--cols:4;">${F.map((f, i) => `<div class="cd" id="fl-${i}" style="--cc:${C_REQ};"><span class="k">${f[0]}</span><b>${f[1]}</b><span>${f[2]}</span><button class="go" onclick="goSceneId('${f[3]}')">See the flow →</button></div>`).join('')}</div>
+      </div>`;
+      showSeq([0, 1, 2, 3].map(i => 'fl-' + i), 250, 280);
+    }
+
+    function renderReqs5(stage) {
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_REQ, 'Your 12 requirements', 'Your ERP and integration needs from page 8. In Chapter 2 we score each one.')}
+        <div class="reqs">${REQS.map((r, i) => `<div class="rq" id="rq-${i}"><span class="n">${i + 1}</span><div><b>${r[0]}</b><span>${r[1]}</span></div><span></span></div>`).join('')}</div>
+      </div>`;
+      showSeq(REQS.map((_, i) => 'rq-' + i), 200, 120);
+    }
+
+    // ---------------- Chapter 2 ----------------
+    const FEAT = {
+      svc: {
+        lead: 'Fixed-fee maintenance contracts, billed on schedule per building or asset, with service levels.',
+        flow: [['Contract quote', 'Price the contract per building or asset'], ['Make contract', 'Service items and service level (response time) attached'],
+               ['Invoice period', 'Monthly, quarterly or yearly; prepaid or in arrears'], ['Batch contract invoicing', 'All contracts due up to a date, in one run'],
+               ['Contract profit', 'Revenue vs cost per contract (standard report)']],
+        meets: [['Req 8', 'Fixed-fee contract invoices on a set billing period, plus credit memos'],
+                ['Req 9', 'Prepaid contracts held as deferred income and recognised period by period'],
+                ['Flow 3', 'Service items per building or asset, shared with Field Service as customer assets'],
+                ['Flow 3', 'Contract price updates in one batch, and a contract change log']],
+        note: 'Service contracts <b>bill</b> the contract. They have no budget by cost category, so contract <b>budgets</b>, chargeable jobs and WIP sit in <b>Projects</b> (next slide). <b>SLA/KPI deductions</b> are raised as credit memos; calculating them stays in CAFM.'
+      },
+      proj: {
+        lead: 'Every contract and every approved quote gets a project with its own budget, cost and margin.',
+        flow: [['Project per main contract', 'Contract dimension on every entry'], ['Tasks per service line item', 'Your “agreement” level'],
+               ['Monthly budget lines', 'By cost category, dated by month'], ['Actual cost', 'Field Service usage posts to the project'],
+               ['WIP & margin', 'Standard WIP methods; margin vs estimate']],
+        meets: [['Flow 1', 'Budget by contract, agreement and category, by month'],
+                ['Flow 3', 'One project per approved quote, linked to its parent contract'],
+                ['Req 9', 'WIP, accruals and revenue recognition, posted to the ledger'],
+                ['Req 6', 'Contract, site, job and category as dimensions on every cost']],
+        note: 'Projects <b>hold</b> the budget. Checking and reserving it at PR and PO (reserve → commit → consume) is <b>not standard</b>; see Chapter 3.'
+      },
+      purch: {
+        lead: 'Buying, receiving, stock and paying suppliers, with approvals and a 3-way match.',
+        flow: [['Purchase order', 'Approval workflow with amount limits (DOA)'], ['Goods receipt', 'Posted to a location: Main, Site or Van'],
+               ['Stock ledger', 'Transfers, issues to jobs, returns'], ['Vendor invoice', '3-way match: PO, receipt, invoice'],
+               ['Payment', 'Payment journals; Payables Agent drafts bills from PDFs']],
+        meets: [['Req 3', 'DOA approvals and vendor price lists'],
+                ['Req 4', 'Goods receipt posting (CAFM confirmation triggers it; see Chapter 3)'],
+                ['Req 5', 'One stock ledger for quantity and value'],
+                ['Flow 2', 'All supplier invoices and payments in the ERP, including non-PO invoices']],
+        note: 'The <b>purchase requisition (PR)</b> step is not a standard BC document. It comes from the <b>BEMEA PR add-on</b>. Blocking a PO that deviates from the agreed price needs an extension.'
+      },
+      fin: {
+        lead: 'One ledger with period locks and segregation of duties, and the labour true-up without Excel.',
+        flow: [['Standard labour cost', 'Resources by trade × hours, to the job'], ['Payroll journal', 'Actual payroll from your HR system'],
+               ['True-up', 'Allocation accounts split the variance by hours'], ['Accruals & deferrals', 'Templates and recurring journals'],
+               ['Period close', 'Posting periods, approvals, change log']],
+        meets: [['Flow 4', 'Hours × standard trade rate posted to the work order or job'],
+                ['Flow 4', 'Monthly true-up allocated to contract and site by rule'],
+                ['Req 9', 'Accruals and deferrals traceable to source'],
+                ['Req 12', 'Closed periods respected; permission sets separate duties']],
+        note: 'BC has no Microsoft <b>UAE localisation</b>: UAE VAT reporting comes from a <b>partner localisation app</b>. Payroll itself stays in your chosen HR/payroll system.'
+      }
+    };
+    function renderFeature5(stage, key) {
+      const f = FEAT[key];
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_STD, 'Standard in BC Premium', f.lead)}
+        <div class="fchain" style="--n:${f.flow.length};">${f.flow.map((s, i) => `<div class="fs5" id="ff-${i}" style="--cc:${C_STD};"><div class="n">STEP ${i + 1}</div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+        <div class="two">
+          <div class="box5"><h4>Meets these requirements</h4>${f.meets.map((m, i) => `<div class="meet" id="fm-${i}"><span class="rf">${m[0]}</span><span class="tx">${m[1]}</span></div>`).join('')}</div>
+          <div class="note5" id="fn"><span class="nl">Good to know</span>${f.note}</div>
+        </div>
+      </div>`;
+      f.flow.forEach((_, i) => at(300 + i * 480, () => document.getElementById('ff-' + i).classList.add('on')));
+      const t = 300 + f.flow.length * 480;
+      showSeq(f.meets.map((_, i) => 'fm-' + i), t, 260);
+      at(t + f.meets.length * 260 + 200, () => document.getElementById('fn').classList.add('show'));
+    }
+
+    function renderScore5(stage) {
+      const cnt = k => REQS.filter(r => r[2] === k).length;
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_STD, 'Fit scorecard', 'How your 12 requirements fit standard Business Central Premium.')}
+        <div class="tally">
+          <div class="tl" style="--cc:${C_STD};"><span class="v" id="sc-std">0</span><div><b>Standard</b><span>Works out of the box</span></div></div>
+          <div class="tl" style="--cc:#86efac;"><span class="v" id="sc-part">0</span><div><b>Partly standard</b><span>Standard core + a small add-on or integration</span></div></div>
+          <div class="tl" style="--cc:${C_GAP};"><span class="v" id="sc-gap">0</span><div><b>Gap</b><span>Closed in Chapter 3</span></div></div>
+        </div>
+        <div class="reqs">${REQS.map((r, i) => `<div class="rq" id="sr-${i}"><span class="n">${i + 1}</span><div><b>${r[0]}</b></div><span class="st5 ${r[2]}" id="ss-${i}">${STLBL[r[2]]}</span></div>`).join('')}</div>
+      </div>`;
+      showSeq(REQS.map((_, i) => 'sr-' + i), 150, 90);
+      showSeq(REQS.map((_, i) => 'ss-' + i), 1400, 160);
+      at(1400 + 12 * 160, () => { countUp('sc-std', cnt('std')); countUp('sc-part', cnt('part')); countUp('sc-gap', cnt('gap')); });
+    }
+
+    // ---------------- Chapter 3 ----------------
+    function renderGaps5(stage) {
+      const G = [
+        ['Req 1–2', 'Budget reserve at PR, commit at PO, consume at GR; amend, cancel, short-close', 'Budget control extension', 'ext', 'Extension'],
+        ['Req 3', 'Purchase requisition (PR) document with approval', 'BEMEA PR add-on', 'addon', 'BEMEA add-on'],
+        ['Req 7', 'Subcontract progress certificates and retention', 'Extension; advances use standard prepayments', 'ext', 'Extension'],
+        ['Req 6', 'Work order ID on every ledger entry', 'Extension field (keeps dimensions lean)', 'ext', 'Extension'],
+        ['Req 8', 'UAE e-invoicing to the FTA', 'BC e-documents + an accredited service provider', 'pt', 'Partner'],
+        ['Req 10', 'Duplicate-safe posting and one error queue', 'BEMEA integration layer (next slide)', 'int', 'Integration'],
+        ['Flow 4', 'CVR report by contract and site', 'BC report or Power BI', 'rep', 'Report']
+      ];
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_GAP, 'Gaps', 'What standard Business Central does not do for your model, and how each gap is closed.')}
+        <div class="gtab">
+          <div class="grow hd"><span>Your req.</span><span>Gap in standard BC</span><span></span><span>How we close it</span><span>Type</span></div>
+          ${G.map((g, i) => `<div class="grow" id="gp-${i}"><span class="rf">${g[0]}</span><span class="gp">${g[1]}</span><span class="ar">→</span><span class="fx">${g[2]}</span><span class="ty"><span class="ty5 ${g[3]}">${g[4]}</span></span></div>`).join('')}
+        </div>
+      </div>`;
+      showSeq(G.map((_, i) => 'gp-' + i), 300, 420);
+    }
+
+    function renderIntLayer5(stage) {
+      const I = [
+        ['Req 1 · 2', 'Material request → PR', 'CAFM requests create the PR in BC and get the budget result back.'],
+        ['Req 4', 'Receipt confirmed → GR', 'Mobile confirmation on site posts the goods receipt in BC.'],
+        ['Req 8', 'Billing trigger → invoice', 'CAFM billing schedule and SLA deductions create BC invoices and credit notes.'],
+        ['Req 10', 'No duplicates', 'Every message carries the CAFM request ID; if BC is down, requests wait as “Pending ERP” and resubmit.'],
+        ['Req 10', 'One error queue', 'Failures land in one monitored queue, with retry.'],
+        ['Req 11', 'Status back to CAFM', 'PR, PO, GR and invoice numbers and status returned, with reconciliation reports.']
+      ];
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_GAP, 'Integration layer', 'What the BEMEA integration layer adds between CAFM and Business Central.')}
+        <div class="cards" style="--cols:3;">${I.map((c, i) => `<div class="cd" id="il-${i}" style="--cc:${C_INT};"><span class="k">${c[0]}</span><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div>
+        <div class="note5" id="il-n"><span class="nl">Good to know</span>Built on standard Business Central APIs, <b>documented and handed over to KFM</b>: the “thin, KFM-owned” layer from your operating model.</div>
+      </div>`;
+      showSeq(I.map((_, i) => 'il-' + i), 250, 260);
+      at(250 + I.length * 260 + 200, () => document.getElementById('il-n').classList.add('show'));
+    }
+
+    // ---------------- Chapter 4 ----------------
+    function renderFSModes5(stage) {
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_FS, 'Field Service connector', 'Microsoft provides a standard connector between Business Central and Field Service, in two modes.')}
+        <div class="cards" style="--cols:2;">
+          <div class="cd" id="md-0" style="--cc:${C_FS};"><span class="k">Mode 1</span><b>Project</b>
+            <span>BC projects and tasks, resources (technicians) and locations go to Field Service. Work order products and services come back to BC as project journal lines, posted when used or when the work order completes.</span></div>
+          <div class="cd" id="md-1" style="--cc:${C_FS};"><span class="k">Mode 2 · needs BC Premium</span><b>Project &amp; Service</b>
+            <span>Everything in Project, plus BC service orders ↔ Field Service work orders (with status), service items → customer assets and service order types → work order types.</span></div>
+        </div>
+        <div class="box5" id="md-2" style="opacity:0; transition:opacity 0.5s ease;"><h4>Set-up Microsoft lists</h4>
+          <span style="font-size:13px; color:#e2e8f0;">Dataverse connection · Dynamics 365 Sales integration · Field Service Integration app · optional Virtual Table app to show BC item availability in Field Service</span></div>
+        <div class="note5" id="md-n"><span class="nl">For KFM</span>Which mode fits is a design decision for the fit-gap workshop. <b>Project mode</b> matches “CAFM runs the work”; <b>Project &amp; Service</b> adds BC service orders and customer assets.</div>
+      </div>`;
+      showSeq(['md-0', 'md-1'], 250, 450);
+      at(1300, () => document.getElementById('md-2').style.opacity = 1);
+      at(1800, () => document.getElementById('md-n').classList.add('show'));
+    }
+
+    function renderFSSync5(stage) {
+      const S = [
+        ['Projects &amp; project tasks', 'r', 'Products in external projects', 'BC → FS'],
+        ['Resources (technicians)', 'r', 'Bookable resources', 'person resources both ways'],
+        ['Locations', 'r', 'Warehouses', 'one way, from BC'],
+        ['Project journal lines', 'l', 'Work order products &amp; services', 'auto-post on use or completion'],
+        ['Service orders', 'b', 'Work orders', 'incl. status · mode 2'],
+        ['Service items', 'r', 'Customer assets', 'mode 2'],
+        ['Service order types', 'r', 'Work order types', 'mode 2']
+      ];
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_FS, 'What syncs', 'What moves between the two systems, and which way.')}
+        <div class="sync">
+          <div class="sync-h bc">${LOGOS.bc(20)} Business Central</div><div class="sync-h mid">via Dataverse</div><div class="sync-h fs">Field Service ${LOGOS.fs(20)}</div>
+          ${S.map((s, i) => `<div class="sy" id="sy-a${i}">${s[0]}</div>
+            <div class="sy-mid" id="sy-m${i}">${s[1] !== 'l' ? '<div class="lane r"><i></i></div>' : ''}${s[1] !== 'r' ? '<div class="lane l"><i></i></div>' : ''}<em>${s[3]}</em></div>
+            <div class="sy r" id="sy-b${i}">${s[2]}</div>`).join('')}
+        </div>
+        <div style="font-size:11px; color:#64748b; text-align:right;">Source: Microsoft Learn · Integrate with Dynamics 365 Field Service</div>
+      </div>`;
+      S.forEach((_, i) => at(300 + i * 520, () => ['sy-a', 'sy-m', 'sy-b'].forEach(p => document.getElementById(p + i).classList.add('on'))));
+    }
+
+    function renderFSBA5(stage) {
+      const B = [
+        ['Technician parts and hours re-keyed into finance', 'Usage posts to the BC job as project journal lines'],
+        ['Technicians set up twice', 'BC resources become Field Service bookable resources'],
+        ['Separate customer asset lists', 'BC service items appear as Field Service customer assets'],
+        ['Stock checked by phone or spreadsheet', 'BC locations synced as Field Service warehouses; item availability optional'],
+        ['Invoices built from spreadsheets', 'Invoices from BC, based on actual Field Service consumption']
+      ];
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_FS, 'Before vs after', 'What gets easier when Field Service and Business Central are connected.')}
+        <div class="ba">
+          <div class="ba-h bf">Without the connector</div><div></div><div class="ba-h af">With the connector</div>
+          ${B.map((b, i) => `<div class="ba-c bf" id="ba-b${i}">${b[0]}</div><div class="ba-ar" id="ba-r${i}">➜</div><div class="ba-c af" id="ba-a${i}">${b[1]}</div>`).join('')}
+        </div>
+      </div>`;
+      B.forEach((_, i) => { at(250 + i * 600, () => document.getElementById('ba-b' + i).classList.add('show'));
+        at(500 + i * 600, () => { document.getElementById('ba-r' + i).classList.add('show'); document.getElementById('ba-a' + i).classList.add('show'); }); });
+    }
+
+    function renderFSNot5(stage) {
+      const A = ['Technician usage → BC project journals', 'Resources, locations and customer assets kept in sync', 'Work order status ↔ BC service orders', 'Invoicing from BC on actual consumption'];
+      const B = ['Material request → PR, with the budget result back', 'Receipt confirmation → goods receipt', 'Billing schedule and SLA deductions → invoices', 'Work order ID on every cost', 'Request IDs, error queue, status back'];
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_FS, 'Connector + BEMEA layer', 'The standard connector covers the field-to-finance basics; the BEMEA layer adds what your model needs on top.')}
+        <div class="two" style="grid-template-columns:1fr 1fr;">
+          <div class="box5" style="border-top:4px solid ${C_FS};"><h4 style="color:#7dd3fc;">Standard connector covers</h4>${A.map((x, i) => `<div class="meet blue" id="na-${i}"><span class="rf" style="color:#7dd3fc; background:rgba(56,189,248,0.12); border-color:rgba(56,189,248,0.45);">Microsoft</span><span class="tx">${x}</span></div>`).join('')}</div>
+          <div class="box5" style="border-top:4px solid ${C_INT};"><h4 style="color:#c4b5fd;">BEMEA layer adds for your model</h4>${B.map((x, i) => `<div class="meet pur" id="nb-${i}"><span class="rf" style="color:#c4b5fd; background:rgba(167,139,250,0.12); border-color:rgba(167,139,250,0.45);">BEMEA</span><span class="tx">${x}</span></div>`).join('')}</div>
+        </div>
+        <div class="note5" id="nn"><span class="nl">Good to know</span>Microsoft’s page covers service <b>orders</b>, not service <b>contracts</b>. Contract billing stays in Business Central; the connector does not sync it.</div>
+      </div>`;
+      showSeq(A.map((_, i) => 'na-' + i), 250, 280);
+      showSeq(B.map((_, i) => 'nb-' + i), 250 + A.length * 280, 280);
+      at(250 + (A.length + B.length) * 280 + 200, () => document.getElementById('nn').classList.add('show'));
+    }
+
+    // ---------------- Chapter 5 ----------------
+    function renderSummary5(stage) {
+      const cnt = k => REQS.filter(r => r[2] === k).length;
+      stage.innerHTML = `<div class="s5">
+        ${lead5('#e2e8f0', 'Summary', '8 of your 12 requirements are standard or mostly standard in BC Premium; the other 4 each have a named fix.')}
+        <div class="sbar">${REQS.map((r, i) => `<div class="sb ${r[2]}" id="sm-${i}" title="${r[0]}">${i + 1}<small>${STLBL[r[2]].replace('Partly standard', 'Partly')}</small></div>`).join('')}</div>
+        <div class="tally">
+          <div class="tl" style="--cc:${C_STD};"><span class="v" id="su-std">0</span><div><b>Standard</b><span>Out of the box in BC Premium</span></div></div>
+          <div class="tl" style="--cc:#86efac;"><span class="v" id="su-part">0</span><div><b>Partly standard</b><span>Standard core + small add-on or integration</span></div></div>
+          <div class="tl" style="--cc:${C_GAP};"><span class="v" id="su-gap">0</span><div><b>Gap, with a named fix</b><span>Add-on, extension or integration</span></div></div>
+        </div>
+        <div class="cards" style="--cols:3;">
+          <div class="cd" id="su-0" style="--cc:${C_STD};"><span class="k">Standard core</span><b>Business Central Premium</b><span>Projects, service contracts, purchasing, stock, finance and controls.</span></div>
+          <div class="cd" id="su-1" style="--cc:${C_GAP};"><span class="k">Named gaps</span><b>A short, scoped list</b><span>PR add-on, budget control, subcontract retention, WO ID field, e-invoicing provider, integration layer.</span></div>
+          <div class="cd" id="su-2" style="--cc:${C_FS};"><span class="k">Connected</span><b>Field Service ⇄ Business Central</b><span>Microsoft’s standard connector plus a thin BEMEA layer that KFM owns.</span></div>
+        </div>
+      </div>`;
+      showSeq(REQS.map((_, i) => 'sm-' + i), 200, 110);
+      at(1700, () => { countUp('su-std', cnt('std')); countUp('su-part', cnt('part')); countUp('su-gap', cnt('gap')); });
+      showSeq(['su-0', 'su-1', 'su-2'], 2300, 300);
+    }
+
+    function renderNext5(stage) {
+      const N = [
+        ['Fit-gap workshop', 'Walk your 12 requirements with your team and confirm each status.'],
+        ['Licence & connector mode', 'Confirm BC Premium and which Field Service connector mode to use.'],
+        ['Scope the gap fixes', 'PR add-on, budget control, subcontract retention, WO ID field, e-invoicing provider.'],
+        ['Integration design', 'Request IDs, error queue and status back, documented for KFM.'],
+        ['Proof of concept', 'Budget and procure-to-pay running end to end on BC + Field Service.']
+      ];
+      stage.innerHTML = `<div class="s5">
+        ${lead5('#e2e8f0', 'Next steps', 'A simple path from this walk-through to a working proof of concept.')}
+        <div class="steps5">${N.map((n, i) => `<div class="cd" id="nx-${i}" style="--cc:#e2e8f0;"><span class="k">Step ${i + 1}</span><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:6px;">
+          <button class="pill-btn" onclick="goScene(0)">⌂ Back to title</button>
+          <button class="pill-btn" onclick="goSceneId('score')">☰ Fit scorecard</button>
+          <button class="pill-btn primary" onclick="goSceneId('procure')">▶ Appendix: see it live in BC</button>
+        </div>
+      </div>`;
+      showSeq(N.map((_, i) => 'nx-' + i), 250, 280);
+    }
+
+    // =========================================================================
     // SCENE: KFM 12 REQUIREMENTS COVERAGE MAP
     // =========================================================================
     const coverReqs = [
@@ -2342,9 +2879,9 @@
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-            <button class="pill-btn primary" style="padding:11px 22px; font-size:13px;" onclick="goSceneId('model')">↺ Replay the Story</button>
+            <button class="pill-btn primary" style="padding:11px 22px; font-size:13px;" onclick="goSceneId('summary')">⑤ Summary</button>
             <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goSceneId('arch')">❖ Architecture Map</button>
-            <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goSceneId('cover')">☰ Your 12 Needs</button>
+            <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goSceneId('score')">☰ Fit Scorecard</button>
             <button class="pill-btn" style="padding:11px 22px; font-size:13px;" onclick="goScene(0)">⌂ Back to Title</button>
           </div>
         </div>
