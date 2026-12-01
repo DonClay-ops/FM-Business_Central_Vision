@@ -1075,19 +1075,23 @@
       { id: 'mp2p',    ch: 1, kicker: '① YOUR REQUIREMENTS · FLOW 2 · PROCURE-TO-PAY (PAGE 5)', title: 'From Material Request to Payment', anim: 1, dur: 9000 },
       { id: 'mo2c',    ch: 1, kicker: '① YOUR REQUIREMENTS · FLOW 3 · ORDER-TO-CASH (PAGE 6)', title: 'Main Contract, Chargeable Jobs & Billing', anim: 1, dur: 10000 },
       { id: 'mlab',    ch: 1, kicker: '① YOUR REQUIREMENTS · FLOW 4 · LABOUR (PAGE 7)', title: 'Hours to Cost, Payroll to True-Up', anim: 1, dur: 8500 },
+      { id: 'more',    ch: 1, kicker: '① YOUR REQUIREMENTS · FROM OUR MEETING', title: 'More Detail Your Team Shared With Us', anim: 1, dur: 7000 },
       { id: 'reqs',    ch: 1, kicker: '① YOUR REQUIREMENTS · PAGE 8', title: 'Your 12 ERP & Integration Requirements', anim: 1, dur: 6000 },
       { id: 'svc',     ch: 2, kicker: '② WHAT BC DOES TODAY · STANDARD IN PREMIUM', title: 'Service Management & Service Contracts', anim: 1, dur: 8000 },
       { id: 'proj',    ch: 2, kicker: '② WHAT BC DOES TODAY · STANDARD IN PREMIUM', title: 'Projects: Budgets, Chargeable Jobs & WIP', anim: 1, dur: 8000 },
       { id: 'purch',   ch: 2, kicker: '② WHAT BC DOES TODAY · STANDARD IN PREMIUM', title: 'Purchasing, Stock & Supplier Payment', anim: 1, dur: 8000 },
       { id: 'fin',     ch: 2, kicker: '② WHAT BC DOES TODAY · STANDARD IN PREMIUM', title: 'Finance, Labour True-Up & Controls', anim: 1, dur: 8000 },
+      { id: 'users',   ch: 2, kicker: '② WHAT BC DOES TODAY · LICENSING', title: 'Who Uses What', anim: 1, dur: 6000 },
       { id: 'score',   ch: 2, kicker: '② WHAT BC DOES TODAY · FIT SCORECARD', title: 'Your 12 Requirements vs Standard BC', anim: 1, dur: 7000 },
       { id: 'gaps',    ch: 3, kicker: '③ GAPS & HOW WE CLOSE THEM', title: 'What Standard BC Doesn’t Do, and the Fix', anim: 1, dur: 7000 },
       { id: 'intl',    ch: 3, kicker: '③ GAPS & HOW WE CLOSE THEM · INTEGRATION LAYER', title: 'The Thin, KFM-Owned Integration Layer', anim: 1, dur: 6000 },
+      { id: 'hr',      ch: 3, kicker: '③ GAPS & HOW WE CLOSE THEM · HR & PAYROLL', title: 'Payroll: Two Ways to Close the Gap', anim: 1, dur: 6000 },
       { id: 'fsmodes', ch: 4, kicker: '④ FIELD SERVICE + BC · MICROSOFT CONNECTOR', title: 'Two Standard Connector Modes', anim: 1, dur: 6000 },
       { id: 'fssync',  ch: 4, kicker: '④ FIELD SERVICE + BC · WHAT SYNCS', title: 'What Moves Between Field Service and BC', anim: 1, dur: 7000 },
       { id: 'fsba',    ch: 4, kicker: '④ FIELD SERVICE + BC · BEFORE VS AFTER', title: 'What Gets Easier', anim: 1, dur: 6000 },
       { id: 'fsnot',   ch: 4, kicker: '④ FIELD SERVICE + BC · CONNECTOR + BEMEA LAYER', title: 'What the Connector Covers, and What We Add', anim: 1, dur: 7000 },
       { id: 'summary', ch: 5, kicker: '⑤ SUMMARY', title: 'How Business Central Fits Khansaheb FM', anim: 1, dur: 7000 },
+      { id: 'whybc',   ch: 5, kicker: '⑤ SUMMARY · WHY BUSINESS CENTRAL', title: 'Why Business Central Now', anim: 1, dur: 6000 },
       { id: 'next',    ch: 5, kicker: '⑤ SUMMARY · NEXT STEPS', title: 'From This Walk-Through to a Proof of Concept', anim: 1, dur: 6000 },
       { id: 'procure', ch: 6, kicker: 'APPENDIX · LIVE IN BC · BUDGET & PROCURE-TO-PAY', title: 'MR → PR Reserve → PO Commit → GR Consume → 3-Way Match', anim: 1, dur: 9000 },
       { id: 'stock',   ch: 6, kicker: 'APPENDIX · LIVE IN BC · STOCK & ISSUES', title: 'One Stock Ledger: Main → Site → Van → Job', anim: 1, dur: 9000 },
@@ -1144,7 +1148,7 @@
         svc: st => renderFeature5(st, 'svc'), proj: st => renderFeature5(st, 'proj'), purch: st => renderFeature5(st, 'purch'), fin: st => renderFeature5(st, 'fin'),
         score: renderScore5, gaps: renderGaps5, intl: renderIntLayer5,
         fsmodes: renderFSModes5, fssync: renderFSSync5, fsba: renderFSBA5, fsnot: renderFSNot5,
-        summary: renderSummary5, next: renderNext5,
+        summary: renderSummary5, next: renderNext5, more: renderMore6, users: renderUsers6, hr: renderHR6, whybc: renderWhyBC6,
         procure: renderProcureScene, stock: renderStockScene, quote: renderQuoteScene, ppm: renderPpmScene, camp: renderCampScene, arch: renderArchScene, wins: renderWinsScene
       };
       RENDER[sc.id](stage);
@@ -2284,7 +2288,7 @@
               <div class="tree">
                 <div class="tnode" id="bt-1" style="--lc:#2dd4bf;"><b>Contract</b><i>Fixed budget</i></div>
                 <div class="tlink" id="bt-l1"></div>
-                <div class="tnode" id="bt-2" style="--lc:#2dd4bf; margin-left:18px;"><b>Service line item</b><i>Called the agreement</i></div>
+                <div class="tnode" id="bt-2" style="--lc:#2dd4bf; margin-left:18px;"><b>Service line item</b><i>Called the agreement · in-house (MEP, landscaping, cleaning) or outsourced specialist work + margin</i></div>
                 <div class="tlink" id="bt-l2" style="margin-left:36px;"></div>
                 <div class="tcats">${['Material', 'Labour', 'Subcontract', 'Plant', 'Overhead'].map((c, i) => `<span class="tcat" id="bt-c${i}">${c}</span>`).join('')}</div>
                 <div class="tnode" id="bt-3" style="--lc:#fbbf24; margin-top:10px;"><b>Chargeable job</b><i>Has its own budget by category</i></div>
@@ -2295,7 +2299,7 @@
               <div class="vsteps">
                 ${setup.map((s, i) => `${i ? '<div class="vline"></div>' : ''}<div class="vstep" id="bs-${i}" style="--lc:${LANE[s[1]].c};"><span class="dot">${i + 1}</span><b>${s[0]}</b><i>${LANE[s[1]].label}</i></div>`).join('')}
               </div>
-              <div style="font-size:10.5px; color:#94a3b8; margin-top:7px; padding-left:8px;">↺ Revisions follow the same route</div>
+              <div style="font-size:10.5px; color:#94a3b8; margin-top:7px; padding-left:8px;">↺ Revisions and later variations follow the same one-way route</div>
             </div>
           </div>
           <div class="mpanel">
@@ -2528,7 +2532,8 @@
           <div class="logo-pill" style="border-color:rgba(34,197,94,0.45);">${LOGOS.bc(26)}<span>Dynamics 365 Business Central Premium</span></div>
         </div>
         <h1>Business Central for<br/><span class="grad-accent">Khansaheb Facilities Management</span></h1>
-        <p>A clear walk-through in four chapters: what you asked for, what Business Central does as standard, the gaps and how we close them, and how Field Service fits in.</p>
+        <p>Builds on what works in your CAFM; Business Central adds the financial control, with <b style="color:#fff;">one budget, held in the ERP</b>.</p>
+        <p style="font-size:14px; color:#94a3b8;">Four chapters: what you asked for, what Business Central does as standard, the gaps and how we close them, and how Field Service fits in.</p>
         <div class="chips5">${CHAPTERS.slice(1, 5).map((c, i) => `<span class="chip5" id="t5-${i}" style="--cc:${c.c};"><span class="cn">${c.n}</span>${c.l}</span>`).join('')}</div>
         <button class="pill-btn primary" style="padding:13px 28px; font-size:14px;" onclick="nextScene()">Start →</button>
       </div></div>`;
@@ -2583,7 +2588,8 @@
         meets: [['Req 8', 'Fixed-fee contract invoices on a set billing period, plus credit memos'],
                 ['Req 9', 'Prepaid contracts held as deferred income and recognised period by period'],
                 ['Flow 3', 'Service items per building or asset, shared with Field Service as customer assets'],
-                ['Flow 3', 'Contract price updates in one batch, and a contract change log']],
+                ['Flow 3', 'Contract price updates in one batch, and a contract change log'],
+                ['Meeting', 'Use the standard contract module instead of building one in Field Service: no custom build, no retesting after every update']],
         note: 'Service contracts <b>bill</b> the contract. They have no budget by cost category, so contract <b>budgets</b>, chargeable jobs and WIP sit in <b>Projects</b> (next slide). <b>SLA/KPI deductions</b> are raised as credit memos; calculating them stays in CAFM.'
       },
       proj: {
@@ -2594,7 +2600,8 @@
         meets: [['Flow 1', 'Budget by contract, agreement and category, by month'],
                 ['Flow 3', 'One project per approved quote, linked to its parent contract'],
                 ['Req 9', 'WIP, accruals and revenue recognition, posted to the ledger'],
-                ['Req 6', 'Contract, site, job and category as dimensions on every cost']],
+                ['Req 6', 'Contract, site, job and category as dimensions on every cost'],
+                ['Meeting', 'Fixed vs chargeable profit reported separately per contract, and margin per chargeable job']],
         note: 'Projects <b>hold</b> the budget. Checking and reserving it at PR and PO (reserve → commit → consume) is <b>not standard</b>; see Chapter 3.'
       },
       purch: {
@@ -2605,7 +2612,8 @@
         meets: [['Req 3', 'DOA approvals and vendor price lists'],
                 ['Req 4', 'Goods receipt posting (CAFM confirmation triggers it; see Chapter 3)'],
                 ['Req 5', 'One stock ledger for quantity and value'],
-                ['Flow 2', 'All supplier invoices and payments in the ERP, including non-PO invoices']],
+                ['Flow 2', 'All supplier invoices and payments in the ERP, including non-PO invoices'],
+                ['Meeting', 'Framework agreements as blanket purchase orders with locked vendor prices; CapEx purchases to fixed assets']],
         note: 'The <b>purchase requisition (PR)</b> step is not a standard BC document. It comes from the <b>BEMEA PR add-on</b>. Blocking a PO that deviates from the agreed price needs an extension.'
       },
       fin: {
@@ -2616,7 +2624,8 @@
         meets: [['Flow 4', 'Hours × standard trade rate posted to the work order or job'],
                 ['Flow 4', 'Monthly true-up allocated to contract and site by rule'],
                 ['Req 9', 'Accruals and deferrals traceable to source'],
-                ['Req 12', 'Closed periods respected; permission sets separate duties']],
+                ['Req 12', 'Closed periods respected; permission sets separate duties'],
+                ['Meeting', 'Accrued revenue when a scheduled invoice has not been raised yet']],
         note: 'BC has no Microsoft <b>UAE localisation</b>: UAE VAT reporting comes from a <b>partner localisation app</b>. Payroll itself stays in your chosen HR/payroll system.'
       }
     };
@@ -2655,13 +2664,14 @@
     // ---------------- Chapter 3 ----------------
     function renderGaps5(stage) {
       const G = [
-        ['Req 1–2', 'Budget reserve at PR, commit at PO, consume at GR; amend, cancel, short-close', 'Budget control extension', 'ext', 'Extension'],
-        ['Req 3', 'Purchase requisition (PR) document with approval', 'BEMEA PR add-on', 'addon', 'BEMEA add-on'],
-        ['Req 7', 'Subcontract progress certificates and retention', 'Extension; advances use standard prepayments', 'ext', 'Extension'],
+        ['Req 1–2', 'Budget reserved first come, first served at PR, committed at PO, consumed at GR; short-close or cancel releases it', 'Budget control extension', 'ext', 'Extension'],
+        ['Req 3', 'Purchase requisition (PR), incl. stock and asset PRs not from a work order, and RFQ', 'BEMEA PR &amp; RFQ add-on', 'addon', 'BEMEA add-on'],
+        ['Req 7', 'Subcontract progress certificates, retention and advance recovery', 'Extension; advances use standard prepayments (BC’s manufacturing subcontracting does not cover this)', 'ext', 'Extension'],
         ['Req 6', 'Work order ID on every ledger entry', 'Extension field (keeps dimensions lean)', 'ext', 'Extension'],
         ['Req 8', 'UAE e-invoicing to the FTA', 'BC e-documents + an accredited service provider', 'pt', 'Partner'],
         ['Req 10', 'Duplicate-safe posting and one error queue', 'BEMEA integration layer (next slide)', 'int', 'Integration'],
-        ['Flow 4', 'CVR report by contract and site', 'BC report or Power BI', 'rep', 'Report']
+        ['Flow 4', 'CVR report by contract and site', 'BC report or Power BI', 'rep', 'Report'],
+        ['Meeting', 'Client-paid leftover materials kept in stock at zero cost', 'Design item: client-owned stock location at zero value', 'rep', 'Design']
       ];
       stage.innerHTML = `<div class="s5">
         ${lead5(C_GAP, 'Gaps', 'What standard Business Central does not do for your model, and how each gap is closed.')}
@@ -2781,7 +2791,7 @@
         </div>
         <div class="cards" style="--cols:3;">
           <div class="cd" id="su-0" style="--cc:${C_STD};"><span class="k">Standard core</span><b>Business Central Premium</b><span>Projects, service contracts, purchasing, stock, finance and controls.</span></div>
-          <div class="cd" id="su-1" style="--cc:${C_GAP};"><span class="k">Named gaps</span><b>A short, scoped list</b><span>PR add-on, budget control, subcontract retention, WO ID field, e-invoicing provider, integration layer.</span></div>
+          <div class="cd" id="su-1" style="--cc:${C_GAP};"><span class="k">Named gaps</span><b>A short, scoped list</b><span>PR &amp; RFQ add-on, budget control, subcontract retention, WO ID field, e-invoicing provider, payroll option, integration layer.</span></div>
           <div class="cd" id="su-2" style="--cc:${C_FS};"><span class="k">Connected</span><b>Field Service ⇄ Business Central</b><span>Microsoft’s standard connector plus a thin BEMEA layer that KFM owns.</span></div>
         </div>
       </div>`;
@@ -2792,10 +2802,10 @@
 
     function renderNext5(stage) {
       const N = [
-        ['Fit-gap workshop', 'Walk your 12 requirements with your team and confirm each status.'],
-        ['Licence & connector mode', 'Confirm BC Premium and which Field Service connector mode to use.'],
-        ['Scope the gap fixes', 'PR add-on, budget control, subcontract retention, WO ID field, e-invoicing provider.'],
-        ['Integration design', 'Request IDs, error queue and status back, documented for KFM.'],
+        ['Validation session', 'Our Business Central lead walks your 12 requirements and open points: budget reservation, service contracts, chargeable jobs, subcontracts.'],
+        ['Budgetary pricing', 'Licences and implementation, sized to your users.'],
+        ['HR &amp; payroll demo', 'People 365 walk-through for your HR team.'],
+        ['Integration design', 'With your CAFM vendor: request IDs, error queue and status back, documented for KFM.'],
         ['Proof of concept', 'Budget and procure-to-pay running end to end on BC + Field Service.']
       ];
       stage.innerHTML = `<div class="s5">
@@ -2808,6 +2818,72 @@
         </div>
       </div>`;
       showSeq(N.map((_, i) => 'nx-' + i), 250, 280);
+    }
+
+    // =========================================================================
+    // V6 · DETAILS FROM OUR MEETING WITH YOUR TEAM
+    // =========================================================================
+    function renderMore6(stage) {
+      const M = [
+        ['Purchasing', 'Framework agreements', 'Prices locked with vendors for regular supplies, such as cleaning materials.'],
+        ['Purchasing', 'CapEx purchases', 'Asset purchases follow their own procure-to-pay flow.'],
+        ['Purchasing', 'PRs not from a work order', 'Bulk stock PRs and asset PRs are raised directly, not only from work orders.'],
+        ['Order-to-cash', 'Chargeable work drives profit', 'Track margin per job, and fixed vs chargeable profit separately, to decide which work to keep taking.'],
+        ['Stock', 'Client-paid leftover materials', 'Returned to the client, or kept in stock at zero cost because KFM does not own them.'],
+        ['Finance', 'Accrued revenue', 'Service delivered but the scheduled invoice not yet raised shows as accrued revenue.'],
+        ['Labour', 'Rostering stays in CAFM', 'CAFM keeps rostering, attendance and allocation to jobs; the HR and payroll system is still open.'],
+        ['Budget', 'Variations over the years', 'New scope or variations follow the same one-way route from CAFM into the ERP.']
+      ];
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_REQ, 'From our meeting', 'More detail your team shared with us, beyond the operating model document.')}
+        <div class="cards" style="--cols:4;">${M.map((m, i) => `<div class="cd" id="mo-${i}" style="--cc:${C_REQ};"><span class="k">${m[0]}</span><b>${m[1]}</b><span>${m[2]}</span></div>`).join('')}</div>
+      </div>`;
+      showSeq(M.map((_, i) => 'mo-' + i), 200, 230);
+    }
+
+    function renderUsers6(stage) {
+      const U = [
+        [C_STD, 'Business Central licence', 'Office teams', 'Finance, procurement, stores and commercial: the people who run the ERP day to day.'],
+        ['#86efac', 'Team Member licence', 'Managers who approve', 'Approve or reject in workflows, view data and edit existing records, at a fraction of a full licence.'],
+        [C_FS, 'No Business Central licence', 'Site teams', 'Stay in CAFM / Power Apps: material requests, attendance and receipt confirmation flow to BC through the integration.']
+      ];
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_STD, 'Who uses what', 'Licences only for the people who work in the ERP; site teams stay in CAFM.')}
+        <div class="cards" style="--cols:3;">${U.map((u, i) => `<div class="cd" id="us-${i}" style="--cc:${u[0]};"><span class="k">${u[1]}</span><b>${u[2]}</b><span>${u[3]}</span></div>`).join('')}</div>
+        <div class="note5" id="us-n"><span class="nl">Good to know</span>Final user counts and prices come in the budgetary proposal. Team Member users can approve and update existing records, but cannot create new sales or purchase orders.</div>
+      </div>`;
+      showSeq(['us-0', 'us-1', 'us-2'], 250, 380);
+      at(1500, () => document.getElementById('us-n').classList.add('show'));
+    }
+
+    function renderHR6(stage) {
+      stage.innerHTML = `<div class="s5">
+        ${lead5(C_GAP, 'HR &amp; payroll', 'Payroll is not part of standard Business Central. Two ways to close it; CAFM keeps rostering and attendance either way.')}
+        <div class="cards" style="--cols:2;">
+          <div class="cd" id="hr-0" style="--cc:${C_INT};"><span class="k">Option A · BEMEA add-on</span><b>People 365 inside Business Central</b>
+            <span>Payroll run in BC with the WPS salary file, end-of-service, UAE pension rules and loans; links to attendance devices; optional employee self-service (Team Member licence).</span></div>
+          <div class="cd" id="hr-1" style="--cc:${C_INT};"><span class="k">Option B · Integration</span><b>Keep your HR system, connect it</b>
+            <span>Your HR system stays the employee master and runs payroll; the payroll journal posts to Business Central for cost and the monthly true-up.</span></div>
+        </div>
+        <div class="box5" id="hr-2" style="opacity:0; transition:opacity 0.5s ease;"><h4>Either way</h4>
+          <span style="font-size:13px; color:#e2e8f0;">CAFM → rostering, attendance and allocation to jobs &nbsp;·&nbsp; Business Central → cost at standard rate, payroll cost and true-up by contract and site</span></div>
+      </div>`;
+      showSeq(['hr-0', 'hr-1'], 250, 450);
+      at(1400, () => document.getElementById('hr-2').style.opacity = 1);
+    }
+
+    function renderWhyBC6(stage) {
+      const W = [
+        [C_STD, 'Right-sized', 'Licences for the people who work in the ERP; site teams stay in CAFM.'],
+        [C_STD, 'Fast start', 'Standard features already cover most of your 12 requirements.'],
+        [C_FS, 'Builds on your CAFM', 'Keeps what works in Field Service; Business Central adds the financial control.'],
+        ['#e2e8f0', 'Ready for the group', 'Each company keeps its own books, and Business Central can feed a group-level Dynamics 365 Finance later.']
+      ];
+      stage.innerHTML = `<div class="s5">
+        ${lead5('#e2e8f0', 'Why Business Central now', 'A Tier 1 ERP sized for Khansaheb FM today, without closing any doors for the group.')}
+        <div class="cards" style="--cols:4;">${W.map((w, i) => `<div class="cd" id="wb-${i}" style="--cc:${w[0]};"><span class="k">${i + 1}</span><b>${w[1]}</b><span>${w[2]}</span></div>`).join('')}</div>
+      </div>`;
+      showSeq(W.map((_, i) => 'wb-' + i), 250, 330);
     }
 
     // =========================================================================
